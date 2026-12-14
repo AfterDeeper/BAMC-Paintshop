@@ -81,8 +81,10 @@ function textOf(S){const gh=hrs(S.f,S.t);const o=['كشف حضور السهرة 
   if(r.ab)s+='\n   تعويض غياب المسائية: '+r.abn+' ('+A(r.ab)+')';if(r.nt.trim())s+='\n   ملاحظة: '+r.nt.trim();o.push(s)});return o.join('\n')}
 /* ملف الإكسل الأصلي من المخزن (بيتحفظ على الجهاز بعد أول مرة) */
 let TB=null;
-async function getTpl(){if(TB)return TB;let b='';try{b=localStorage.getItem('ot_tpl1')||''}catch(e){}
- if(!b){if(!API)throw new Error('المخزن مش متوصّل');const r=await fetch(API+'?k=tpl&t='+Date.now(),{redirect:'follow',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error);b=(j&&j.tpl)||'';if(!b||b.length<1000)throw new Error('ملف الإكسل الأصلي لسه ما اترفعش للمخزن — من كشف السهرة دوس «إعداد المخزن»');try{localStorage.setItem('ot_tpl1',b)}catch(e){}}
+/* ملف الإكسل الأصلي: من صفحة كشف السهرة المستضافة (نفس الموقع) وإلا من المخزن */
+async function tplFromKashf(){const r=await fetch('../kashf/index.html',{cache:'no-cache'});if(!r.ok)throw new Error('kashf '+r.status);const h=await r.text();const m=/<script id="ott" type="text\/plain">([\s\S]*?)<\/script>/.exec(h);if(!m)throw new Error('no template');return m[1].trim()}
+async function tplFromStore(){if(!API)throw new Error('المخزن مش متوصّل');const r=await fetch(API+'?k=tpl&t='+Date.now(),{redirect:'follow',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error);const b=(j&&j.tpl)||'';if(!b||b.length<1000)throw new Error('ملف الإكسل الأصلي مش موجود');return b}
+async function getTpl(){if(TB)return TB;let b='';try{b=await tplFromKashf()}catch(e){try{b=await tplFromStore()}catch(e2){throw new Error('ملف الإكسل الأصلي مش متاح ('+(e2&&e2.message||e2)+')')}}
  TB=ub(b.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));return TB}
 async function buildXL(S){const JZ=window.JSZip;if(!JZ)throw new Error('lib');await getTpl();
   /* تعديل الملف الأصلي على مستوى XML مباشرة — من غير إعادة كتابة، عشان Excel يفتحه زي الأصل بالظبط */
