@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Shift Summary – Paint Shop</title>
+<style>
+:root{--navy:#173F5F;--teal:#147D7E;--bg:#F3F6F8;--tx:#17242D;--g:#2E7D32;--a:#B26A00;--r:#B3261E;--gr:#8A969F;--line:#D7DEE4;--card:#fff;--soft:#E9EFF3;--muted:#5C6B76}
+*{box-sizing:border-box}
+html{color-scheme:light}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Arial,"Segoe UI",Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px;font-weight:400}
+input::placeholder,textarea::placeholder{color:#9AA6AF}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.hdr{background:var(--navy);color:#fff;padding:12px 14px 0}
+.hdr h1{margin:0;font-size:19px;font-weight:700}
+.hdr p{margin:2px 0 10px;font-size:12.5px;opacity:.85}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:1 0 auto;background:transparent;border:0;border-bottom:3px solid transparent;color:#fff;padding:10px 12px;font-weight:700;opacity:.8;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{opacity:1;border-bottom-color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 4px rgba(23,36,45,.05)}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h2 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px}
+.card h2 .sub{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;min-width:0}.row4>div{min-width:0}.row4 .stp button{width:28px;flex:0 0 28px;font-size:17px}.row4 .stp input{min-width:0;width:100%;padding:8px 0}.row4 .prc{border-left:2px dashed var(--line);padding-left:6px}.row4 label{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row4 .prc label{color:var(--teal)}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.d{color:var(--r);border-color:#E8BDB9}
+.btn.s{min-height:36px;padding:0 12px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.done::after{content:"✓";font-size:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:10px 6px;font-weight:700;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button.ok[aria-pressed=true]{background:var(--g)}
+.seg button.warn[aria-pressed=true]{background:var(--a)}
+.seg button.bad[aria-pressed=true]{background:var(--r)}
+.stp{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.stp button{width:44px;border:0;background:var(--soft);font-size:20px;font-weight:700;cursor:pointer}
+.stp input{border:0;border-radius:0;text-align:center;min-width:0;font-weight:700}
+.ft{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(5,minmax(44px,1fr)) 54px;gap:3px;font-size:12.5px}
+.ft .h{font-weight:700;color:var(--muted);font-size:11.5px;text-align:center;padding:4px 2px}
+.ft .st{display:flex;flex-direction:column;justify-content:center;padding:6px 6px;background:var(--soft);border-radius:8px;font-weight:700;font-size:12.5px;line-height:1.2;min-height:44px}
+.ft .st small{font-weight:400;color:var(--muted);font-size:10.5px}
+.ft .c{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-weight:700;line-height:1.1;padding:2px}
+.ft .c small{font-weight:400;color:var(--muted);font-size:10.5px}
+.ft .c.nr{color:var(--gr);background:#F7F9FA}
+.ft .c.act{border-color:var(--teal);box-shadow:0 0 0 2px rgba(20,125,126,.25)}
+.ft .c.neg{border-color:var(--r);color:var(--r)}
+.ft .c.bf{background:#F4F7F9;border-style:dashed}.ft .st.bf{background:#F4F7F9;border:1px dashed var(--line)}.ft .c.wp{background:#EEF4F4;border-color:#BFD9D9;color:var(--teal)}.ft .st.wp{background:#EEF4F4}
+.ft .s{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border-radius:8px;min-height:44px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.kg{color:var(--g)}.ka{color:var(--a)}.kr{color:var(--r)}.kn{color:var(--gr)}
+.bg-g{background:#E6F2E7;color:var(--g)}.bg-a{background:#FBF0DF;color:var(--a)}.bg-r{background:#F9E4E2;color:var(--r)}.bg-n{background:#EEF1F3;color:var(--gr)}
+.sheet{position:fixed;inset:0;background:rgba(23,36,45,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .in{background:#fff;width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:14px 14px 24px;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.item .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.item .top b{font-size:14px}
+.msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.msg.bad{background:var(--r)}
+.fab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:40}
+.fab .btn{flex:1;max-width:190px}
+.bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.kpi .k{background:var(--soft);border-radius:10px;padding:8px 10px}
+.kpi .k small{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.kpi .k b{font-size:18px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.pp{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff;cursor:pointer;min-height:52px;text-align:left}
+.pp img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#D7DEE4;flex:none}
+.pp b{font-size:12.5px;line-height:1.15;display:block}
+.pp small{color:var(--muted);font-size:11px}
+.pp[aria-pressed=true]{background:#FBE9E7;border-color:var(--r)}
+.abs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.abs span{background:#FBE9E7;color:var(--r);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.grp{font-weight:700;color:var(--navy);margin:10px 0 4px;font-size:13px}
+.hist td{padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+.hist table{width:100%;border-collapse:collapse}
+.ph{border:1px dashed var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:13.5px;background:#FAFBFC}
+/* ---------- report (1080 px canvas) ---------- */
+.rpwrap{overflow:auto;background:#DDE4E9;border-radius:12px;padding:8px}
+.rp{width:1080px;background:var(--bg);color:var(--tx);font:16px/1.4 Arial,Helvetica,sans-serif;transform-origin:top left}
+.rp *{box-sizing:border-box}
+.rp .rh{background:var(--navy);color:#fff;padding:26px 36px 20px}
+.rp .rh h1{margin:0;font-size:36px;letter-spacing:.3px}
+.rp .rh .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px;font-size:19px}
+.rp .rh .meta b{opacity:.75;font-weight:700;font-size:13px;text-transform:uppercase;display:block;letter-spacing:.6px}
+.rp .sec{padding:18px 36px 0}
+.rp h2{margin:0 0 10px;font-size:18px;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;gap:10px}
+.rp h2::before{content:"";width:6px;height:20px;background:var(--teal);border-radius:3px}
+.rp .strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rp .pill{border-radius:12px;padding:12px 16px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px;border:2px solid transparent}
+.rp .pill small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;opacity:.8;font-weight:700}
+.rp .k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rp .k6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.rp .kb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:96px}
+.rp .kb small{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.rp .kb b{display:block;font-size:34px;line-height:1.1;margin-top:4px}
+.rp .kb .k6b{font-size:26px}
+.rp .kb em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.rp .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rp table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.rp th{background:var(--navy);color:#fff;padding:8px 6px;font-size:13px;text-align:center}
+.rp th:first-child,.rp td:first-child{text-align:left}
+.rp td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.rp td .cum{font-weight:700;font-size:16px;display:block;line-height:1.05}
+.rp td .so{font-size:12px;color:var(--muted);display:block}
+.rp td.nr{color:var(--gr)}
+.rp td.neg .cum{color:var(--r)}
+.rp .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.rp .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rp .lst{margin:0;padding-left:18px}
+.rp .lst li{margin:3px 0}
+.rp .foot{padding:22px 36px 26px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px}
+.rp .foot b{color:var(--navy)}
+.rp .warn{background:#FBF0DF;border:1px solid #E9D3A8;color:var(--a);border-radius:12px;padding:12px 16px;font-weight:700}
+.rp .snake{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.rp .node{border-radius:10px;padding:8px 6px;text-align:center;font-weight:700;font-size:13px;border:2px solid transparent;min-height:66px;display:flex;flex-direction:column;justify-content:center}
+.rp .node small{display:block;font-weight:400;font-size:11px;opacity:.9}
+.rp .node .r{font-size:14px}
+.rp .bb{display:grid;grid-template-columns:170px 1fr 160px;gap:10px;align-items:center;margin:10px 0}
+.rp .bb .t{position:relative;height:22px;background:var(--soft);border-radius:6px}
+.rp .bb .t i{position:absolute;left:0;top:0;height:100%;border-radius:6px}
+.rp .bb .t u{position:absolute;top:-4px;width:2px;height:30px;background:var(--navy)}
+.rp .bb .v{font-weight:700;font-size:15px;text-align:right}
+.rp .mono{font-family:Consolas,Menlo,monospace;font-size:13px;white-space:pre-wrap;background:#F7F9FA;border-radius:10px;padding:10px}
+.scr{overflow:auto}
+</style>
+</head>
+<body>
+<div class="hdr"><h1>Paint Shop | Shift Summary</h1><p>Daily production &amp; performance report – BAMC · shared reports</p>
+<div class="tabs" role="tablist"><button role="tab" data-t="entry" aria-selected="true">Entry</button><button role="tab" data-t="report">Report</button><button role="tab" data-t="history">History</button><button role="tab" data-t="settings">Settings</button></div></div>
+
+<div class="wrap">
+<!-- ================= ENTRY ================= -->
+<div id="t-entry">
+<div class="card"><h2><span class="n">1</span>Shift setup<span class="sub" id="savest">Draft</span></h2>
+<div class="row">
+<div><label>Report date</label><input type="date" id="f-date"></div>
+<div><label>Shift</label><select id="f-shift"><option value="morning">Morning 07:00–15:30</option><option value="overlap">Overlap 12:00–20:30</option></select></div>
+<div><label>Prepared by</label><input id="f-by" placeholder="Name"></div>
+<div><label>Day plan – total (bodies)</label><input type="number" id="f-plan" readonly style="background:var(--soft);font-weight:700"><div class="hint">= Geely + BMW X3 below</div></div>
+<div class="row"><div><label>Day plan Geely (SX11 + SS11)</label><div class="stp"><button type="button" data-stp="-1" data-for="f-plan-geely">−</button><input type="number" inputmode="numeric" id="f-plan-geely" min="0"><button type="button" data-stp="1" data-for="f-plan-geely">+</button></div></div><div><label>Day plan BMW X3</label><div class="stp"><button type="button" data-stp="-1" data-for="f-plan-x3">−</button><input type="number" inputmode="numeric" id="f-plan-x3" min="0"><button type="button" data-stp="1" data-for="f-plan-x3">+</button></div></div></div>
+</div></div>
+
+<div class="card"><h2><span class="n">2</span>Active slot<span class="sub" id="slotdone"></span></h2>
+<div class="chips" id="slots"></div>
+<div class="hint" id="slothint">Posting is cumulative since 07:00. Empty = Not reported; enter 0 explicitly when a station produced nothing.</div>
+<div class="bar" style="margin-top:8px"><i id="slotbar" style="width:0%"></i></div>
+<div class="btns" style="margin-top:10px"><button type="button" class="btn s" id="copyprev">Copy previous slot → draft</button><button type="button" class="btn s p" id="confirmslot">Confirm slot</button></div>
+<div class="hint" id="copyhint" hidden></div>
+</div>
+
+<div class="card"><h2><span class="n">3</span>Station flow posting<span class="sub">tap a cell to edit</span></h2>
+<div class="scr"><div class="ft" id="ft"></div></div>
+<div class="hint">Output rows: cumulative total since 07:00 and calculated slot output (+n); totals = sum of the model split. Dashed buffer rows: bodies waiting in the buffer at that slot. Paintshop WIP row = bodies in the shop at that slot, posted by the supervisor. NR = not reported.</div>
+</div>
+
+<div class="card"><h2><span class="n">4</span>Safety</h2>
+<div class="seg" id="saf"><button type="button" data-v="notconfirmed">Not confirmed</button><button type="button" class="ok" data-v="safe">Safe shift</button><button type="button" class="warn" data-v="nearmiss">Near miss</button><button type="button" class="bad" data-v="incident">Incident</button></div>
+<div id="safx" hidden style="margin-top:10px"><label>Incident description (required)</label><textarea id="f-safdesc" placeholder="What happened, where, who"></textarea><label style="margin-top:8px">Immediate action</label><input id="f-safact" placeholder="Action taken"></div>
+</div>
+
+<div class="card"><h2><span class="n">5</span>Downtime<span class="sub" id="dtsum"></span></h2>
+<div class="list" id="dtlist"></div>
+<div class="btns" style="margin-top:8px"><button type="button" class="btn s" id="dtadd">+ Add downtime record</button></div>
+</div>
+
+<div class="card"><h2><span class="n">6</span>Materials</h2>
+<div class="seg" id="mat"><button type="button" class="ok" data-v="noissue">No issue</button><button type="button" class="warn" data-v="shortage">Shortage</button><button type="button" class="bad" data-v="affected">Production affected</button></div>
+<div id="matx" hidden style="margin-top:10px"><div class="row"><div><label>Material</label><input id="f-matname" placeholder="e.g. Clear coat, Sealer PVC"></div><div><label>Details</label><input id="f-matdet" placeholder="Qty, supplier, ETA"></div></div></div>
+</div>
+
+<div class="card"><h2><span class="n">7</span>Quality &amp; rework<span class="sub" id="qsum"></span></h2>
+<div class="list" id="dflist"></div>
+<div class="btns" style="margin-top:8px"><button type="button" class="btn s" id="dfadd">+ Add defect record</button></div>
+<div class="row" style="margin-top:10px"><div><label>Unique rework bodies (shift)</label><div class="stp"><button type="button" data-stp="-1" data-for="f-rwb">−</button><input type="number" inputmode="numeric" id="f-rwb" min="0" placeholder="NR"><button type="button" data-stp="1" data-for="f-rwb">+</button></div></div><div><label>Containment action</label><input id="f-cont" placeholder="Short text"></div></div>
+<div class="hint">Top issue, worst color and the Pareto chart are calculated from the defect records.</div>
+</div>
+
+<div class="card"><h2><span class="n">8</span>Manpower<span class="sub" id="mpsum"></span></h2>
+<label style="font-weight:700;color:var(--navy)">Day shift</label><div class="row"><div><label>Planned</label><input type="number" inputmode="numeric" id="f-mpp" min="0" placeholder="NR"></div><div><label>Present <small id="mpr-auto" style="font-weight:400;color:#5C6B76"></small></label><input type="number" inputmode="numeric" id="f-mpr" min="0" placeholder="NR"></div></div>
+<label style="margin-top:8px">Absent – day shift</label><div class="btns"><button type="button" class="btn s" id="abopen">Pick from roster</button><button type="button" class="btn s d" id="abclr">Remove all</button></div><div class="abs" id="abs"></div>
+<label style="margin-top:14px;font-weight:700;color:var(--navy)">Night shift</label><div class="row3"><div><label>Planned</label><input type="number" inputmode="numeric" id="f-npp" min="0" placeholder="NR"></div><div><label>Present <small id="npr-auto" style="font-weight:400;color:#5C6B76"></small></label><input type="number" inputmode="numeric" id="f-npr" min="0" placeholder="NR"></div><div><label>Overtime support (night only)</label><input type="number" inputmode="numeric" id="f-npo" min="0" placeholder="0"></div></div>
+<label style="margin-top:8px">Absent – night shift</label><div class="btns"><button type="button" class="btn s" id="nbopen">Pick from roster</button><button type="button" class="btn s d" id="nbclr">Remove all</button></div><div class="abs" id="nabs"></div>
+<label style="margin-top:10px">Manpower constraint (optional)</label><input id="f-mpc" placeholder="e.g. 2 sprayers short in color booth">
+</div>
+
+<div class="card"><h2><span class="n">9</span>Ready for next shift &amp; handover</h2>
+<div class="seg" id="rdy"><button type="button" class="ok" data-v="yes">Yes</button><button type="button" class="warn" data-v="conditional">Conditional</button><button type="button" class="bad" data-v="no">No</button></div>
+<div class="row" style="margin-top:10px"><div><label>Next-shift start</label><input type="time" id="f-nxt"></div><div><label>Constraints / material needs</label><input id="f-cons" placeholder="Short text"></div></div>
+<label style="margin-top:10px">Priority actions</label>
+<div class="list" id="aclist"></div>
+<div class="btns" style="margin-top:8px"><button type="button" class="btn s" id="acadd">+ Add action</button></div>
+<label style="margin-top:10px">General notes <span id="ntreq" class="kr" hidden>*</span> <span id="ntc" style="font-weight:400">(0/500)</span></label><textarea id="f-notes" maxlength="500" placeholder="Anything the next shift must know"></textarea><div id="ntmsg" class="hint kr" hidden>Add details for Conditional/No</div>
+</div>
+
+
+<div class="card"><h2><span class="n">10</span>Save / Preview / Export</h2>
+<div class="btns"><button type="button" class="btn" id="savedraft">Save draft</button><button type="button" class="btn n" id="finalize">Finalize report</button><button type="button" class="btn p" id="preview">Preview report</button></div>
+<div class="btns" style="margin-top:8px"><button type="button" class="btn" id="newrep">New report</button><button type="button" class="btn d" id="resetrep">Clear this report</button></div>
+<div class="hint">Everything autosaves on this device. Finalized reports stay editable.</div>
+</div>
+</div>
+
+<!-- ================= REPORT ================= -->
+<div id="t-report" hidden>
+<div class="card"><div class="btns"><button type="button" class="btn p" id="xpng">Export PNG</button><button type="button" class="btn n" id="xwa">Copy WhatsApp text</button><button type="button" class="btn" id="xxl">Export Excel / Google Sheets</button><button type="button" class="btn" id="xtxt">Show text</button></div>
+<div id="xpanel" hidden style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#F7F9FA"><b>Export saved reports</b><div class="hint">Two tabs: Day Shift (Morning) and Night Shift (Overlap). One row per saved report. No notes.</div><div class="row3" style="margin-top:8px"><div><label>From date</label><input type="date" id="xp-from"></div><div><label>To date</label><input type="date" id="xp-to"></div><div><label>Prepared by</label><select id="xp-by"><option value="">All users</option></select></div></div><div class="hint" id="xp-cnt" style="margin-top:6px"></div><div class="btns" style="margin-top:10px"><button type="button" class="btn p" id="xp-gs">Create Google Sheet ↗</button><a class="btn n" id="xp-xlsx" hidden target="_blank" rel="noopener" style="text-decoration:none">Download xlsx</a><button type="button" class="btn" id="xp-copy">Copy table</button></div><div class="hint" id="xp-msg" style="margin-top:6px"></div></div>
+<textarea id="watxt" hidden readonly style="margin-top:10px;min-height:220px;font-family:Consolas,Menlo,monospace;font-size:13px"></textarea></div>
+<div class="rpwrap" id="rpwrap"><div class="rp" id="rp"></div></div>
+</div>
+
+<!-- ================= HISTORY ================= -->
+<div id="t-history" hidden>
+<div class="card"><h2>Saved reports<span class="sub">shared – every device</span></h2><div class="btns" style="margin-bottom:8px"><button type="button" class="btn s" id="hrefresh">Refresh</button><span class="hint" id="hstat" style="align-self:center"></span></div><div class="hist" id="hist"></div></div>
+</div>
+
+<!-- ================= SETTINGS ================= -->
+<div id="t-settings" hidden>
+<div class="card"><h2>Buffer maximums</h2><div class="hint">Fill % = current ÷ maximum. Green at 75% or more, red below 75%.</div><div id="s-buf"></div></div>
+<div class="card"><h2>Plan &amp; time</h2>
+<div class="row"><div><label>Default daily plan</label><input type="number" inputmode="numeric" id="s-plan"></div><div><label>Line rate (bodies / hour)</label><input type="number" inputmode="decimal" id="s-jph" step="0.1"></div></div>
+<label style="margin-top:10px">Breaks excluded from planned minutes (one per line, HH:MM-HH:MM)</label><textarea id="s-breaks"></textarea>
+<div class="hint" id="s-mins"></div></div>
+<div class="card"><h2>Required posts (data completeness)</h2><div class="chips" id="s-req"></div><div class="hint">Stations that must be posted every slot. Others are optional.</div></div>
+<div class="card"><h2>Defect types (one per line)</h2><textarea id="s-def"></textarea></div>
+<div class="card"><h2>Colors (one per line)</h2><textarea id="s-col"></textarea></div>
+<div class="card"><h2>Roster</h2><div class="hint" id="s-ros"></div></div>
+<div class="card"><div class="btns"><button type="button" class="btn p" id="s-save">Save settings</button><button type="button" class="btn" id="s-reset">Restore defaults</button></div></div>
+</div>
+</div>
+
+<div class="fab" id="fab"><button type="button" class="btn" id="fab-save">Save</button><button type="button" class="btn p" id="fab-prev">Report</button><button type="button" class="btn n" id="fab-wa">WhatsApp</button></div>
+<div id="sheet" hidden></div>
+<div id="msg" class="msg" hidden></div>
+
+<script>
+'use strict';
+const ROSTER=[{"i":"3484","en":"Mohamed Abdel-Rahman Mostafa","ar":"م. محمد عبد الرحمن مصطفى","st":"Supervision","sh":"Morning"},{"i":"244","en":"Essam Amr Eid","ar":"عصام عمرو عيد","st":"Supervision","sh":"Morning"},{"i":"252","en":"Sayed Mahmoud Sayed","ar":"سيد محمود سيد","st":"Supervision","sh":"Morning"},{"i":"1113","en":"Abdel-Moneim Samir Fathy","ar":"عبد المنعم سمير فتحي","st":"Supervision","sh":"Morning"},{"i":"3409","en":"Tarek Mohamed Mekhimar Gad","ar":"م. طارق محمد مخيمر جاد","st":"Supervision","sh":"Evening 1"},{"i":"507","en":"Ali Fathy Ali Nour El-Din","ar":"علي فتحي علي نور الدين","st":"Supervision","sh":"Evening 1"},{"i":"823","en":"Rabie Mohamed Abdel-Razek","ar":"ربيع محمد عبدالرازق","st":"PT/ED Lab","sh":"Morning"},{"i":"3073","en":"Ahmed Raafat Abdallah","ar":"أحمد رأفت عبد الله","st":"PT/ED Lab","sh":"Morning"},{"i":"367","en":"Ramadan Mohamed Shawkat","ar":"رمضان محمد شوكت","st":"Pre-clean / Washing","sh":"Morning"},{"i":"3505","en":"Mahmoud Ibrahim Hussein","ar":"محمود إبراهيم حسين عبد العزيز","st":"Pre-clean / Washing","sh":"Morning"},{"i":"3408","en":"Omar Magdy Hassanein Ibrahim","ar":"عمر مجدي حسنين إبراهيم","st":"Pre-clean / Washing","sh":"Evening 1"},{"i":"3095","en":"Abdallah Fouad Bashir Abdel-Fattah","ar":"عبد الله فؤاد بشير عبد الفتاح","st":"Paint Mix","sh":"Morning"},{"i":"3393","en":"Ayman Mohamed Abdallah","ar":"أيمن محمد عبد الله","st":"Paint Mix","sh":"Morning"},{"i":"3508","en":"Ramadan Mahmoud Mahmoud","ar":"رمضان جمال محمود بيومي","st":"Paint Mix","sh":"Morning"},{"i":"3453","en":"Amr Abdel-Hady Abdel-Aal","ar":"عمرو عبد الهادي عبد العال","st":"Paint Mix","sh":"Evening 1"},{"i":"846","en":"Ismail Mohamed Ismail","ar":"إسماعيل محمد إسماعيل","st":"Sealer","sh":"Morning"},{"i":"3093","en":"Ramadan Mohamed Ahmed Mohamed Refaey","ar":"رمضان محمد أحمد محمد رفاعي","st":"Sealer","sh":"Morning"},{"i":"3102","en":"Ahmed Hussein Hassan Mohamed Hegab","ar":"أحمد حسين حسن محمد حجاب","st":"Sealer","sh":"Morning"},{"i":"3431","en":"Ahmed Saeed Abdel-Aziz Mohamed","ar":"أحمد سعيد عبد العزيز محمد","st":"Sealer","sh":"Morning"},{"i":"3447","en":"Ahmed Wassim Kamel Tolba","ar":"أحمد وسيم كامل طلبه","st":"Sealer","sh":"Morning"},{"i":"3500","en":"Sayed Tarek Sayed","ar":"سيد طارق سيد مبروك","st":"Sealer","sh":"Morning"},{"i":"3518","en":"Youssef Salah Mohamed","ar":"يوسف صلاح محمد","st":"Sealer","sh":"Morning"},{"i":"3519","en":"Mohamed Abdel-Salam","ar":"محمد عبد السلام","st":"Sealer","sh":"Morning"},{"i":"3530","en":"Ali Abdel-Aziz Mansour","ar":"علي عبد العزيز منصور","st":"Sealer","sh":"Morning"},{"i":"3531","en":"Abdel-Rahman Alaa Ibrahim","ar":"عبد الرحمن علاء إبراهيم","st":"Sealer","sh":"Morning"},{"i":"3528","en":"Tamer Mamdouh Ali","ar":"تامر ممدوح علي","st":"Sealer","sh":"Evening 1"},{"i":"3100","en":"Mohamed Rabie Abbas","ar":"محمد ربيع عباس","st":"Sealer","sh":"Evening 1"},{"i":"3114","en":"Ramadan Saeed Ramadan Ahmed","ar":"رمضان سعيد رمضان أحمد","st":"Sealer","sh":"Evening 1"},{"i":"3207","en":"Mohamed Mahmoud Ahmed Deif Mohareb","ar":"محمد محمود أحمد ضيف محارب","st":"Sealer","sh":"Evening 1"},{"i":"3208","en":"Ahmed Taha Abdel-Rasoul","ar":"أحمد طه عبد الرسول","st":"Sealer","sh":"Evening 1"},{"i":"3428","en":"Abdel-Fattah Ahmed Abdel-Fattah","ar":"عبد الفتاح أحمد عبد الفتاح","st":"Sealer","sh":"Evening 1"},{"i":"3501","en":"Youssef Hany Shaaban","ar":"يوسف هاني شعبان العليم","st":"Sealer","sh":"Evening 1"},{"i":"3522","en":"Emad Samy Fattouh","ar":"عماد سامي فتوح السيد","st":"Sealer","sh":"Evening 1"},{"i":"3123","en":"Ahmed Fathy Taha","ar":"أحمد فتحي طه","st":"Metal Finishing","sh":"Morning"},{"i":"3406","en":"Abdallah Mabrouk Abdel-Hamid Abdallah","ar":"عبدالله مبروك عبدالحميد عبدالله","st":"Metal Finishing","sh":"Morning"},{"i":"3543","en":"Wael Mohamed Hamed","ar":"وائل محمد حامد","st":"Metal Finishing","sh":"Morning"},{"i":"3238","en":"Ahmed Samir Mohamed Maher","ar":"أحمد سمير محمد ماهر","st":"ELPO Sanding","sh":"Morning"},{"i":"3473","en":"Mohamed Abdel-Mawla Abdel-Hakim Mohamed","ar":"محمد عبد المولى عبد الحكيم محمد","st":"ELPO Sanding","sh":"Morning"},{"i":"3487","en":"Mohamed Samir Menshawy","ar":"محمد سمير منشاوي","st":"ELPO Sanding","sh":"Morning"},{"i":"3488","en":"Mohamed Atef Saeed","ar":"محمد عاطف سعيد","st":"ELPO Sanding","sh":"Evening 1"},{"i":"3524","en":"Mahmoud Atef Abdel-Halim","ar":"محمود عاطف عبد الحليم","st":"ELPO Sanding","sh":"Evening 1"},{"i":"3069","en":"Hany Mohamed Ibrahim Nassar","ar":"هاني محمد إبراهيم نصار","st":"Primer Booth","sh":"Morning"},{"i":"3390","en":"Ali Shaaban Abdel-Baseer","ar":"علي شعبان عبد البصير","st":"Primer Booth","sh":"Morning"},{"i":"3392","en":"Mohamed Ramadan Mansour","ar":"محمد رمضان منصور","st":"Primer Booth","sh":"Morning"},{"i":"3557","en":"Ahmed Abdel-Mohsen Abdel-Hamid","ar":"أحمد عبد المحسن عبد الحميد","st":"Primer Booth","sh":"Morning"},{"i":"3573","en":"Mohamed Salama Mohamed Shaaban","ar":"محمد سلامة محمد شعبان","st":"Primer Booth","sh":"Morning"},{"i":"3067","en":"Medhat Ahmed Mohamed Abdel-Hassan","ar":"مدحت أحمد محمد عبد الحسان","st":"Primer Booth","sh":"Evening 1"},{"i":"3432","en":"Ali Rezk Sayed Ali","ar":"علي رزق سيد علي","st":"Primer Booth","sh":"Evening 1"},{"i":"533","en":"Adel Abo El-Wafa Mohamed","ar":"عادل أبو الوفا محمد","st":"Primer Sanding","sh":"Morning"},{"i":"2856","en":"Hany Antar El-Sayed Abo El-Ela","ar":"هاني عنتر السيد أبو العلا","st":"Primer Sanding","sh":"Morning"},{"i":"3084","en":"Saad Abdel-Monsef Morsy Farag","ar":"سعد عبد المنصف مرسي فرج","st":"Primer Sanding","sh":"Morning"},{"i":"10170","en":"Mohamed Ibrahim Zakaria","ar":"محمد إبراهيم زكريا","st":"Primer Sanding","sh":"Morning"},{"i":"10186","en":"Ehab Nabil Abdel-Halim Ramadan","ar":"إيهاب نبيل عبد الحليم رمضان","st":"Primer Sanding","sh":"Morning"},{"i":"3504","en":"Abdel-Rahman Ashraf Shehata","ar":"عبد الرحمن أشرف شحاتة كمال","st":"Primer Sanding","sh":"Evening 1"},{"i":"3536","en":"Abdel-Rahman Ashmawy Abdel-Moneim Sayed","ar":"عبد الرحمن عشماوي عبد المنعم سيد","st":"Primer Sanding","sh":"Evening 1"},{"i":"524","en":"Ahmed Ibrahim Abdel-Latif","ar":"أحمد إبراهيم عبد اللطيف","st":"Color Booth","sh":"Morning"},{"i":"569","en":"Yasser Ahmed Ahmed Gad","ar":"ياسير أحمد أحمد جاد","st":"Color Booth","sh":"Morning"},{"i":"1141","en":"Ahmed Fathy Mohamed","ar":"أحمد فتحي محمد","st":"Color Booth","sh":"Morning"},{"i":"1159","en":"Mohamed Hussein","ar":"محمد حسين السيد حسين","st":"Color Booth","sh":"Morning"},{"i":"3124","en":"Mahmoud Fouad Rabie Emam Ali","ar":"محمود فؤاد ربيع إمام علي","st":"Color Booth","sh":"Morning"},{"i":"3474","en":"Mohamed Mahmoud Abdel-Aaty Mansour","ar":"محمد محمود عبد العاطي منصور","st":"Color Booth","sh":"Morning"},{"i":"3510","en":"Mahmoud Raafat El-Sayed Hussein","ar":"محمود رأفت السيد حسين","st":"Color Booth","sh":"Morning"},{"i":"3596","en":"Abdel-Rahman Mahmoud Mohamed Moussa","ar":"عبد الرحمن محمود محمد موسى","st":"Color Booth","sh":"Morning"},{"i":"3236","en":"Ragab Mahfouz El-Sayed El-Awady","ar":"رجب محفوظ السيد العوضي","st":"Color Booth","sh":"Evening 1"},{"i":"3449","en":"Mohamed Yousry Mohamed","ar":"محمد يسري محمد","st":"Color Booth","sh":"Evening 1"},{"i":"3503","en":"Youssef Ibrahim Abdel-Rahman","ar":"يوسف إبراهيم عبد الرحمن صالح","st":"Color Booth","sh":"Evening 1"},{"i":"3509","en":"Mohamed El-Sayed Hussein Ahmed","ar":"محمد السيد حسين أحمد","st":"Color Booth","sh":"Evening 1"},{"i":"242","en":"Eid Saeed El-Anwar","ar":"عيد سعيد الأنور","st":"Repair","sh":"Morning"},{"i":"2847","en":"Ramy Nabil Youssef Ahmed","ar":"رامي نبيل يوسف أحمد","st":"Repair","sh":"Morning"},{"i":"3235","en":"Mohamed Gamal Abo El-Saoud","ar":"محمد جمال أبو السعود","st":"Repair","sh":"Morning"},{"i":"3237","en":"Ahmed Adly Abd El-Ilah Ahmed","ar":"أحمد عدلي عبد الاه أحمد","st":"Repair","sh":"Morning"},{"i":"3421","en":"Ali El-Sayed Ismail Ali","ar":"علي السيد إسماعيل علي","st":"Repair","sh":"Morning"},{"i":"3502","en":"Ahmed Khairy Abdel-Karim","ar":"أحمد خيري عبد الكريم عبد الباقي","st":"Repair","sh":"Morning"},{"i":"3533","en":"Mohamed Shaker Mohamed El-Sayed Ghoneim","ar":"محمد شاكر محمد السيد غنيم","st":"Repair","sh":"Morning"},{"i":"3535","en":"Eslam Ahmed Abdel-Azim Ahmed","ar":"إسلام أحمد عبد العظيم أحمد","st":"Repair","sh":"Morning"},{"i":"3589","en":"Mohamed Hussein Hamza Soliman","ar":"محمد حسين حمزة سليمان","st":"Repair","sh":"Morning"},{"i":"3590","en":"Hany Mostafa Abdel-Halim","ar":"هاني مصطفى عبد الحليم","st":"Repair","sh":"Morning"},{"i":"310","en":"Osama Mohamed Ahmed Khalil","ar":"أسامة محمد أحمد خليل","st":"Repair","sh":"Morning"},{"i":"528","en":"Taha Mohamed El-Mahdy","ar":"طه محمد المهدي","st":"Repair","sh":"Evening 1"},{"i":"3098","en":"Mohamed Omar Abdel-Moneim Mohamed","ar":"محمد عمر عبد المنعم محمد","st":"Repair","sh":"Evening 1"},{"i":"3423","en":"Mostafa Adel Abdel-Ghany","ar":"مصطفى عادل عبد الغني","st":"Repair","sh":"Evening 1"},{"i":"3486","en":"Mohamed Mohsen Mohamed","ar":"محمد محسن محمد","st":"Repair","sh":"Evening 1"},{"i":"3517","en":"Mohamed Khaled Obeid","ar":"محمد خالد عبيد","st":"Repair","sh":"Evening 1"},{"i":"238","en":"Alaa Hussein El-Dardiry","ar":"علاء حسين الدرديري","st":"Spot Repair","sh":"Morning"},{"i":"3373","en":"Belal El-Sayed Hawary","ar":"بلال السيد هواري","st":"Spot Repair","sh":"Morning"},{"i":"3422","en":"Amr Magdy Ali","ar":"عمرو مجدي علي","st":"Spot Repair","sh":"Morning"},{"i":"3534","en":"Waleed Hassan Ahmed Mohamed","ar":"وليد حسن أحمد محمد","st":"Spot Repair","sh":"Morning"},{"i":"568","en":"Khaled Abdel-Hamid Mohamed","ar":"خالد عبد الحميد محمد","st":"Spot Repair","sh":"Evening 1"},{"i":"3547","en":"Mostafa Ezzat Fathy","ar":"مصطفى عزت فتحي","st":"Spot Repair","sh":"Evening 1"},{"i":"3492","en":"Yassin Hassan Ibrahim","ar":"ياسين حسن إبراهيم","st":"Wax","sh":"Morning"},{"i":"3506","en":"Amr Attia Abd El-Naeem Abo El-Gheit","ar":"عمرو عطية عبد النعيم أبو الجيت","st":"Wax","sh":"Morning"},{"i":"514","en":"Adel Ali El-Sayed","ar":"عادل علي السيد","st":"Wax","sh":"Evening 1"},{"i":"382","en":"Ahmed Nabil Abdel-Fattah El-Morsy","ar":"أحمد نبيل عبد الفتاح المرسي","st":"Q. Gate","sh":"Morning"},{"i":"511","en":"Belal Ibrahim Taha","ar":"بلال إبراهيم طه","st":"Q. Gate","sh":"Morning"},{"i":"3066","en":"Amr Ahmed Moussa Marzouk","ar":"عمرو أحمد موسى مرزوق","st":"Q. Gate","sh":"Morning"}];
+const $=id=>document.getElementById(id);
+const SLOTS=['09:30','12:30','15:30','17:30','20:30'];
+const MODELS=[['x3','BMW X3'],['sx11','Geely SX11'],['ss11','Geely SS11']];
+const STATIONS=[
+ {id:'ent',n:'Body Entrance',a:'ENT',k:'out'},
+ {id:'elpo_o',n:'ELPO Output',a:'ELPO',k:'out'},
+ {id:'elpo',n:'ELPO Buffer',a:'ELPO B',k:'buf'},
+ {id:'seal_o',n:'Sealer/PVC Output',a:'SEAL',k:'out'},
+ {id:'sealer',n:'Sealer/PVC Buffer',a:'SEAL B',k:'buf'},
+ {id:'eds_o',n:'ELPO Sanding Output',a:'EDS',k:'out'},
+ {id:'edsand',n:'ELPO Sanding Buffer',a:'EDS B',k:'buf'},
+ {id:'prs_o',n:'Primer Spraying Output',a:'PRS',k:'out'},
+ {id:'prsd_o',n:'Primer Sanding Output',a:'PRSD',k:'out'},
+ {id:'prsdb',n:'Primer Sanding Buffer',a:'PRSD B',k:'buf'},
+ {id:'primer',n:'Primer Buffer',a:'PRS B',k:'buf'},
+ {id:'tc_o',n:'Color Spraying Output',a:'TC',k:'out'},
+ {id:'color',n:'Color Buffer',a:'TC B',k:'buf'},
+ {id:'rep_o',n:'Repair Output',a:'REP',k:'loop'},
+ {id:'repair',n:'Spot Repair Buffer',a:'SPOT B',k:'buf'},
+ {id:'psout',n:'Paintshop Output (Spot Repair)',a:'OUT',k:'out'},
+ {id:'wip',n:'Paintshop WIP',a:'WIP',k:'wip'}];
+const ALL=STATIONS;const POSTABLE=STATIONS;
+const BUFS=STATIONS.filter(s=>s.k==='buf').map(s=>[s.id,s.n]);
+const BUFDEF={elpo:'ED oven cooling till sealer entry waiting area',sealer:'from oven cooling till waiting area two only',edsand:'from start of ED sanding till primer tack rag',primer:'from primer oven cooling area till end of primer buffer line',prsdb:'from start till color tack rag',color:'from color oven cooling area till end of repair line',repair:'OH WAX · WAX · Heavy Repair · Spot Repair · Audit · Inspection'};
+const bufMax=b=>num((SET.buffers[b]||{}).max);const bufFill=b=>{const a=bufVal(b),m=bufMax(b);return (a===null||!m)?null:100*a/m};const bufTxt=b=>{const a=bufVal(b),m=bufMax(b),f=bufFill(b);return (a===null?'NR':a)+' / '+(m??'–')+(f===null?'':' = '+Math.round(f)+'%')};
+const DT_REASONS=['Equipment','Material','Quality','Manpower','Other'];
+const DEF_SET={buffers:{elpo:{max:11},sealer:{max:2},edsand:{max:5},primer:{max:15},prsdb:{max:4},color:{max:12},repair:{max:6}},plan:40,jph:4,
+ breaks:['09:30-09:45','12:00-12:30','15:00-15:15','17:00-17:30'],required:['ent','elpo_o','elpo','seal_o','sealer','eds_o','edsand','prs_o','prsd_o','prsdb','primer','tc_o','color','rep_o','repair','psout','wip'],
+ defects:['Dirt / Dust','Crater','Sag / Run','Orange peel','Scratch','Pinhole','Fish eye','Overspray','Dry spray','Mapping','Seed','Touch-up','Other'],
+ colors:['White','Black','Grey','Silver','Blue','Red','Brown','Green','Other']};
+const K={set:'ss2_settings',cur:'ss2_current',rep:'ss2_reports'};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SET=Object.assign({},DEF_SET,LS.get(K.set,{}));SET.buffers=Object.assign({},DEF_SET.buffers,SET.buffers||{});
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>(v===''||v===null||v===undefined||isNaN(+v))?null:Math.round(+v);
+const mins=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):null};
+const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return d||'–';const dt=new Date(+m[1],+m[2]-1,+m[3]);return dt.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})};
+const SHIFT={morning:'Morning 07:00–15:30',overlap:'Overlap 12:00–20:30'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AREAS=[['ohwax','OH WAX'],['wax','WAX'],['heavy','Heavy Repair'],['spot','Spot Repair'],['audit','Audit'],['insp','Inspection']];
+const areaSum=q=>{if(!q||!q.areas)return null;let t=0,any=false;AREAS.forEach(([a])=>{const v=num(q.areas[a]);if(v!==null){t+=v;any=true}});return any?t:null};const areaTxt=q=>q&&q.areas?AREAS.filter(([a])=>num(q.areas[a])!==null).map(([a,n])=>n+' '+num(q.areas[a])).join(' · '):'';
+const modelSum=q=>{if(!q)return null;let t=0,any=false;MODELS.forEach(([m])=>{const v=num(q[m]);if(v!==null){t+=v;any=true}});return any?t:null};
+const blankPost=s=>s.id==='repair'?{v:null,x3:null,sx11:null,ss11:null,areas:{ohwax:null,wax:null,heavy:null,spot:null,audit:null,insp:null},note:'',rep:false}:s.k==='buf'?{v:null,x3:null,sx11:null,ss11:null,note:'',rep:false}:s.k==='wip'?{v:null,note:'',rep:false}:{x3:null,sx11:null,ss11:null,pr:null,note:'',rep:false};
+function blankReport(){const posts={};ALL.forEach(s=>{posts[s.id]={};SLOTS.forEach(sl=>{posts[s.id][sl]=blankPost(s)})});
+ const bufs={};BUFS.forEach(([b])=>bufs[b]={age:''});const conf={};SLOTS.forEach(s=>conf[s]=false);
+ return {id:uid(),createdAt:new Date().toISOString(),updatedAt:'',status:'draft',date:today(),shift:'overlap',by:'',plan:39,planB:Object.assign({},DEF_PLANB),owip:null,slot:'15:30',posts,bufs,conf,
+  safety:{status:'notconfirmed',desc:'',action:''},downtime:[],materials:{status:'noissue',material:'',details:''},quality:{defects:[],rwb:null,cont:''},
+  manpower:{planned:null,present:null,presentManual:false,absent:[],night:{planned:null,present:null,ot:null,presentManual:false,absent:[]},constraint:''},handover:{ready:'',next:'',actions:[],cons:'',notes:''}}}
+let R=null;
+/* ---------- planned minutes ---------- */
+function netMinutes(slot){const end=mins(slot);let m=end-7*60;(SET.breaks||[]).forEach(b=>{const p=b.split('-');const a=mins(p[0]?.trim()),z=mins(p[1]?.trim());if(a===null||z===null)return;const s=Math.max(a,7*60),e=Math.min(z,end);if(e>s)m-=(e-s)});return Math.max(0,m)}
+const M_END=()=>netMinutes('20:30');
+const target=slot=>{const D=planTotal()||0;const me=M_END();if(!me)return 0;return Math.min(D,Math.round(D*netMinutes(slot)/me))};
+const slotIdx=s=>SLOTS.indexOf(s);
+/* ---------- posts math ---------- */
+const kind=st=>(ALL.find(s=>s.id===st)||{}).k;
+const prAt=(st,sl)=>{const k=kind(st);if(k==='buf'||k==='wip')return null;const p=R.posts[st]&&R.posts[st][sl];if(!p||!p.rep)return null;return num(p.pr)};
+const prList=sl=>POSTABLE.filter(s=>(prAt(s.id,sl)||0)>0).map(s=>s.a+' '+prAt(s.id,sl));
+function cum(st,sl){const k=kind(st);const p=R.posts[st]&&R.posts[st][sl];if(!p||!p.rep)return null;if(k==='buf'||k==='wip'){if(st==='repair'){const t=areaSum(p);if(t!==null)return t}if(k==='buf'){const ms=modelSum(p);if(ms!==null)return ms}return num(p.v)}return (num(p.x3)||0)+(num(p.sx11)||0)+(num(p.ss11)||0)}
+const bufVal=b=>cum(b,R.slot);
+function prevCum(st,sl){const i=slotIdx(sl);if(i<=0)return 0;const p=cum(st,SLOTS[i-1]);return p}
+function slotOut(st,sl){const k=kind(st);if(k==='buf'||k==='wip')return null;const c=cum(st,sl);if(c===null)return null;const p=prevCum(st,sl);if(p===null)return null;return c-p}
+function flowRatio(st,sl){const o=slotOut(st,sl);if(o===null)return null;const i=slotIdx(sl);const h=(netMinutes(sl)-(i>0?netMinutes(SLOTS[i-1]):0))/60;const jph=+SET.jph||4;if(h<=0)return null;return o/(jph*h)}
+const frClass=r=>r===null?'n':r>=.95?'g':r>=.8?'a':'r';
+function bottleneck(){let best=null;BUFS.forEach(([b,n])=>{const f=bufFill(b);if(f===null)return;if(!best||f<best.f)best={b,n,f}});return best?best.n+' '+Math.round(best.f)+'% ('+bufVal(best.b)+'/'+bufMax(best.b)+')':'Insufficient data'}
+function completeness(){const i=slotIdx(R.slot);const req=reqList();let due=0,rep=0;req.forEach(st=>{for(let k=0;k<=i;k++){due++;if(R.posts[st]&&R.posts[st][SLOTS[k]]&&R.posts[st][SLOTS[k]].rep)rep++}});return due?{pct:100*rep/due,due,rep}:{pct:null,due:0,rep:0}}
+const reqList=()=>(SET.required||[]).filter(st=>POSTABLE.some(s=>s.id===st));
+function missingPosts(){return reqList().filter(st=>!(R.posts[st]&&R.posts[st][R.slot]&&R.posts[st][R.slot].rep)).map(st=>ALL.find(s=>s.id===st)?.a||st)}
+/* Paint Shop Out not posted → Spot Repair out stands in for it (flagged everywhere) */
+function actualOut(sl){const o=cum('psout',sl);return {v:o,src:o===null?null:'out'}}
+function kpis(){const sl=R.slot,T=target(sl),AO=actualOut(sl),A=AO.v;const slotAtt=(A===null||!T)?null:100*A/T;const D=planTotal();const att=(A===null||!D)?null:100*A/D;const gap=A===null?null:A-T;const takt=D?M_END()/D:null;
+ const rec=cum('ent',sl);const wip=cum('wip',sl);
+ const insp=cum('psout',sl);const rwb=num(R.quality.rwb);const rw=(rwb===null||!insp)?null:100*rwb/insp;
+ const dt=R.downtime.reduce((a,d)=>a+(dur(d)||0),0);const pl=num(R.manpower.planned),pr=num(R.manpower.present);const attd=(pl&&pr!==null)?100*pr/pl:null;
+ const N=R.manpower.night||{};const npl=num(N.planned),npr=num(N.present);const nattd=(npl&&npr!==null)?100*npr/npl:null;const lost=takt?dt/takt:null;
+ const cp=completeness();return {T,A,src:AO.src,att,slotAtt,D,gap,wip,rec,insp,rwb,rw,dt,takt,lost,attd,pl,pr,ot:num(N.ot)||0,npl,npr,not:num(N.ot)||0,nattd,cp,bn:bottleneck()}}
+const dur=d=>{const a=mins(d.start),b=mins(d.end);if(a===null||b===null)return null;let x=b-a;if(x<0)x+=1440;return x};
+const bufStatus=b=>{const f=bufFill(b);if(f===null)return 'n';return f>=75?'g':'r'};
+const BUFTXT={g:'75% or more',r:'Below 75%',n:'NR'};
+const cls=(v,g,a,inv)=>v===null?'n':inv?(v<=g?'g':v<=a?'a':'r'):(v>=g?'g':v>=a?'a':'r');
+const pct=v=>v===null?'N/A':Math.round(v)+'%';
+const sgn=v=>v===null?'N/A':(v>0?'+':'')+v;
+/* ---------- quality calcs ---------- */
+function qcalc(){const by={},byc={};let tot=0;R.quality.defects.forEach(d=>{const c=num(d.count)||0;if(!c)return;tot+=c;const t=d.type||'Other';by[t]=(by[t]||0)+c;if(d.color){byc[d.color]=(byc[d.color]||0)+c}});
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1]);const col=Object.entries(byc).sort((a,b)=>b[1]-a[1]);return {tot,top,col,topIssue:top[0]?top[0][0]:'–',topCount:top[0]?top[0][1]:0,worstColor:col[0]?col[0][0]:'–'}}
+/* ---------- save ---------- */
+let saveT=null;function save(now){R.updatedAt=new Date().toISOString();const reps=LS.get(K.rep,[]);const i=reps.findIndex(x=>x.id===R.id);if(i>=0)reps[i]=R;else reps.unshift(R);LS.set(K.rep,reps);LS.set(K.cur,R.id);$('savest').textContent=(R.status==='final'?'Final':'Draft')+' · saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});if(now)shareSave()}
+function autosave(){dirtyLocal=true;clearTimeout(saveT);saveT=setTimeout(()=>save(false),400);refreshCalc()}
+function msg(t,bad){const m=$('msg');m.textContent=t;m.className='msg'+(bad?' bad':'');m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,2600)}
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['entry','report','history','settings'].forEach(x=>$('t-'+x).hidden=x!==t);$('fab').hidden=t!=='entry';if(t==='report')renderReport();if(t==='history')renderHist();if(t==='settings')renderSettings();window.scrollTo({top:0})}
+/* ---------- entry binding ---------- */
+const notesNeeded=()=>(R.handover.ready==='conditional'||R.handover.ready==='no')&&!(R.handover.notes||'').trim();
+function paintNotes(){const need=R.handover.ready==='conditional'||R.handover.ready==='no';$('ntreq').hidden=!need;$('ntmsg').hidden=!notesNeeded();$('f-notes').style.borderColor=notesNeeded()?'var(--r)':''}
+function gateNotes(){if(notesNeeded()){msg('Add details for Conditional/No',true);showTab('entry');$('f-notes').focus();return false}return true}
+function bindText(id,get,set){const el=$(id);el.value=get()??'';el.oninput=()=>{set(el.value);autosave()}}
+function bindNum(id,get,set){const el=$(id);const v=get();el.value=v===null||v===undefined?'':v;el.oninput=()=>{set(num(el.value));autosave()}}
+document.querySelectorAll('[data-stp]').forEach(b=>b.onclick=()=>{const el=$(b.dataset.for);const v=(num(el.value)||0)+(+b.dataset.stp);el.value=Math.max(0,v);el.dispatchEvent(new Event('input'))});
+function seg(id,get,set,after){const el=$(id);const paint=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===get()))};paint();[...el.children].forEach(c=>c.onclick=()=>{set(c.dataset.v);paint();if(after)after();autosave()})}
+function loadEntry(){
+ bindText('f-date',()=>R.date,v=>R.date=v);$('f-shift').value=R.shift;$('f-shift').onchange=()=>{R.shift=$('f-shift').value;autosave()};
+ bindText('f-by',()=>R.by,v=>R.by=v);const syncPlan=()=>{R.plan=planTotal();$('f-plan').value=R.plan??''};BRANDS.forEach(([b])=>bindNum('f-plan-'+b,()=>planOf(b),v=>{R.planB[b]=v===null?DEF_PLANB[b]:v;syncPlan()}));syncPlan();
+ renderSlots();renderFT();renderBufs();
+ seg('saf',()=>R.safety.status,v=>R.safety.status=v,()=>$('safx').hidden=!(R.safety.status==='nearmiss'||R.safety.status==='incident'));$('safx').hidden=!(R.safety.status==='nearmiss'||R.safety.status==='incident');
+ bindText('f-safdesc',()=>R.safety.desc,v=>R.safety.desc=v);bindText('f-safact',()=>R.safety.action,v=>R.safety.action=v);
+ renderDT();seg('mat',()=>R.materials.status,v=>R.materials.status=v,()=>$('matx').hidden=R.materials.status==='noissue');$('matx').hidden=R.materials.status==='noissue';
+ bindText('f-matname',()=>R.materials.material,v=>R.materials.material=v);bindText('f-matdet',()=>R.materials.details,v=>R.materials.details=v);
+ renderDF();bindNum('f-rwb',()=>R.quality.rwb,v=>R.quality.rwb=v);bindText('f-cont',()=>R.quality.cont,v=>R.quality.cont=v);
+ bindNum('f-mpp',()=>R.manpower.planned,v=>{R.manpower.planned=v;autoPresent('day')});bindNum('f-mpr',()=>R.manpower.present,v=>{R.manpower.present=v;R.manpower.presentManual=v!==null;autoPresent('day')});bindNum('f-npp',()=>R.manpower.night.planned,v=>{R.manpower.night.planned=v;autoPresent('night')});bindNum('f-npr',()=>R.manpower.night.present,v=>{R.manpower.night.present=v;R.manpower.night.presentManual=v!==null;autoPresent('night')});bindNum('f-npo',()=>R.manpower.night.ot,v=>R.manpower.night.ot=v);autoPresent('day');autoPresent('night');bindText('f-mpc',()=>R.manpower.constraint,v=>R.manpower.constraint=v);renderAbs();
+ seg('rdy',()=>R.handover.ready,v=>R.handover.ready=v,paintNotes);bindText('f-nxt',()=>R.handover.next,v=>R.handover.next=v);bindText('f-cons',()=>R.handover.cons,v=>R.handover.cons=v);renderAC();
+ bindText('f-notes',()=>R.handover.notes,v=>{R.handover.notes=v;$('ntc').textContent='('+v.length+'/500)';paintNotes()});$('ntc').textContent='('+(R.handover.notes||'').length+'/500)';paintNotes();
+ $('savest').textContent=R.status==='final'?'Final':'Draft';refreshCalc()}
+function refreshCalc(){const i=slotIdx(R.slot);const req=reqList();const n=req.filter(st=>R.posts[st]&&R.posts[st][R.slot]&&R.posts[st][R.slot].rep).length;$('slotdone').textContent=n+'/'+req.length+' required posts';$('slotbar').style.width=(req.length?100*n/req.length:0)+'%';
+ const dt=R.downtime.reduce((a,d)=>a+(dur(d)||0),0);$('dtsum').textContent=R.downtime.length?R.downtime.length+' record(s) · '+dt+' min':'none';
+ const q=qcalc();$('qsum').textContent=q.tot?q.tot+' defects · top: '+q.topIssue:'no records';
+ const pl=num(R.manpower.planned),pr=num(R.manpower.present);const N=R.manpower.night||{};const npl=num(N.planned),npr=num(N.present);$('mpsum').textContent=((pl&&pr!==null)?'Day '+pr+'/'+pl+' ('+Math.round(100*pr/pl)+'%)':'')+((npl&&npr!==null)?' · Night '+npr+'/'+npl+' ('+Math.round(100*npr/npl)+'%)':'');
+ renderDQ()}
+/* ---------- slots ---------- */
+function renderSlots(){const c=$('slots');c.innerHTML='';SLOTS.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='chip'+(R.conf[s]?' done':'');b.setAttribute('aria-pressed',R.slot===s);b.textContent=s;b.onclick=()=>{R.slot=s;renderSlots();renderFT();renderBufs();autosave()};c.appendChild(b)})}
+$('copyprev').onclick=()=>{const i=slotIdx(R.slot);if(i<1){msg('No previous slot for 09:30',true);return}const p=SLOTS[i-1];let n=0;POSTABLE.forEach(s=>{const a=R.posts[s.id][p],b=R.posts[s.id][R.slot];if(a.rep&&!b.rep){Object.assign(b,JSON.parse(JSON.stringify(a)));n++}});R.conf[R.slot]=false;renderFT();renderSlots();autosave();$('copyhint').hidden=false;$('copyhint').textContent=n+' station(s) copied from '+p+' as a draft – update the cumulative counts, then tap Confirm slot.'};
+$('confirmslot').onclick=()=>{R.conf[R.slot]=true;renderSlots();autosave();$('copyhint').hidden=true;msg('Slot '+R.slot+' confirmed')};
+/* ---------- flow table ---------- */
+function cellHTML(s,sl){const p=R.posts[s.id][sl];const c=cum(s.id,sl);const o=slotOut(s.id,sl);const act=sl===R.slot;let inner;
+ if(c===null)inner='NR';else if(s.k==='buf')inner=c+'<small>in buffer</small>';else if(s.k==='wip')inner=c+'<small>in shop</small>';else{const pr=prAt(s.id,sl);inner=c+'<small>'+(o===null?'+–':(o<0?'':'+')+o)+(pr?' · '+pr+'R':'')+'</small>'}
+ return '<div class="c'+(c===null?' nr':'')+(act?' act':'')+(o!==null&&o<0?' neg':'')+(s.k==='buf'?' bf':s.k==='wip'?' wp':'')+'" data-s="'+s.id+'" data-sl="'+sl+'" role="button" tabindex="0">'+inner+'</div>'}
+function renderFT(){const draw=(root,list)=>{let h='<div class="h">Station</div>'+SLOTS.map(s=>'<div class="h">'+s+'</div>').join('')+'<div class="h">Status</div>';
+ list.forEach(s=>{const r=flowRatio(s.id,R.slot);const bs=s.k==='buf'?bufStatus(s.id):null;const k=s.k==='out'?frClass(r):s.k==='buf'?bs:'n';const p=R.posts[s.id][R.slot];let sp='';if(s.k==='buf')sp='max '+(bufMax(s.id)??'–')+(modelSum(p)!==null?' · '+MODELS.map(([m,n])=>n.split(' ').pop()+' '+(num(p[m])??0)).join(' / '):'')+(s.id==='repair'&&areaTxt(p)?' · '+areaTxt(p):'');else if(s.k==='wip')sp='bodies in shop (posted)';else if(p.rep)sp=MODELS.map(([m,n])=>n.split(' ').pop()+' '+(num(p[m])??0)).join(' / ')+(num(p.pr)!==null?' / Racks '+num(p.pr):'');
+  h+='<div class="st'+(s.k==='buf'?' bf':s.k==='wip'?' wp':'')+'">'+esc(s.n)+'<small>'+esc(sp||s.a)+'</small></div>'+SLOTS.map(sl=>cellHTML(s,sl)).join('')+'<div class="s bg-'+k+'">'+(s.k==='out'?(r!==null?Math.round(r*100)+'%':(cum(s.id,R.slot)===null?'NR':'no prev')):s.k==='buf'?(bufFill(s.id)===null?'NR':Math.round(bufFill(s.id))+'%'):s.k==='wip'?(cum(s.id,R.slot)===null?'NR':'posted'):'loop')+'</div>'});
+ root.innerHTML=h;root.querySelectorAll('.c[data-s]').forEach(el=>{el.onclick=()=>openCell(el.dataset.s,el.dataset.sl);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCell(el.dataset.s,el.dataset.sl)}}})};
+ draw($('ft'),STATIONS)}
+function openCell(sid,sl){const s=ALL.find(x=>x.id===sid);const p=R.posts[sid][sl];const i=slotIdx(sl);const prev=i>0?R.posts[sid][SLOTS[i-1]]:null;
+ let body;if(s.k==='wip'){body='<div class="row"><div><label>Paintshop WIP – bodies in shop at '+sl+'</label><div class="stp"><button type="button" data-stp="-1" data-for="e-v">−</button><input type="number" inputmode="numeric" id="e-v" min="0" value="'+(num(p.v)??'')+'"><button type="button" data-stp="1" data-for="e-v">+</button></div></div><div class="hint" style="align-self:end">Posted by the supervisor; shown as entered.</div></div>'}
+ else if(s.id==='repair'){const t=areaSum(p)??modelSum(p);body='<div class="row3">'+MODELS.map(([m,n])=>'<div><label>'+n+'</label><div class="stp"><button type="button" data-stp="-1" data-for="e-'+m+'">−</button><input type="number" inputmode="numeric" id="e-'+m+'" min="0" value="'+(num(p[m])??'')+'"><button type="button" data-stp="1" data-for="e-'+m+'">+</button></div></div>').join('')+'</div><div class="hint">Model split (optional) – when entered, the total is their sum.</div>'+'<div class="row3" style="margin-top:8px">'+AREAS.map(([a,n])=>'<div><label>'+n+'</label><input type="number" inputmode="numeric" class="e-area" data-a="'+a+'" min="0" value="'+(num(p.areas&&p.areas[a])??'')+'" placeholder="–"></div>').join('')+'</div><div class="row" style="margin-top:8px"><div><label>Spot Repair Buffer total at '+sl+'</label><div class="stp"><button type="button" data-stp="-1" data-for="e-v">−</button><input type="number" inputmode="numeric" id="e-v" min="0" value="'+(t!==null?t:(num(p.v)??''))+'"'+(t!==null?' readonly':'')+'><button type="button" data-stp="1" data-for="e-v">+</button></div></div><div class="hint" style="align-self:end" id="e-ahint">'+(t!==null?'Total = sum of the areas':'Enter the areas, or the total only if the breakdown is unknown')+' · maximum '+(bufMax(s.id)??'–')+'</div></div>'}
+ else if(s.k==='buf'){const ms=modelSum(p);body='<div class="row3">'+MODELS.map(([m,n])=>'<div><label>'+n+'</label><div class="stp"><button type="button" data-stp="-1" data-for="e-'+m+'">−</button><input type="number" inputmode="numeric" id="e-'+m+'" min="0" value="'+(num(p[m])??'')+'"><button type="button" data-stp="1" data-for="e-'+m+'">+</button></div></div>').join('')+'</div><div class="hint">Model split (optional) – when entered, the total is their sum.</div>'+'<div class="row" style="margin-top:8px"><div><label>Bodies in buffer at '+sl+' (total)</label><div class="stp"><button type="button" data-stp="-1" data-for="e-v">−</button><input type="number" inputmode="numeric" id="e-v" min="0" value="'+(ms!==null?ms:(num(p.v)??''))+'"'+(ms!==null?' readonly':'')+'><button type="button" data-stp="1" data-for="e-v">+</button></div></div><div class="hint" style="align-self:end" id="e-ahint">Maximum '+(bufMax(s.id)??'–')+' (Settings) · '+esc(BUFDEF[s.id]||'')+'</div></div>'}
+ else{body='<div class="row4">'+MODELS.concat([['pr','Parts Racks']]).map(([m,n])=>'<div'+(m==='pr'?' class="prc"':'')+'><label>'+n+'</label><div class="stp"><button type="button" data-stp="-1" data-for="e-'+m+'">−</button><input type="number" inputmode="numeric" id="e-'+m+'" min="0" value="'+(num(p[m])??'')+'"><button type="button" data-stp="1" data-for="e-'+m+'">+</button></div></div>').join('')+'</div><div class="hint">Parts Racks are shown separately – not counted in bodies, Out or attainment.</div>'
+  +'<div class="hint" id="e-tot"></div>'}
+ body+='<label style="margin-top:8px">Station note (abnormalities only)</label><input id="e-note" value="'+esc(p.note||'')+'" placeholder="–">'
+  +'<label style="margin-top:8px">Post status</label><div class="seg" id="e-rep"><button type="button" class="ok" data-v="1">Reported</button><button type="button" data-v="0">Not reported</button></div>'
+  +'<div class="btns" style="margin-top:12px">'+(prev&&prev.rep&&s.k!=='buf'&&s.k!=='wip'?'<button type="button" class="btn s" id="e-copy">Copy model split from '+SLOTS[i-1]+'</button>':'')+'<button type="button" class="btn s d" id="e-clear">Clear cell</button><span style="flex:1"></span><button type="button" class="btn p" id="e-ok">Save</button><button type="button" class="btn" id="e-x">Cancel</button></div>';
+ sheet('<h3>'+esc(s.n)+' – '+sl+'</h3><div class="hint">Cumulative since 07:00'+(prev?' · previous slot: '+(cum(sid,SLOTS[i-1])===null?'NR':cum(sid,SLOTS[i-1])):'')+'</div>'+body);
+ let rep=p.rep?1:((s.k==='buf'||s.k==='wip')?((num(p.v)!==null||areaSum(p)!==null||modelSum(p)!==null)?1:0):((MODELS.some(([m])=>num(p[m])!==null)||num(p.pr)!==null)?1:0));
+ const paint=()=>[...$('e-rep').children].forEach(c=>c.setAttribute('aria-pressed',+c.dataset.v===rep));paint();[...$('e-rep').children].forEach(c=>c.onclick=()=>{rep=+c.dataset.v;paint()});
+ const tot=()=>{if(s.k==='wip')return;if(s.k==='buf'){const els=MODELS.map(([m])=>$('e-'+m)).filter(Boolean);let t=0,any=false;els.forEach(el=>{const v=num(el.value);if(v!==null){t+=v;any=true}});const ar=[...document.querySelectorAll('#sheet .e-area')];const aAny=ar.some(el=>num(el.value)!==null);const ev=$('e-v');if(aAny)return;if(any){ev.value=t;ev.readOnly=true}else ev.readOnly=false;return}const t=MODELS.reduce((a,[m])=>a+(num($('e-'+m).value)||0),0);const pv=prev?cum(sid,SLOTS[i-1]):0;const o=pv===null?null:t-pv;$('e-tot').innerHTML='Total <b>'+t+'</b> · slot output <b>'+(o===null?'–':(o>=0?'+':'')+o)+'</b>'+(o!==null&&o<0?' <span class="kr">· lower than previous slot – cumulative count corrected?</span>':'')};
+ document.querySelectorAll('#sheet [data-stp]').forEach(b=>b.onclick=()=>{const el=$(b.dataset.for);if(el.readOnly)return;el.value=Math.max(0,(num(el.value)||0)+(+b.dataset.stp));el.dispatchEvent(new Event('input'));rep=1;paint()});
+ document.querySelectorAll('#sheet input[type=number]').forEach(el=>el.addEventListener('input',()=>{rep=1;paint();tot()}));tot();
+ const syncAreas=()=>{const els=[...document.querySelectorAll('#sheet .e-area')];if(!els.length)return;let t=0,any=false;els.forEach(el=>{const v=num(el.value);if(v!==null){t+=v;any=true}});const ev=$('e-v');if(any){ev.value=t;ev.readOnly=true;$('e-ahint').textContent='Total = sum of the areas · maximum '+(bufMax('repair')??'–')}else{ev.readOnly=false;$('e-ahint').textContent='Enter the areas, or the total only if the breakdown is unknown · maximum '+(bufMax('repair')??'–')}};document.querySelectorAll('#sheet .e-area').forEach(el=>el.addEventListener('input',syncAreas));
+ if($('e-copy'))$('e-copy').onclick=()=>{MODELS.forEach(([m])=>$('e-'+m).value=num(prev[m])??'');$('e-pr').value=num(prev.pr)??'';rep=1;paint();tot()};
+ $('e-clear').onclick=()=>{Object.keys(p).forEach(k=>p[k]=(k==='rep'?false:(k==='note')?'':(k==='areas')?blankPost(s).areas:null));closeSheet();renderFT();autosave()};
+ $('e-x').onclick=closeSheet;
+ $('e-ok').onclick=()=>{if(s.k==='buf'||s.k==='wip'){if(s.k==='buf')MODELS.forEach(([m])=>p[m]=num($('e-'+m).value));if(s.id==='repair'){p.areas=p.areas||{};document.querySelectorAll('#sheet .e-area').forEach(el=>p.areas[el.dataset.a]=num(el.value));const t=areaSum(p)??modelSum(p);p.v=t!==null?t:num($('e-v').value)}else{const ms=modelSum(p);p.v=ms!==null?ms:num($('e-v').value)}}else{const v={};MODELS.forEach(([m])=>v[m]=num($('e-'+m).value));
+   const t=MODELS.reduce((a,[m])=>a+(v[m]||0),0);const pv=prev?cum(sid,SLOTS[i-1]):0;if(rep&&pv!==null&&t<pv&&!confirm('Cumulative total ('+t+') is lower than the previous slot ('+pv+'). Cumulative count corrected?'))return;
+   MODELS.forEach(([m])=>p[m]=v[m]);p.pr=num($('e-pr').value)}
+  p.note=$('e-note').value.trim();p.rep=!!rep;if(!p.rep){if(s.k==='buf'||s.k==='wip'){p.v=null;if(s.k==='buf')MODELS.forEach(([m])=>p[m]=null);if(p.areas)AREAS.forEach(([a])=>p.areas[a]=null)}else{MODELS.forEach(([m])=>p[m]=null);p.pr=null}}closeSheet();renderFT();renderBufs();autosave()}}
+function sheet(html){const s=$('sheet');s.innerHTML='<div class="sheet"><div class="in">'+html+'</div></div>';s.hidden=false;s.firstChild.onclick=e=>{if(e.target===s.firstChild)closeSheet()}}
+function closeSheet(){$('sheet').hidden=true;$('sheet').innerHTML=''}
+/* ---------- buffers ---------- */
+function renderBufs(){const c=$('bufs');if(!c)return;c.innerHTML='';BUFS.forEach(([b,n])=>{const L=SET.buffers[b]||{};const st=bufStatus(b);const a=bufVal(b);const d=document.createElement('div');d.className='item';d.innerHTML='<div class="top"><b>'+esc(n)+' · '+(a===null?'NR':a+' bodies')+'</b><span class="tag bg-'+st+'" style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700">'+bufTxt(b)+'</span></div><div class="row"><div><label>Oldest body age (optional)</label><input id="ba-'+b+'" placeholder="e.g. 3 h" value="'+esc(R.bufs[b]?.age||'')+'"></div><div class="hint" style="align-self:end">Count is posted in the flow table ('+R.slot+' column).</div></div>';c.appendChild(d);
+  const ag=d.querySelector('#ba-'+b);ag.oninput=()=>{R.bufs[b]=R.bufs[b]||{};R.bufs[b].age=ag.value;autosave()}})}
+/* ---------- downtime ---------- */
+function renderDT(){const c=$('dtlist');c.innerHTML='';if(!R.downtime.length)c.innerHTML='<div class="hint">No downtime recorded.</div>';R.downtime.forEach((d,k)=>{const el=document.createElement('div');el.className='item';
+ el.innerHTML='<div class="top"><b>Record '+(k+1)+' · <span class="dtd">'+(dur(d)??'–')+' min</span></b><button type="button" class="btn s d">Remove</button></div><div class="row"><div><label>Station</label><select class="x-st"><option value="">–</option>'+ALL.map(s=>'<option value="'+s.id+'"'+(d.station===s.id?' selected':'')+'>'+esc(s.n)+'</option>').join('')+'</select></div><div><label>Reason</label><select class="x-rs"><option value="">–</option>'+DT_REASONS.map(r=>'<option'+(d.reason===r?' selected':'')+'>'+r+'</option>').join('')+'</select></div><div><label>Start</label><input type="time" class="x-a" value="'+esc(d.start||'')+'"></div><div><label>End</label><input type="time" class="x-b" value="'+esc(d.end||'')+'"></div></div><label style="margin-top:8px">Details</label><input class="x-d" value="'+esc(d.details||'')+'" placeholder="What stopped and why"><label style="margin-top:8px"><input type="checkbox" class="x-r" style="width:auto;min-height:0;margin-right:6px"'+(d.restored?' checked':'')+'>Restored</label>';
+ c.appendChild(el);el.querySelector('.btn.d').onclick=()=>{R.downtime.splice(k,1);renderDT();autosave()};
+ const u=()=>{d.station=el.querySelector('.x-st').value;d.reason=el.querySelector('.x-rs').value;d.start=el.querySelector('.x-a').value;d.end=el.querySelector('.x-b').value;d.details=el.querySelector('.x-d').value;d.restored=el.querySelector('.x-r').checked;el.querySelector('.dtd').textContent=(dur(d)??'–')+' min';autosave()};
+ el.querySelectorAll('select,input').forEach(x=>{x.oninput=u;x.onchange=u})})}
+$('dtadd').onclick=()=>{R.downtime.push({station:'',start:'',end:'',reason:'',details:'',restored:false});renderDT();autosave()};
+/* ---------- defects ---------- */
+function renderDF(){const c=$('dflist');c.innerHTML='';if(!R.quality.defects.length)c.innerHTML='<div class="hint">No defect records.</div>';R.quality.defects.forEach((d,k)=>{const el=document.createElement('div');el.className='item';
+ el.innerHTML='<div class="top"><b>Defect '+(k+1)+'</b><button type="button" class="btn s d">Remove</button></div><div class="row"><div><label>Defect type</label><select class="x-t"><option value="">–</option>'+(SET.defects||[]).map(t=>'<option'+(d.type===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div><div><label>Count</label><div class="stp"><button type="button" data-stp="-1">−</button><input type="number" inputmode="numeric" class="x-c" min="0" value="'+(num(d.count)??'')+'"><button type="button" data-stp="1">+</button></div></div><div><label>Model</label><select class="x-m"><option value="">–</option>'+['X3','SX11','SS11','Mixed'].map(m=>'<option'+(d.model===m?' selected':'')+'>'+m+'</option>').join('')+'</select></div><div><label>Color</label><select class="x-k"><option value="">–</option>'+(SET.colors||[]).map(t=>'<option'+(d.color===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div><div><label>Detected at</label><select class="x-s"><option value="">–</option>'+ALL.map(s=>'<option value="'+s.id+'"'+(d.station===s.id?' selected':'')+'>'+esc(s.n)+'</option>').join('')+'</select></div></div>';
+ c.appendChild(el);el.querySelector('.btn.d').onclick=()=>{R.quality.defects.splice(k,1);renderDF();autosave()};
+ const u=()=>{d.type=el.querySelector('.x-t').value;d.count=num(el.querySelector('.x-c').value);d.model=el.querySelector('.x-m').value;d.color=el.querySelector('.x-k').value;d.station=el.querySelector('.x-s').value;autosave()};
+ el.querySelectorAll('select,input').forEach(x=>{x.oninput=u;x.onchange=u});el.querySelectorAll('[data-stp]').forEach(b=>b.onclick=()=>{const i=el.querySelector('.x-c');i.value=Math.max(0,(num(i.value)||0)+(+b.dataset.stp));u()})})}
+$('dfadd').onclick=()=>{R.quality.defects.push({type:'',count:null,model:'',color:'',station:''});renderDF();autosave()};
+/* ---------- manpower ---------- */
+const rosterById=id=>ROSTER.find(p=>p.i===id);
+const pname=p=>p?(p.en||p.ar):'';
+const MP=sh=>sh==='night'?R.manpower.night:R.manpower;
+function autoPresent(sh){const m=MP(sh);const pl=num(m.planned);const auto=(pl!==null&&!m.presentManual)?Math.max(0,pl-(m.absent||[]).length):null;if(!m.presentManual){m.present=auto;const el=$(sh==='night'?'f-npr':'f-mpr');if(el&&document.activeElement!==el)el.value=auto??''}const lb=$(sh==='night'?'npr-auto':'mpr-auto');if(lb)lb.textContent=m.presentManual?'(manual – clear to auto)':(pl!==null?'(auto = planned − absent)':'(auto)');refreshCalc()}
+function renderAbs(){[['day','abs'],['night','nabs']].forEach(([sh,cid])=>{const m=MP(sh);const c=$(cid);if(!c)return;c.innerHTML='';(m.absent||[]).forEach(id=>{const p=rosterById(id);const s=document.createElement('span');s.textContent=(pname(p)||id)+' (ID '+id+')';s.title='tap to remove';s.onclick=()=>{m.absent=m.absent.filter(x=>x!==id);renderAbs();autoPresent(sh);autosave()};c.appendChild(s)})});refreshCalc()}
+function openAbs(sh){const m=MP(sh);const groups=[];ROSTER.forEach(p=>{let g=groups.find(x=>x.n===p.st);if(!g){g={n:p.st,l:[]};groups.push(g)}g.l.push(p)});
+ sheet('<h3>Absent employees – '+(sh==='night'?'night':'day')+' shift</h3><input id="abq" placeholder="Search by name or ID" style="margin-bottom:8px"><div class="hint" id="abcnt"></div><div id="abl"></div><div class="btns" style="margin-top:12px"><button type="button" class="btn s d" id="aball">Remove all</button><span style="flex:1"></span><button type="button" class="btn p" id="abok">Done</button></div>');
+ const draw=()=>{const q=($('abq').value||'').trim().toLowerCase();let h='';groups.forEach(g=>{const l=g.l.filter(p=>!q||(p.en+' '+p.ar+' '+p.i).toLowerCase().includes(q));if(!l.length)return;h+='<div class="grp">'+esc(g.n)+'</div><div class="pick">'+l.map(p=>'<button type="button" class="pp" data-id="'+p.i+'" aria-pressed="'+m.absent.includes(p.i)+'"><img src="f/'+p.i+'.jpg" alt="" loading="lazy"><span><b>'+esc(pname(p))+'</b><small>'+p.i+' · '+esc(p.sh)+(p.en?' · '+esc(p.ar):'')+'</small></span></button>').join('')+'</div>'});$('abl').innerHTML=h||'<div class="hint">No match.</div>';
+  $('abl').querySelectorAll('.pp').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(m.absent.includes(id))m.absent=m.absent.filter(x=>x!==id);else m.absent.push(id);b.setAttribute('aria-pressed',m.absent.includes(id));$('abcnt').textContent=m.absent.length+' selected';renderAbs();autoPresent(sh);autosave()})};
+ const cnt=()=>{$('abcnt').textContent=m.absent.length+' selected'};draw();cnt();$('abq').oninput=draw;$('abok').onclick=closeSheet;$('aball').onclick=()=>{if(!m.absent.length)return;if(!confirm('Remove all '+m.absent.length+' absent employees from the '+(sh==='night'?'night':'day')+' shift?'))return;m.absent=[];draw();cnt();renderAbs();autoPresent(sh);autosave()}}
+$('abopen').onclick=()=>openAbs('day');$('nbopen').onclick=()=>openAbs('night');
+const clearAbs=sh=>{const m=MP(sh);if(!m.absent.length){msg('No absent employees selected',true);return}if(!confirm('Remove all '+m.absent.length+' absent employees from the '+(sh==='night'?'night':'day')+' shift?'))return;m.absent=[];renderAbs();autoPresent(sh);autosave();msg('Absent list cleared')};$('abclr').onclick=()=>clearAbs('day');$('nbclr').onclick=()=>clearAbs('night');
+/* ---------- actions ---------- */
+function renderAC(){const c=$('aclist');c.innerHTML='';if(!R.handover.actions.length)c.innerHTML='<div class="hint">No priority actions.</div>';R.handover.actions.forEach((a,k)=>{const el=document.createElement('div');el.className='item';el.innerHTML='<div class="top"><b>Action '+(k+1)+'</b><button type="button" class="btn s d">Remove</button></div><div class="row3"><div style="grid-column:span 3"><label>Action</label><input class="x-a" value="'+esc(a.action||'')+'" placeholder="What must be done"></div><div><label>Owner</label><input class="x-o" value="'+esc(a.owner||'')+'"></div><div><label>Due time</label><input type="time" class="x-t" value="'+esc(a.due||'')+'"></div></div>';c.appendChild(el);
+ el.querySelector('.btn.d').onclick=()=>{R.handover.actions.splice(k,1);renderAC();autosave()};const u=()=>{a.action=el.querySelector('.x-a').value;a.owner=el.querySelector('.x-o').value;a.due=el.querySelector('.x-t').value;autosave()};el.querySelectorAll('input').forEach(x=>x.oninput=u)})}
+$('acadd').onclick=()=>{R.handover.actions.push({action:'',owner:'',due:''});renderAC();autosave()};
+/* ---------- data quality ---------- */
+function renderDQ(){if(!$('dq'))return;const k=kpis();const miss=missingPosts();const items=[];
+ items.push(['Required posts at '+R.slot,miss.length?'Missing: '+miss.join(', '):'All posted',miss.length?'a':'g']);
+ items.push(['Data completeness (all slots to '+R.slot+')',k.cp.pct===null?'N/A':Math.round(k.cp.pct)+'% ('+k.cp.rep+'/'+k.cp.due+')',cls(k.cp.pct,100,90)]);
+ items.push(['Safety confirmation',R.safety.status==='notconfirmed'?'Not confirmed – select Safe shift, Near miss or Incident':'OK',R.safety.status==='notconfirmed'?'a':'g']);
+ items.push(['Paintshop Output (Spot Repair)',k.src==='out'?'Reported':'Not reported – Actual Out, attainment and gap stay N/A',k.src==='out'?'g':'a']);
+ items.push(['Paintshop WIP',k.wip===null?'Not posted – shows NR':'Posted: '+k.wip,k.wip===null?'a':'g']);
+ items.push(['Manpower',k.pl&&k.pr!==null?'OK':'Planned / present missing – attendance N/A',k.pl&&k.pr!==null?'g':'a']);
+ items.push(['Prepared by',R.by.trim()?'OK':'Required','g'.replace('g',R.by.trim()?'g':'r')]);
+ const neg=[];ALL.forEach(s=>SLOTS.forEach(sl=>{const o=slotOut(s.id,sl);if(o!==null&&o<0)neg.push(s.a+' '+sl)}));items.push(['Negative slot outputs',neg.length?neg.join(', '):'None',neg.length?'r':'g']);
+ const sp=[];STATIONS.forEach(s=>{const p=R.posts[s.id][R.slot];if(p.rep){const t=MODELS.reduce((a,[m])=>a+(num(p[m])||0),0);if(!t&&p.note.includes('posted'))sp.push(s.a)}});
+ $('dq').innerHTML=items.map(([a,b,c])=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px"><span>'+esc(a)+'</span><b class="k'+c+'">'+esc(b)+'</b></div>').join('')}
+/* ---------- save / new / reset ---------- */
+$('savedraft').onclick=()=>{if(!gateNotes())return;R.status='draft';save(true)};$('fab-save').onclick=()=>{if(!gateNotes())return;save(true)};
+$('finalize').onclick=()=>{if(!gateNotes())return;if(!R.by.trim()){msg('Prepared by is required',true);return}if(R.safety.status==='notconfirmed'){msg('Confirm safety first',true);return}R.status='final';save(true);showTab('report')};
+$('preview').onclick=()=>showTab('report');$('fab-prev').onclick=()=>showTab('report');$('fab-wa').onclick=()=>{if(!gateNotes())return;showTab('report');$('xwa').click()};
+$('newrep').onclick=()=>{const prev=R;R=blankReport();R.by=prev.by;R.manpower.planned=prev.manpower.planned;save(false);loadEntry();msg('New report started')};
+$('resetrep').onclick=()=>{if(!confirm('Clear every field of this report?'))return;const id=R.id;R=blankReport();R.id=id;save(false);loadEntry();msg('Report cleared')};
+/* ---------- report ---------- */
+function snakeOrder(list){const cols=8,out=[];for(let i=0;i<list.length;i+=cols){const row=list.slice(i,i+cols);while(row.length<cols)row.push(null);out.push(...((i/cols)%2?row.reverse():row))}return out}
+function tagK(c,t){return '<span class="tag bg-'+c+'">'+t+'</span>'}
+function svgPareto(q){const top=q.top.slice(0,6);const rest=q.top.slice(6).reduce((a,x)=>a+x[1],0);const rows=rest?top.concat([['Other',rest]]):top;if(!rows.length)return '<div class="hint">No defect records.</div>';
+ const W=484,H=280,L=40,Rr=52,T=24,B=58;const tot=rows.reduce((a,x)=>a+x[1],0);const ymax=Math.max(...rows.map(r=>r[1]));const bw=(W-L-Rr)/rows.length;let g='',c=0;
+ for(let k=0;k<=4;k++){const v=Math.round(ymax*k/4);const yy=T+(H-T-B)*(1-k/4);g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#D7DEE4"/><text x="'+(L-6)+'" y="'+(yy+4)+'" font-size="12" text-anchor="end" fill="#5C6B76">'+v+'</text><text x="'+(W-Rr+6)+'" y="'+(yy+4)+'" font-size="12" fill="#B26A00">'+(k*25)+'%</text>'}
+ const y80=T+(H-T-B)*(1-.8);g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y80+'" y2="'+y80+'" stroke="#B26A00" stroke-dasharray="4 4"/><text x="'+(W-Rr-4)+'" y="'+(y80-4)+'" font-size="11" text-anchor="end" fill="#B26A00">80%</text>';
+ const pts=[];rows.forEach((r,i)=>{const h=(H-T-B)*r[1]/ymax;const xx=L+i*bw+bw*.15;g+='<rect x="'+xx+'" y="'+(T+(H-T-B)-h)+'" width="'+(bw*.7)+'" height="'+h+'" rx="4" fill="#173F5F"/><text x="'+(xx+bw*.35)+'" y="'+(T+(H-T-B)-h-5)+'" font-size="12" text-anchor="middle" fill="#17242D" font-weight="700">'+r[1]+'</text><text x="'+(xx+bw*.35)+'" y="'+(H-B+18)+'" font-size="12" text-anchor="middle" fill="#17242D">'+esc(r[0]).slice(0,16)+'</text>';c+=r[1];pts.push([xx+bw*.35,T+(H-T-B)*(1-c/tot)])});
+ g+='<polyline fill="none" stroke="#B26A00" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#B26A00"/>').join('');
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>'}
+function wrapLbl(t,n){const w=t.split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>n&&cur){out.push(cur);cur=x}else cur=(cur+' '+x).trim()});if(cur)out.push(cur);return out.slice(0,3)}
+const MCOL={x3:'#173F5F',sx11:'#147D7E',ss11:'#7B4FA8',un:'#B8C2CB'};
+function svgCols(items,opt){const W=1008,T=58,B=opt.lines*14+14,H=opt.h||330,RM=52;const Cc={g:'#2E7D32',r:'#B3261E',n:'#8A969F'};const n=items.length;const gap=14;const cw=(W-RM-gap*(n+1))/n;const bh=H-T-B;const X1=gap,X2=W-RM;const yOf=v=>T+bh*(1-v/100);
+ let bg='',grid='',cols='',lbl='',names='';
+ [0,25,50,75,100].forEach(v=>{const y=yOf(v);grid+='<line x1="'+X1+'" x2="'+X2+'" y1="'+y+'" y2="'+y+'" stroke="'+(v===0?'#9AA7B1':'#CBD3DA')+'" stroke-width="'+(v===0?'1.5':'1')+'"/><line x1="'+X2+'" x2="'+(X2+6)+'" y1="'+y+'" y2="'+y+'" stroke="#5C6B76" stroke-width="1.5"/><text x="'+(X2+10)+'" y="'+y+'" dominant-baseline="middle" font-size="14" font-weight="700" text-anchor="start" fill="'+(v===75?'#B26A00':'#17242D')+'">'+v+'%</text>'});
+ items.forEach((it,k)=>{const x=gap+k*(cw+gap);const f=it.pct;const st=f===null?'n':f>=75?'g':'r';const hh=f===null?0:bh*Math.min(100,f)/100;const y=T+bh-hh;
+  bg+='<rect x="'+x+'" y="'+T+'" width="'+cw+'" height="'+bh+'" fill="#F3F6F8" rx="6"/>';
+  if(f!==null&&it.total>0){const scale=hh/it.total;let cy=T+bh;const segs=(it.segs||[]).filter(sg=>sg.v>0);segs.forEach(sg=>{const sh=sg.v*scale;cy-=sh;cols+='<rect x="'+x+'" y="'+cy+'" width="'+cw+'" height="'+sh+'" fill="'+sg.c+'"><title>'+esc(sg.n)+': '+sg.v+'</title></rect>';if(sh>=16)cols+='<text x="'+(x+cw/2)+'" y="'+(cy+sh/2)+'" dominant-baseline="middle" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">'+sg.v+'</text>'});if(!segs.length)cols+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+hh+'" fill="'+Cc[st]+'" rx="6"/>';cols+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+hh+'" fill="none" stroke="'+Cc[st]+'" stroke-width="2.5" rx="4"/>'}
+  const ty=f===null?T+bh-10:Math.max(T-30,y-6);lbl+='<rect x="'+(x+3)+'" y="'+(ty-27)+'" width="'+(cw-6)+'" height="33" rx="5" fill="#fff" fill-opacity="0.92"/><text x="'+(x+cw/2)+'" y="'+(ty-14)+'" font-size="15" font-weight="700" text-anchor="middle" fill="'+Cc[st]+'">'+esc(it.val)+'</text><text x="'+(x+cw/2)+'" y="'+ty+'" font-size="13" font-weight="700" text-anchor="middle" fill="'+Cc[st]+'">'+(f===null?'NR':Math.round(f)+'%')+'</text>';
+  wrapLbl(it.label,Math.max(8,Math.floor(cw/7))).forEach((ln,li)=>{names+='<text x="'+(x+cw/2)+'" y="'+(T+bh+16+li*14)+'" font-size="12" text-anchor="middle" fill="#17242D"'+(li===0?' font-weight="700"':'')+'>'+esc(ln)+'</text>'})});
+ const y75=yOf(75);const line75='<line x1="'+X1+'" x2="'+(X2+6)+'" y1="'+y75+'" y2="'+y75+'" stroke="#B26A00" stroke-width="3" stroke-dasharray="10 6"/><rect x="'+(X2+7)+'" y="'+(y75-11)+'" width="44" height="22" rx="5" fill="#B26A00"/><text x="'+(X2+29)+'" y="'+y75+'" dominant-baseline="middle" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">75%</text>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">'+bg+grid+cols+line75+lbl+names+'</svg>'}
+function segsOf(p,total){if(!p||!p.rep)return [];const segs=MODELS.map(([m,n])=>({n,v:num(p[m])||0,c:MCOL[m]}));const ms=modelSum(p);if(ms===null)return [{n:'Unsplit total',v:total,c:MCOL.un}];const rest=total-ms;if(rest>0)segs.push({n:'Unsplit',v:rest,c:MCOL.un});return segs}
+const modelLegend=()=>'<div style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#17242D">'+MODELS.map(([m,n])=>'<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+MCOL[m]+';vertical-align:-1px;margin-right:5px"></i>'+n+'</span>').join('')+'<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+MCOL.un+';vertical-align:-1px;margin-right:5px"></i>Unsplit (total only)</span><span style="color:#5C6B76">Outline colour = fill rule (green ≥75%, red &lt;75%)</span></div>';
+function stationBars(){const sl=R.slot,T=planTotal()||0;const items=STATIONS.filter(s=>s.k==='out'||s.k==='loop').map(s=>{const c=cum(s.id,sl);const f=(c===null||!T)?null:100*c/T;return {label:s.n+(s.k==='loop'?' (loop)':''),val:(c===null?'NR':c)+' / '+T,pct:f,total:c||0,segs:segsOf(R.posts[s.id][sl],c||0)}});
+ return '<div class="sec"><h2>Station output vs day plan – to '+sl+'</h2><div class="box">'+svgCols(items,{lines:3,h:340})+modelLegend()+'<div class="hint" style="margin-top:8px">Column = cumulative output to '+sl+' ÷ day plan '+T+' (value / day plan and % above each column). Green at 75% or more, red below 75%, grey = NR. Dashed line = 75%.</div></div></div>'}
+function bufCols(){const items=BUFS.map(([b,n])=>{const a=bufVal(b),m=bufMax(b),f=bufFill(b);return {label:n,val:(a===null?'NR':a)+' / '+(m??'–'),pct:f,total:a||0,segs:segsOf(R.posts[b][R.slot],a||0)}});
+ const rep=R.posts.repair&&R.posts.repair[R.slot];const br=areaTxt(rep);
+ return '<div class="sec"><h2>Buffers – fill at '+R.slot+'</h2><div class="box">'+svgCols(items,{lines:3,h:340})+modelLegend()+'<div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:11px;color:#5C6B76">'+BUFS.map(([b,n])=>'<div><b style="color:#17242D">'+esc(n)+'</b> · max '+(bufMax(b)??'–')+(BUFDEF[b]?' · '+esc(BUFDEF[b]):'')+(b==='repair'&&br?' · <span style="color:#147D7E">'+esc(br)+'</span>':'')+'</div>').join('')+'</div><div class="hint" style="margin-top:8px">Column = current ÷ maximum (current / max and % above each column). Green at 75% or more, red below 75%, grey = NR. Columns are capped at 100%; the label shows the real %.</div></div></div>'}
+function planTable(){const sl=R.slot;const p=R.posts.psout&&R.posts.psout[sl];const rep=p&&p.rep;const pb=R.planB||{};let rows=BRANDS.map(([b,n,ms])=>{const pl=planOf(b);const a=rep?ms.reduce((t,m)=>t+(num(p[m])||0),0):null;const pc=(a===null||!pl)?null:100*a/pl;return '<tr><td>'+n+'</td><td style="text-align:right">'+(pl??'–')+'</td><td style="text-align:right">'+(a===null?'NR':a)+'</td><td style="text-align:right">'+(pc===null?'–':Math.round(pc)+'%')+'</td></tr>'}).join('');
+ const D=planTotal(),A=actualOut(sl).v;rows+='<tr style="font-weight:700"><td>Total</td><td style="text-align:right">'+(D??'–')+'</td><td style="text-align:right">'+(A===null?'NR':A)+'</td><td style="text-align:right">'+((A===null||!D)?'–':Math.round(100*A/D)+'%')+'</td></tr>';
+ return '<table style="margin-top:12px;font-size:13px"><thead><tr><th>Brand</th><th style="text-align:right">Day plan</th><th style="text-align:right">Actual out to '+sl+'</th><th style="text-align:right">% of plan</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+function renderReport(){const k=kpis(),q=qcalc(),miss=missingPosts();const sl=R.slot;const C=c=>({g:'#2E7D32',a:'#B26A00',r:'#B3261E',n:'#8A969F'}[c]);
+ const safT={notconfirmed:['Not confirmed','a'],safe:['Safe shift ✓','g'],nearmiss:['Near miss ⚠','a'],incident:['Incident ✖','r']}[R.safety.status];
+ const matT={noissue:['No issue ✓','g'],shortage:['Shortage ⚠','a'],affected:['Production affected ✖','r']}[R.materials.status];
+ const cpC=cls(k.cp.pct,100,90);
+ let h='<div class="rh"><h1>Paint Shop | Shift Summary</h1><div class="meta"><div><b>Report date</b>'+esc(fmtD(R.date))+'</div><div><b>Shift</b>'+SHIFT[R.shift]+'</div><div><b>Active slot</b>'+sl+'</div><div><b>Prepared by</b>'+esc(R.by||'–')+'</div><div><b>Status</b>'+(R.status==='final'?'Final':'Draft')+'</div></div></div>';
+ h+='<div class="sec"><div class="strip"><div class="pill bg-'+safT[1]+'" style="border-color:'+C(safT[1])+'"><div><small>Safety</small>'+safT[0]+'</div></div><div class="pill bg-'+matT[1]+'" style="border-color:'+C(matT[1])+'"><div><small>Materials</small>'+matT[0]+(R.materials.status!=='noissue'&&R.materials.material?' · '+esc(R.materials.material):'')+'</div></div></div></div>';
+ const attC=cls(k.att,95,90),gapC=k.gap===null?'n':k.gap>=0?'g':k.gap>=-2?'a':'r';
+ h+='<div class="sec"><h2>Production – full day 07:00–20:30, cumulative to '+sl+'</h2><div class="k4" style="grid-template-columns:repeat(2,1fr)"><div class="kb"><small>Actual out</small><b style="color:#147D7E">'+(k.A===null?'NR':k.A)+'</b><em>Paintshop Output (Spot Repair), bodies to '+sl+'</em></div><div class="kb"><small>Plan attainment</small><b style="color:'+C(attC)+'">'+pct(k.att)+'</b><em>'+(k.att===null?'Paintshop Output or day plan missing':k.A+' of day plan '+k.D)+'</em></div></div>'+planTable()+'</div>';
+ const rwC=k.rw===null?'n':k.rw<=5?'g':k.rw<=10?'a':'r',dtC=cls(k.dt,15,30,true),atC=cls(k.attd,95,90);
+ h+='<div class="sec"><div class="k6" style="grid-template-columns:repeat(5,1fr)"><div class="kb"><small>Rework</small><b class="k6b" style="color:'+C(rwC)+'">'+(k.rw===null?(k.rwb===null?'N/A':k.rwb+' bodies'):Math.round(k.rw)+'%')+'</b><em>'+(k.rw===null?(k.rwb===null?'no rework bodies entered':'Paintshop Output missing for %'):k.rwb+' of '+k.insp+' out')+'</em></div><div class="kb"><small>Paintshop WIP</small><b class="k6b">'+(k.wip===null?'NR':k.wip)+'</b><em>'+(k.wip===null?'WIP row not posted at '+sl:'bodies in shop, posted at '+sl)+'</em></div><div class="kb"><small>Bottleneck</small><b class="k6b" style="font-size:18px;color:'+(k.bn==='Insufficient data'?'#8A969F':'#B3261E')+'">'+esc(k.bn)+'</b><em>lowest buffer fill %</em></div><div class="kb"><small>Downtime</small><b class="k6b" style="color:'+C(k.dt===0?'g':dtC)+'">'+k.dt+' min</b><em>'+(k.lost===null?'units lost N/A – day plan missing':(Math.round(k.lost*10)/10)+' units lost · takt '+(Math.round(k.takt*10)/10)+' min')+' · '+R.downtime.length+' record(s)</em></div><div class="kb"><small>Attendance</small><b class="k6b" style="color:'+C(atC)+'">'+pct(k.attd)+'</b><em>Day '+(k.pl?k.pr+'/'+k.pl:'NR')+'<br>Night '+(k.npl?k.npr+'/'+k.npl+' + '+k.not+' OT'+(k.nattd===null?'':' ('+Math.round(k.nattd)+'%)'):(k.npr??'NR')+'/'+(k.npl??'NR')+' + '+k.not+' OT')+'</em></div></div></div>';
+ h+=stationBars();
+ h+=bufCols();
+ h+='<div class="sec"><h2>Quality</h2><div class="two"><div class="box">'+svgPareto(q)+'</div><div class="box"><div class="k4" style="grid-template-columns:1fr 1fr"><div class="kb"><small>Top issue</small><b style="font-size:22px">'+esc(q.topIssue)+'</b><em>'+(q.topCount?q.topCount+' of '+q.tot+' defects':'no records')+'</em></div><div class="kb"><small>Worst color</small><b style="font-size:22px">'+esc(q.worstColor)+'</b><em>by defect count</em></div><div class="kb"><small>Rework bodies</small><b style="font-size:22px">'+(k.rwb===null?'NR':k.rwb)+'</b><em>unique, this shift</em></div><div class="kb"><small>Containment</small><b style="font-size:15px;font-weight:400">'+esc(R.quality.cont||'–')+'</b></div></div>'+(R.quality.defects.length?'<table style="margin-top:12px;font-size:13px"><thead><tr><th>Type</th><th>Count</th><th>Model</th><th>Color</th><th>Detected at</th></tr></thead><tbody>'+R.quality.defects.map(d=>'<tr><td>'+esc(d.type||'–')+'</td><td>'+(num(d.count)??'–')+'</td><td>'+esc(d.model||'–')+'</td><td>'+esc(d.color||'–')+'</td><td>'+esc(ALL.find(s=>s.id===d.station)?.a||'–')+'</td></tr>').join('')+'</tbody></table>':'')+'</div></div></div>';
+  h+='<div class="sec"><h2>Downtime &amp; exceptions</h2><div class="two"><div class="box">'+(R.downtime.length?'<table style="font-size:13px"><thead><tr><th>Station</th><th>Start–End</th><th>Min</th><th>Reason</th><th>Restored</th></tr></thead><tbody>'+R.downtime.map(d=>'<tr><td>'+esc(ALL.find(s=>s.id===d.station)?.n||'–')+(d.details?'<br><small>'+esc(d.details)+'</small>':'')+'</td><td>'+esc(d.start||'–')+'–'+esc(d.end||'–')+'</td><td>'+(dur(d)??'–')+'</td><td>'+esc(d.reason||'–')+'</td><td>'+(d.restored?'Yes':'No')+'</td></tr>').join('')+'</tbody></table>':'<span class="kg"><b>No downtime recorded</b></span>')+'</div><div class="box"><b>Safety:</b> '+safT[0]+(R.safety.desc?'<br>'+esc(R.safety.desc):'')+(R.safety.action?'<br><small>Action: '+esc(R.safety.action)+'</small>':'')+'<br><br><b>Materials:</b> '+matT[0]+(R.materials.material?'<br>'+esc(R.materials.material)+(R.materials.details?' – '+esc(R.materials.details):''):'')+'</div></div></div>';
+ const absN=sh=>(MP(sh).absent||[]).map(id=>{const n=pname(rosterById(id));return n?n+' (ID '+id+')':String(id)});const abs=absN('day'),nabs=absN('night');
+ const mpRow=(t,pl,pr,ot,ab,att)=>'<div style="margin-top:10px"><b style="color:#173F5F">'+t+'</b><div class="k4" style="margin-top:6px'+(ot===null?';grid-template-columns:repeat(3,1fr)':'')+'"><div class="kb"><small>Planned</small><b>'+(pl??'NR')+'</b></div><div class="kb"><small>Present</small><b>'+(pr??'NR')+'</b><em>'+(att===null?'':Math.round(att)+'% attendance')+'</em></div>'+(ot===null?'':'<div class="kb"><small>Overtime support</small><b>'+ot+'</b><em>not added to attendance</em></div>')+'<div class="kb"><small>Absent</small><b>'+ab.length+'</b></div></div>'+(ab.length?'<p style="margin:8px 0 0"><b>Absent:</b> '+ab.map(esc).join(', ')+'</p>':'')+'</div>';
+ h+='<div class="sec"><h2>Manpower</h2><div class="box" style="padding-top:4px">'+mpRow('Day shift',k.pl,k.pr,null,abs,k.attd)+mpRow('Night shift',k.npl,k.npr,k.not,nabs,k.nattd)+(R.manpower.constraint?'<p style="margin:6px 0 0;color:#B26A00"><b>Constraint:</b> '+esc(R.manpower.constraint)+'</p>':'')+'</div></div>';
+ const rdT={yes:['Yes ✓','g'],conditional:['Conditional ⚠','a'],no:['No ✖','r']}[R.handover.ready]||['Not set','n'];
+ h+='<div class="sec"><h2>Next-shift readiness</h2><div class="box"><div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center"><div><b>Ready for next shift:</b> <span class="tag bg-'+rdT[1]+'" style="font-size:15px">'+rdT[0]+'</span>'+((R.handover.ready==='conditional'||R.handover.ready==='no')&&R.handover.notes?' <span style="color:#3C4A56">– '+esc(R.handover.notes)+'</span>':'')+'</div><div><b>Next-shift start:</b> '+esc(R.handover.next||'–')+'</div></div>'+(R.handover.actions.length?'<p style="margin:10px 0 4px"><b>Priority actions</b></p><ol class="lst">'+R.handover.actions.map(a=>'<li>'+esc(a.action||'–')+(a.owner?' – <b>'+esc(a.owner)+'</b>':'')+(a.due?' · due '+esc(a.due):'')+'</li>').join('')+'</ol>':'')+(R.handover.cons?'<p style="margin:8px 0 0"><b>Constraints / material needs:</b> '+esc(R.handover.cons)+'</p>':'')+(R.handover.notes?'<p style="margin:8px 0 0"><b>Notes:</b> '+esc(R.handover.notes)+'</p>':'')+'</div></div>';
+ if(miss.length)h+='<div class="sec"><div class="warn">Missing posts at '+sl+': '+miss.join(', ')+' – KPIs that depend on them show NR / N/A.'+(k.src==='spot'?' Actual Out, attainment, gap and WIP use Spot Repair out (*) because Paint Shop Out was not posted.':'')+'</div></div>';
+ h+='<div class="foot"><div>Prepared by: <b>'+esc(R.by||'–')+'</b> · generated '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</div><div>Paint Shop · Daily shift monitoring · <b>م. محمد عبد الرحمن سيف الدين</b></div></div>';
+ $('rp').innerHTML=h;fitReport()}
+function fitReport(){const w=$('rpwrap').clientWidth-16;const sc=Math.min(1,w/1080);const rp=$('rp');rp.style.transform='scale('+sc+')';$('rpwrap').style.height=(rp.offsetHeight*sc+16)+'px'}
+window.addEventListener('resize',()=>{if(!$('t-report').hidden)fitReport()});
+/* ---------- WhatsApp ---------- */
+function waText(){const k=kpis(),q=qcalc(),miss=missingPosts();const b=x=>{const a=bufVal(x);return a===null?'NR':a};const safT={notconfirmed:'Not confirmed',safe:'Safe',nearmiss:'Near miss',incident:'Incident'}[R.safety.status];
+const absN=sh=>(MP(sh).absent||[]).map(id=>{const n=pname(rosterById(id));return n?n+' (ID '+id+')':String(id)});const abs=absN('day'),nabs=absN('night');const act=R.handover.actions.find(a=>a.action&&a.action.trim());const rd={yes:'Ready',conditional:'Conditional',no:'Not ready'}[R.handover.ready]||'Readiness not set';
+ return ['BAMC Paint | '+fmtD(R.date)+' | '+(R.shift==='morning'?'Morning':'Overlap')+' | Slot '+R.slot,
+ 'Out '+(k.A===null?'NR':k.A)+' | Day plan '+(k.D??'–')+' ('+pct(k.att)+')'+(k.src==='spot'?' | *Spot Repair out (Paint Shop Out not posted)':''),
+ 'Rework '+(k.rw===null?(k.rwb===null?'N/A':k.rwb+' bodies'):Math.round(k.rw)+'%')+' | Paintshop WIP '+(k.wip===null?'NR':k.wip),
+ 'Bottleneck: '+k.bn+' | DT '+k.dt+' min'+(k.lost===null?'':' ('+(Math.round(k.lost*10)/10)+' units lost)')+' | Safety '+safT,
+ 'Buffers: ELPO '+b('elpo')+' | Sealer/PVC '+b('sealer')+' | ELPO Sanding '+b('edsand')+' | Primer '+b('primer')+' | Primer Sanding '+b('prsdb')+' | Color '+b('color')+' | Spot Repair '+b('repair'),
+ 'Parts racks: '+(prList(R.slot).join(' | ')||'none'),
+ 'Quality: '+q.topIssue+' ('+q.topCount+') | Rework bodies '+(k.rwb===null?'NR':k.rwb)+' | Color '+q.worstColor,
+ 'Manpower day: '+(k.pr??'NR')+'/'+(k.pl??'NR')+' | Absent: '+(abs.length?abs.join(', '):'None'),
+ 'Manpower night: '+(k.npr??'NR')+'/'+(k.npl??'NR')+' + '+k.not+' OT | Absent: '+(nabs.length?nabs.join(', '):'None'),
+ 'Next: '+rd+((R.handover.ready==='conditional'||R.handover.ready==='no')&&(R.handover.notes||'').trim()?' – '+R.handover.notes.trim():'')+' | '+(act?act.action.trim()+(act.owner?' ('+act.owner+')':''):'–'),
+ 'Missing posts: '+(miss.length?miss.join(', '):'None')].join('\n')}
+$('xwa').onclick=()=>{if(!gateNotes())return;const t=waText();$('watxt').value=t;const fb=()=>{$('watxt').hidden=false;$('watxt').focus();$('watxt').select();msg('Select and copy the text',true)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>msg('WhatsApp text copied'),fb);else fb()};
+$('xtxt').onclick=()=>{$('watxt').value=waText();$('watxt').hidden=!$('watxt').hidden};
+/* ---------- downloads ---------- */
+const dlReady=Promise.resolve(null);let DL=null;dlReady.then(d=>DL=d);
+async function saveFile(name,data,mime){if(DL){try{await DL.save({filename:name,data});return true}catch(e){if(e&&e.code==='declined'){msg('Cancelled');return false}}}
+ try{const bl=new Blob([data],{type:mime});const u=URL.createObjectURL(bl);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000);return true}catch(e){msg('Download not available here',true);return false}}
+function loadLib(src,test){return new Promise((ok,no)=>{if(test())return ok();const s=document.createElement('script');s.src=src;s.onload=()=>ok();s.onerror=()=>no(new Error('library failed to load'));document.head.appendChild(s)})}
+const fname=ext=>'Shift_Summary_'+R.date+'_'+R.slot.replace(':','')+'.'+ext;
+$('xpng').onclick=async()=>{if(!gateNotes())return;const B=$('xpng');B.disabled=true;B.textContent='Rendering…';try{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>!!window.html2canvas);renderReport();const rp=$('rp');const t=rp.style.transform;rp.style.transform='none';const cv=await html2canvas(rp,{scale:1,width:1080,backgroundColor:'#F3F6F8',useCORS:true,logging:false});rp.style.transform=t;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const buf=new Uint8Array(await blob.arrayBuffer());if(await saveFile(fname('png'),buf,'image/png'))msg('PNG exported ('+cv.width+'×'+cv.height+')')}catch(e){msg('PNG failed: '+(e&&e.message||e),true)}B.disabled=false;B.textContent='Export PNG'};
+
+/* ---------- shared store (Apps Script) ---------- */
+const SS_API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec';
+const SH_TAB={morning:'Day Shift',overlap:'Night Shift'};
+function allReps(){return LS.get(K.rep,[])}
+function mergeReps(remote){const local=allReps();const map={};local.forEach(r=>map[r.id]=r);(remote||[]).forEach(r=>{if(!r||!r.id)return;const l=map[r.id];if(!l||String(r.savedAt||r.updatedAt||'')>=String(l.savedAt||'')||!l.savedAt)map[r.id]=Object.assign({},l||{},r,{shared:true})});const out=Object.values(map).map(migrate);LS.set(K.rep,out);return out}
+async function pullShared(quiet){const st=$('hstat');if(st&&!quiet)st.textContent='Loading shared reports…';try{const r=await fetch(SS_API+'?k=ss',{cache:'no-store'});const j=await r.json();if(!j||!Array.isArray(j.reports))throw new Error('bad');const reps=mergeReps(j.reports);if(st)st.textContent=reps.filter(x=>x.shared).length+' shared report(s) · updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});const cur=reps.find(x=>x.id===R.id);if(cur&&cur.savedAt&&cur.savedAt!==R.savedAt&&!dirtyLocal){R=migrate(cur);loadEntry()}renderHist();return reps}catch(e){if(st)st.textContent='Could not load shared reports – showing this device only';renderHist();return allReps()}}
+let dirtyLocal=false;
+async function shareSave(){if(!R.by||!R.by.trim()){msg('Prepared by is required to save',true);showTab('entry');$('f-by').focus();return}
+ msg('Saving to the shared store…');try{const body=JSON.stringify({k:'ss',op:'save',report:R});const r=await fetch(SS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const j=await r.json();if(!j||!j.ok)throw new Error(j&&j.error||'bad');R.savedAt=j.savedAt||new Date().toISOString();R.shared=true;dirtyLocal=false;const reps=allReps();const i=reps.findIndex(x=>x.id===R.id);if(i>=0)reps[i]=R;LS.set(K.rep,reps);$('savest').textContent=(R.status==='final'?'Final':'Draft')+' · shared '+new Date(R.savedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});msg('Saved – visible on every device');renderHist()}catch(e){msg('Saved on this device only – no connection to the shared store',true)}}
+async function shareDelete(id){try{await fetch(SS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:'ss',op:'del',id})})}catch(e){}}
+/* ---------- export: Day/Night tabs ---------- */
+const XCOLS=['Date','Day','Shift','Slot','Prepared by','Saved at','Status','Out','Day plan','Plan %','Geely out','BMW X3 out','Paintshop WIP','Bottleneck','DT min','Units lost','Safety','Materials','ELPO buffer','Sealer/PVC buffer','ELPO Sanding buffer','Primer buffer','Primer Sanding buffer','Color buffer','Spot Repair buffer','Parts racks','Rework bodies','Defects','Top issue','Worst color','Day planned','Day present','Day attendance %','Day absent','Night planned','Night present','Night OT','Night attendance %','Night absent','Ready for next shift','Next action','Missing posts'];
+const XW=[11,10,10,7,20,16,8,7,9,8,9,10,10,22,8,9,12,12,9,9,9,9,9,9,9,12,9,8,16,12,9,9,10,36,9,9,8,10,36,12,30,30];
+function withR(rep,fn){const prev=R;R=migrate(JSON.parse(JSON.stringify(rep)));try{return fn()}finally{R=prev}}
+function xrow(rep){return withR(rep,()=>{const k=kpis(),q=qcalc();const b=x=>{const v=bufVal(x);return v===null?'NR':v};const abs=sh=>(MP(sh).absent||[]).map(id=>{const n=pname(rosterById(id));return (n||id)+' ('+id+')'}).join(', ')||'None';const p=R.posts.psout[R.slot];const g=p&&p.rep?(num(p.sx11)||0)+(num(p.ss11)||0):'NR';const x3=p&&p.rep?(num(p.x3)||0):'NR';const act=R.handover.actions.find(a=>a.action&&a.action.trim());const rd={yes:'Yes',conditional:'Conditional',no:'No'}[R.handover.ready]||'Not set';const dn=new Date(R.date+'T00:00:00');const day=isNaN(dn)?'':dn.toLocaleDateString('en-GB',{weekday:'short'});
+ return [R.date,day,SHIFT[R.shift]||R.shift,R.slot,R.by||'',R.savedAt?new Date(R.savedAt).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'',R.status==='final'?'Final':'Draft',k.A===null?'NR':k.A,k.D??'',k.att===null?'N/A':Math.round(k.att),g,x3,k.wip===null?'NR':k.wip,k.bn,k.dt,k.lost===null?'N/A':Math.round(k.lost*10)/10,({notconfirmed:'Not confirmed',safe:'Safe',nearmiss:'Near miss',incident:'Incident'}[R.safety.status]||R.safety.status||''),({noissue:'No issue',shortage:'Shortage',affected:'Production affected'}[R.materials.status]||R.materials.status||''),b('elpo'),b('sealer'),b('edsand'),b('primer'),b('prsdb'),b('color'),b('repair'),prList(R.slot).join(' | ')||'none',k.rwb===null?'NR':k.rwb,q.tot||0,q.topIssue||'',q.worstColor||'',k.pl??'NR',k.pr??'NR',k.attd===null?'N/A':Math.round(k.attd),abs('day'),k.npl??'NR',k.npr??'NR',k.not,k.nattd===null?'N/A':Math.round(k.nattd),abs('night'),rd,act?act.action.trim()+(act.owner?' ('+act.owner+')':''):'',missingPosts().join(', ')||'None']})}
+function xfilter(){const f=$('xp-from').value,t=$('xp-to').value,by=$('xp-by').value;return allReps().filter(r=>(!f||r.date>=f)&&(!t||r.date<=t)&&(!by||(r.by||'')===by)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.slot).localeCompare(String(b.slot)))}
+function xtabs(){const reps=xfilter();const mk=(sh,name)=>{const rows=reps.filter(r=>r.shift===sh).map(xrow);rows.forEach((r,i)=>r.unshift(i+1));return {name,title:'BAMC Paint Shop – Shift Summary – '+name,sub:'Exported '+new Date().toLocaleString('en-GB')+' · '+rows.length+' report(s)'+($('xp-from').value||$('xp-to').value?' · '+($('xp-from').value||'…')+' → '+($('xp-to').value||'…'):'')+($('xp-by').value?' · '+$('xp-by').value:''),head:['#'].concat(XCOLS),rows,rtl:false,widths:[5].concat(XW),num:[0,8,9,10,11,12,13,15,19,20,21,22,23,24,25,27,28,31,32,35,36,37,38],center:[1,2,3,4,7],empty:'No reports in this range'}};return [mk('morning','Day Shift'),mk('overlap','Night Shift')]}
+function xrefresh(){const reps=allReps();const sel=$('xp-by');const cur=sel.value;const names=[...new Set(reps.map(r=>(r.by||'').trim()).filter(Boolean))].sort();sel.innerHTML='<option value="">All users</option>'+names.map(n=>'<option value="'+esc(n)+'"'+(n===cur?' selected':'')+'>'+esc(n)+'</option>').join('');const f=xfilter();$('xp-cnt').textContent=f.length+' report(s) match · Day '+f.filter(r=>r.shift==='morning').length+' · Night '+f.filter(r=>r.shift==='overlap').length}
+['xp-from','xp-to','xp-by'].forEach(id=>$(id).addEventListener('input',xrefresh));
+$('xxl').onclick=()=>{const p=$('xpanel');p.hidden=!p.hidden;if(!p.hidden){xrefresh();pullShared(true).then(xrefresh)}};
+const xesc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function xtext(tbs){return tbs.map(t=>[t.title,t.head.join('\t')].concat(t.rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))).join('\n')).join('\n\n')}
+function xhtml(tbs){return '<html><body>'+tbs.map(t=>'<p><b>'+xesc(t.title)+'</b></p><table border="1" style="border-collapse:collapse;font-family:Arial"><thead><tr>'+t.head.map(h=>'<th style="background:#1F4E79;color:#fff;font-weight:bold;padding:4px 8px">'+xesc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map((r,i)=>'<tr'+(i%2?' style="background:#EEF4FB"':'')+'>'+r.map(v=>'<td style="padding:3px 8px">'+xesc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('<br>')+'</body></html>'}
+$('xp-copy').onclick=async()=>{const tbs=xtabs();const txt=xtext(tbs),html=xhtml(tbs);try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])}else if(navigator.clipboard){await navigator.clipboard.writeText(txt)}else throw 0;$('xp-msg').textContent='Copied '+tbs.reduce((a,t)=>a+t.rows.length,0)+' row(s) – paste into Excel'}catch(e){$('xp-msg').textContent='Could not copy to the clipboard'}};
+$('xp-gs').onclick=async()=>{const B=$('xp-gs');B.disabled=true;$('xp-msg').textContent='Creating the Google Sheet… (a few seconds)';try{const tabs=xtabs();const body=JSON.stringify({k:'sheet',title:'BAMC Paint Shop Shift Summary '+new Date().toISOString().slice(0,10),tabs});const r=await fetch(SS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const j=await r.json();if(!j||!j.ok||!j.url)throw new Error(j&&j.error||'bad');const a=$('xp-xlsx');a.href=j.xlsx;a.hidden=false;$('xp-msg').innerHTML='Sheet ready: <a href="'+xesc(j.url)+'" target="_blank" rel="noopener">open in Google Sheets</a> · or download xlsx';window.open(j.url,'_blank','noopener')}catch(e){$('xp-msg').textContent='Could not create the sheet ('+(e&&e.message||'')+') – use Copy table'}finally{B.disabled=false}};
+function renderHist(){const reps=LS.get(K.rep,[]).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.savedAt||b.updatedAt||b.createdAt||'').localeCompare(String(a.savedAt||a.updatedAt||a.createdAt||'')));const c=$('hist');if(!reps.length){c.innerHTML='<div class="hint">No saved reports yet.</div>';return}
+ c.innerHTML='<table><thead><tr><td><b>Date</b></td><td><b>Shift</b></td><td><b>Slot</b></td><td><b>Prepared by</b></td><td><b>Saved</b></td><td><b>Status</b></td><td></td></tr></thead><tbody>'+reps.map(r=>'<tr'+(r.id===R.id?' style="background:#EEF4F4"':'')+'><td>'+esc(fmtD(r.date))+'</td><td>'+(r.shift==='morning'?'Day (Morning)':'Night (Overlap)')+'</td><td>'+esc(r.slot)+'</td><td>'+esc(r.by||'–')+'</td><td style="white-space:nowrap">'+(r.savedAt?esc(new Date(r.savedAt).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+' <span class="tag bg-g" style="font-size:10px">shared</span>':'<span class="tag bg-n" style="font-size:10px">this device</span>')+'</td><td>'+(r.status==='final'?'<span class="tag bg-g">Final</span>':'<span class="tag bg-a">Draft</span>')+'</td><td style="white-space:nowrap"><button type="button" class="btn s" data-o="'+r.id+'">Open</button> <button type="button" class="btn s" data-d="'+r.id+'">Duplicate</button> <button type="button" class="btn s d" data-x="'+r.id+'">Delete</button></td></tr>').join('')+'</tbody></table>';
+ c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=reps.find(x=>x.id===b.dataset.o);R=migrate(r);LS.set(K.cur,R.id);loadEntry();showTab('entry');msg('Opened '+fmtD(R.date))});
+ c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const r=JSON.parse(JSON.stringify(reps.find(x=>x.id===b.dataset.d)));r.id=uid();r.status='draft';r.createdAt=new Date().toISOString();r.date=today();R=r;save(false);loadEntry();showTab('entry');msg('Duplicated as a new draft')});
+ c.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('Delete this report?'))return;const all=LS.get(K.rep,[]).filter(x=>x.id!==b.dataset.x);LS.set(K.rep,all);shareDelete(b.dataset.x);if(R.id===b.dataset.x){R=all[0]||blankReport();LS.set(K.cur,R.id);loadEntry()}renderHist()})}
+/* ---------- settings ---------- */
+function renderSettings(){$('s-buf').innerHTML=BUFS.map(([b,n])=>'<div class="row" style="margin-bottom:8px;grid-template-columns:1fr 120px"><div><div style="font-weight:700">'+n+'</div><div class="hint">'+esc(BUFDEF[b]||'')+'</div></div><div><label>Maximum</label><input type="number" inputmode="numeric" id="sb-'+b+'-max" value="'+(bufMax(b)??'')+'"></div></div>').join('');
+ $('s-plan').value=SET.plan;$('s-jph').value=SET.jph;$('s-breaks').value=(SET.breaks||[]).join('\n');$('s-def').value=(SET.defects||[]).join('\n');$('s-col').value=(SET.colors||[]).join('\n');
+ $('s-req').innerHTML=POSTABLE.map(s=>'<button type="button" class="chip" data-id="'+s.id+'" aria-pressed="'+(SET.required||[]).includes(s.id)+'">'+esc(s.n)+'</button>').join('');$('s-req').querySelectorAll('.chip').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+ $('s-mins').textContent='Net planned minutes: '+SLOTS.map(s=>s+' → '+netMinutes(s)).join(' · ');$('s-ros').textContent=ROSTER.length+' people from the shifts roster (read-only; updated with the roster).'}
+$('s-save').onclick=()=>{BUFS.forEach(([b])=>SET.buffers[b]={max:num($('sb-'+b+'-max').value)});SET.plan=num($('s-plan').value)||40;SET.jph=+$('s-jph').value||4;SET.breaks=$('s-breaks').value.split('\n').map(x=>x.trim()).filter(Boolean);SET.defects=$('s-def').value.split('\n').map(x=>x.trim()).filter(Boolean);SET.colors=$('s-col').value.split('\n').map(x=>x.trim()).filter(Boolean);SET.required=[...$('s-req').querySelectorAll('.chip[aria-pressed=true]')].map(b=>b.dataset.id);LS.set(K.set,SET);renderSettings();msg('Settings saved')};
+$('s-reset').onclick=()=>{if(!confirm('Restore default settings?'))return;SET=JSON.parse(JSON.stringify(DEF_SET));LS.set(K.set,SET);renderSettings();msg('Defaults restored')};
+/* ---------- boot ---------- */
+/* seed: default report shown on a device with no saved draft (14 Dec 2026, Morning, slot 15:30) */
+const BRANDS=[['geely','Geely (SX11 + SS11)',['sx11','ss11']],['x3','BMW X3',['x3']]];const DEF_PLANB={geely:33,x3:6};const planOf=b=>{const v=num((R.planB||{})[b]);return v===null?DEF_PLANB[b]:v};const planTotal=()=>BRANDS.reduce((a,[b])=>a+planOf(b),0);
+const SEED_V=6;function seedReport(){const r=blankReport();r.id='seed-2026-12-14';r.seedV=SEED_V;r.date='2026-12-14';r.shift='morning';r.slot='15:30';r.planB={geely:33,x3:6};r.plan=39;
+ const post=(st,v)=>{const p=r.posts[st]['15:30'];p.v=v;p.rep=true};const out=(st,x3,sx,ss)=>{const p=r.posts[st]['15:30'];p.x3=x3;p.sx11=sx;p.ss11=ss;p.rep=true};
+ out('prsd_o',6,23,0);out('psout',null,27,null);post('wip',55);post('elpo',4);post('sealer',2);post('edsand',2);post('prsdb',2);post('primer',8);post('color',5);post('repair',3);r.posts.prsd_o['15:30'].pr=1;
+ r.safety.status='safe';r.manpower.planned=30;r.manpower.present=27;r.manpower.presentManual=false;r.manpower.night.ot=15;r.manpower.absent=['507','3432','3449'];r.handover.ready='yes';return r}
+function migrate(r){if(!r||typeof r!=='object')return r;const b=blankReport();['posts','bufs','conf','safety','downtime','materials','quality','manpower','handover'].forEach(k=>{if(r[k]===undefined||r[k]===null)r[k]=b[k]});if(typeof r.posts!=='object')r.posts={};
+ ALL.forEach(s=>{if(!r.posts[s.id]||typeof r.posts[s.id]!=='object')r.posts[s.id]={};SLOTS.forEach(sl=>{if(!r.posts[s.id][sl]||typeof r.posts[s.id][sl]!=='object')r.posts[s.id][sl]=blankPost(s);const q=r.posts[s.id][sl];const bp=blankPost(s);Object.keys(bp).forEach(k=>{if(!(k in q))q[k]=bp[k]});if('rack' in q){if(q.pr==null&&q.rack!=null)q.pr=q.rack;delete q.rack;delete q.ptype;delete q.pieces}})});
+ BUFS.forEach(([x])=>{if(!r.bufs[x])r.bufs[x]={age:''}});if(!r.planB||typeof r.planB!=='object'){r.planB={geely:null,x3:null};if(r.planM&&typeof r.planM==='object'&&['x3','sx11','ss11'].some(m=>num(r.planM[m])!==null)){r.planB={geely:(num(r.planM.sx11)||0)+(num(r.planM.ss11)||0),x3:num(r.planM.x3)||0}}}delete r.planM;BRANDS.forEach(([b])=>{if(num(r.planB[b])===null)r.planB[b]=DEF_PLANB[b]});r.plan=BRANDS.reduce((a,[b])=>a+num(r.planB[b]),0);if(!r.migSealer){SLOTS.forEach(sl=>{const q=r.posts.sealer&&r.posts.sealer[sl];if(q&&num(q.v)===4)q.v=2});r.migSealer=1}if(!r.manpower.night||typeof r.manpower.night!=='object')r.manpower.night={planned:null,present:null,ot:null,presentManual:false,absent:[]};if(!Array.isArray(r.manpower.night.absent))r.manpower.night.absent=[];if(num(r.manpower.ot)!==null){if(num(r.manpower.night.ot)===null)r.manpower.night.ot=num(r.manpower.ot);r.manpower.ot=null}if(r.manpower.presentManual===undefined)r.manpower.presentManual=num(r.manpower.present)!==null&&num(r.manpower.present)!==(num(r.manpower.planned)-(r.manpower.absent||[]).length);if(r.manpower.night.presentManual===undefined)r.manpower.night.presentManual=num(r.manpower.night.present)!==null;if(!Array.isArray(r.downtime))r.downtime=[];if(!r.quality.defects)r.quality.defects=[];if(!Array.isArray(r.manpower.absent))r.manpower.absent=[];if(!Array.isArray(r.handover.actions))r.handover.actions=[];if(!SLOTS.includes(r.slot))r.slot=SLOTS[0];if(!SHIFT[r.shift])r.shift='morning';return r}
+(function(){let reps=LS.get(K.rep,[]);if(!Array.isArray(reps))reps=[];reps=reps.filter(r=>r&&r.id).map(migrate);const si=reps.findIndex(r=>r.id==='seed-2026-12-14');if(si>=0&&(reps[si].seedV||1)<SEED_V){reps[si]=seedReport()}LS.set(K.rep,reps);const cur=LS.get(K.cur,null);R=reps.find(r=>r.id===cur)||reps[0]||null;if(!R){R=seedReport();save(false)}setTimeout(()=>{pullShared(false);const hb=$('hrefresh');if(hb)hb.onclick=()=>pullShared(false)},50);
+ if(!(SET.required||[]).some(x=>POSTABLE.some(s=>s.id===x)))SET.required=DEF_SET.required.slice();if(SET.required.includes('psout')&&!SET.required.includes('wip')&&!SET._wipAsked){SET.required.push('wip');SET._wipAsked=1;LS.set(K.set,SET)}if(SET.required.includes('prs_o')&&!SET.required.includes('prsd_o')&&!SET._prsdAsked){SET.required.splice(SET.required.indexOf('prs_o')+1,0,'prsd_o');SET._prsdAsked=1;LS.set(K.set,SET)}if(!SET._bufv2){SET.buffers=JSON.parse(JSON.stringify(DEF_SET.buffers));SET._bufv2=1;LS.set(K.set,SET)}if(SET.required.includes('prsd_o')&&!SET.required.includes('prsdb')&&!SET._prsdbAsked){SET.required.splice(SET.required.indexOf('prsd_o')+1,0,'prsdb');SET._prsdbAsked=1;LS.set(K.set,SET)}loadEntry()})();
+</script>
+</body>
+</html>
