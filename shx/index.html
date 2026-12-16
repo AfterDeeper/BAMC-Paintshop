@@ -26,6 +26,7 @@ button:disabled{opacity:.55;cursor:default}
 .cpm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px 12px;background:#EEF4FB;border:1px solid #C9D6E4;border-radius:10px;font-size:14px}
 .cpm button{height:38px;padding:0 12px;font-size:14px;border-color:#1F4E79;color:#1F4E79;background:#fff}
 .ft{margin-top:22px;color:#5B6B82;font-size:13px;text-align:center}
+.xin{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;cursor:pointer;user-select:none}.xin input{width:20px;height:20px;accent-color:#1E6B3A;margin:0}
 .lnk{word-break:break-all;font-size:13px;color:#1F4E79}
 </style>
 </head>
@@ -35,6 +36,7 @@ button:disabled{opacity:.55;cursor:default}
 <p class="sub">BAMC Paintshop – Excel</p>
 <div class="st" id="st">جاري قراءة البيانات…</div>
 <div class="inf" id="inf" hidden></div>
+<label class="xin" id="xinw" hidden><input type="checkbox" id="xin" checked>يشمل الإشراف والـ Q. Gate</label>
 <div class="btns"><button type="button" class="gr" id="bx" disabled>تنزيل Excel (xlsx)</button><button type="button" class="nv" id="bc" disabled>نسخ الجدول</button></div>
 <div class="cpm" id="cpm" hidden><b style="width:100%">انسخ أنهي جدول؟</b><button type="button" data-cp="d">الصباحية</button><button type="button" data-cp="n">المسائية</button><button type="button" data-cp="w1">سهرة الدعم أسبوع ١</button><button type="button" data-cp="w2">سهرة الدعم أسبوع ٢</button><button type="button" data-cp="all">الكل</button><small style="width:100%;color:#5B6B82">بيتنسخ كجدول جاهز للصق في Excel</small></div>
 </div>
@@ -159,8 +161,10 @@ const HEAD=['م','الكود','الاسم','المحطة','المهارات','ا
 const TITLES={d:'الوردية الصباحية ٧:٠٠ ص – ٣:٣٠ م',n:'الوردية المسائية ١٢:٠٠ م – ٨:٣٠ م',w1:'سهرة الدعم الأسبوع الأول ٣:٣٠ – ٨:٣٠ م',w2:'سهرة الدعم الأسبوع الثاني ٣:٣٠ – ٨:٣٠ م'};
 const SHEETS={d:'الصباحية',n:'المسائية',w1:'سهرة الدعم أسبوع ١',w2:'سهرة الدعم أسبوع ٢'};
 let S=null;
-function rows(list,week){const out=[];(list||[]).forEach(([st,ids])=>(ids||[]).forEach(id=>{const p=P[String(id)]||{};const r=[0];if(week!==undefined)r.push(week);r.push(Number(id)||String(id),p.n||'',st||'',p.sk||'',p.job||'',p.hd||'',p.tr||'',p.nt||'');out.push(r)}));return out}
-function table(k){let head=HEAD.slice(),data;if(k==='n'){head=['م','الأسبوع'].concat(HEAD.slice(1));data=rows(S.n,'الأسبوع الأول').concat(rows(S.n2,'الأسبوع التاني'))}else data=rows(S[k]);data.forEach((r,i)=>r[0]=i+1);
+const inc=()=>$('xin').checked;
+function sheetGroups(k){let gs=(S[k]||[]).map(([st,ids])=>({st,ids:(ids||[]).map(String)}));if(!inc())return gs.filter(g=>g.st!=='Q. Gate');if(k==='n2'||!S.sup)return gs;const have=new Set([].concat(...gs.map(g=>g.ids)).concat(k==='n'?[].concat(...(S.n2||[]).map(([,ids])=>(ids||[]).map(String))):[]));const ids=(S.sup[k]||[]).map(String).filter(id=>!have.has(id));return ids.length?[{st:'الإشراف',ids,sup:1}].concat(gs):gs}
+function rows(k,week){const out=[];sheetGroups(k).forEach(({st,ids,sup})=>(ids||[]).forEach(id=>{const p=P[String(id)]||{};const r=[0];if(week!==undefined)r.push(sup?'':week);r.push(Number(id)||String(id),p.n||'',st||'',p.sk||'',p.job||'',p.hd||'',p.tr||'',p.nt||'');out.push(r)}));return out}
+function table(k){let head=HEAD.slice(),data;if(k==='n'){head=['م','الأسبوع'].concat(HEAD.slice(1));data=rows('n','الأسبوع الأول').concat(rows('n2','الأسبوع التاني'))}else data=rows(k);data.forEach((r,i)=>r[0]=i+1);
  const w=head.map(h=>({'م':5,'الأسبوع':14,'الكود':8,'الاسم':30,'المحطة':16,'المهارات':22,'الوظيفة':20,'تاريخ التعيين':13,'المواصلات':20,'الدور':16}[h]||14));
  return {name:SHEETS[k],title:TITLES[k],sub:'BAMC Paintshop – '+today()+' · '+data.length+' فرد',head,rows:data,rtl:true,widths:w,num:[0,head.indexOf('الكود')],center:[head.indexOf('تاريخ التعيين'),head.indexOf('الأسبوع')].filter(x=>x>=0),empty:'لا يوجد',totalLabel:'الإجمالي'}}
 function today(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
@@ -173,7 +177,7 @@ document.querySelectorAll('#cpm [data-cp]').forEach(b=>b.onclick=()=>{const k=b.
 async function dl(auto){BX.disabled=true;set('جاري تجهيز ملف الإكسل…');try{const tabs=['d','n','w1','w2'].map(table);const buf=await XL_OT.build(tabs,{creator:'BAMC Paintshop'});const name='BAMC Paintshop Shifts '+today().replace(/\//g,'-')+'.xlsx';XL_OT.save(buf,name);set('اتنزل الملف: '+name+(auto?' — لو ما نزلش اضغط «تنزيل Excel»':''),'ok')}catch(e){set('ما قدرتش أجهز الملف ('+(e&&e.message||'')+') — استخدم «نسخ الجدول»','bad')}finally{BX.disabled=false}}
 BX.onclick=()=>dl(false);
 (async()=>{try{const H=new URLSearchParams(location.hash.slice(1));S=await unpay(H.get('s'));if(!S||!S.d)throw new Error('مفيش بيانات في الرابط — افتح الصفحة من زرار «تنزيل Excel» في ورديات الدهان');
- const c=k=>(S[k]||[]).reduce((a,[,ids])=>a+(ids||[]).length,0);INF.hidden=false;INF.innerHTML='<b>الصباحية</b><span>'+c('d')+'</span><b>المسائية</b><span>'+(c('n')+c('n2'))+'</span><b>سهرة الدعم أسبوع ١</b><span>'+c('w1')+'</span><b>سهرة الدعم أسبوع ٢</b><span>'+c('w2')+'</span>';
+ if(S.inc===0)$('xin').checked=false;$('xinw').hidden=false;const c=k=>table(k).rows.length;const info=()=>{INF.hidden=false;INF.innerHTML='<b>الصباحية</b><span>'+c('d')+'</span><b>المسائية</b><span>'+c('n')+'</span><b>سهرة الدعم أسبوع ١</b><span>'+c('w1')+'</span><b>سهرة الدعم أسبوع ٢</b><span>'+c('w2')+'</span>'};info();$('xin').onchange=info;
  const miss=[].concat(...['d','n','n2','w1','w2'].map(k=>(S[k]||[]).flatMap(([,ids])=>ids||[]))).filter(id=>!P[String(id)]);
  set(miss.length?'جاهز — بس في '+miss.length+' كود مش معروف ('+miss.slice(0,5).join(', ')+') هيظهر بالكود بس':'جاهز',miss.length?'':'ok');BX.disabled=false;BC.disabled=false;if(H.get('dl')!=='0')dl(true)}
  catch(e){set(e&&e.message||'حصلت مشكلة','bad')}})();
