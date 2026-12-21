@@ -918,6 +918,7 @@ function card(cls,ttl,sub,need,k,rem,pi){var tot=need+k,gap=tot-av;return '<div 
 function tot(){var rows=[].slice.call(T.tBodies[0].rows).filter(function(r){return !r.classList.contains('tot')}),C=[1,2,8,9],sum=[0,0,0,0];rows.forEach(function(r){C.forEach(function(c,k){sum[k]+=en(r.cells[c].textContent)})});
 var tr=T.querySelector('tr.tot');C.forEach(function(c,k){tr.cells[c].textContent=sum[k]?ar(sum[k]):''});var ns=T.querySelectorAll('.tjn');for(var k=0;k<4;k++)ns[k].textContent=ar(sum[k])}
 tot();window.__tjTot=function(){tot();if(window.__tjDef)window.__tjDef()};if(window.__tjDef)window.__tjDef()})();</script>
+<script>window.__tjPatch={at:'2026-12-21 23:50:00',note:'السيلر ١١ و٩ بحساب المسؤول',rows:{'السيلر':{b:[11,9,null,null]}},lead:{'السيلر':true}};</script>
 <script>(function(){var C=document.getElementById('tjc'),T=document.querySelector('table.tjt');if(!C||!T)return;
 var API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec',KEY='sh_tj';
 var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})},en=function(t){return String(t||'').replace(/[٠-٩]/g,function(d){return AR.indexOf(d)})};
@@ -944,7 +945,7 @@ bHist.onclick=function(){if(!HP.hidden){HP.hidden=true;return}showHist()};async 
 HP.addEventListener('click',async function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v){try{var j=await get('&v='+encodeURIComponent(b.dataset.v));if(j&&j.data){apply(j.data);previewAt=j.at||b.dataset.v;st('بتعرض نسخة '+previewAt);showHist()}}catch(x){}}
 else if(b.id==='tjhp-latest'){previewAt='';await load();HP.hidden=true}
 else if(b.id==='tjhp-restore'){HP.hidden=true;setEdit(true);st('النسخة القديمة معروضة في وضع التعديل — دوس حفظ')}});
-async function load(){try{var j=await get('');if(j&&j.data){apply(j.data);latestAt=j.at||'';st(latestAt?'آخر حفظ: '+latestAt:'')}else{st('')}}catch(e){st('')}}
+var PATCH=window.__tjPatch||null;function patch(d,at){if(!PATCH||!(at<PATCH.at))return false;var map={};(d.rows||[]).forEach(function(x){map[x.s]=x});var ch=false;Object.keys(PATCH.rows||{}).forEach(function(nm){var x=map[nm];if(!x)return;(PATCH.rows[nm].b||[]).forEach(function(v,i){if(v!=null&&x.b[i]!==v){x.b[i]=v;ch=true}})});if(PATCH.lead){d.lead=d.lead||{};Object.keys(PATCH.lead).forEach(function(k){if(d.lead[k]!==PATCH.lead[k]){d.lead[k]=PATCH.lead[k];ch=true}})}return ch}async function load(){try{var j=await get('');if(j&&j.data){var ch=patch(j.data,j.at||'');apply(j.data);latestAt=j.at||'';st(latestAt?'آخر حفظ: '+latestAt+(ch?' — فيه تعديل من الصفحة أحدث من آخر حفظ ('+PATCH.note+')، دوس تعديل ثم حفظ لتثبيته':''):'')}else{st('')}}catch(e){st('')}}
 window.__tjLoad=load})();</script>
 <script>(function(){var G=document.getElementById('tjg'),C=document.getElementById('tjc'),I=document.getElementById('tj-pw'),B=document.getElementById('tj-ok'),E=document.getElementById('tj-err');if(!G||!C)return;var API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec',KEY='sh_tj',busy=false;
 function open_(){G.hidden=true;C.hidden=false;if(window.__tjTot)window.__tjTot();if(window.__tjLoad)window.__tjLoad();if(window.__fitTj){setTimeout(window.__fitTj,0);setTimeout(window.__fitTj,400)}setTimeout(function(){window.dispatchEvent(new Event('scroll'))},50)}
