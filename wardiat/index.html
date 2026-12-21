@@ -1029,7 +1029,7 @@ files.push({name:'xl/styles.xml',data:STYLES});
 sheets.forEach(function(s,i){files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:sheetXml(s.rows,s.widths,s.merges)})});
 return zip(files)}
 /* ---- data from page ---- */
-function cellText(td){if(!td)return '';var pl=td.querySelector('.tjpl');if(pl){var base=txt(td.querySelector('.tjnd')?td.querySelector('.tjnd').childNodes[0]:td.childNodes[0]);return base+' + '+txt(pl).replace('+','')+' احتياطي غياب'}var parts=[];[].slice.call(td.childNodes).forEach(function(n){var t=n.nodeType===3?n.textContent:(n.innerText||n.textContent);t=t.replace(/\s+/g,' ').trim();if(t)parts.push(t)});return parts.join(' — ')}
+function cellText(td){if(!td)return '';var pl=td.querySelector('.tjpl');if(pl){var base=txt(td.querySelector('.tjnd')?td.querySelector('.tjnd').childNodes[0]:td.childNodes[0]);return base+' + '+txt(pl).replace('+','')+' احتياطي غياب'}var parts=[];[].slice.call(td.childNodes).forEach(function(n){var t=n.nodeType===3?n.textContent:(n.innerText||n.textContent);t=t.replace(/\s+/g,' ').replace(/التفاصيل ▾/g,'').trim();if(t)parts.push(t)});return parts.join(' — ').replace(/ — $/,'')}
 function cellVal(td,style){var t=cellText(td);var n=num(t);return {v:n!==null?n:t,s:style||2}}
 function build(){var T=document.querySelector('table.tjt');if(!T)return null;
 var mode=(localStorage.getItem('sh_tjsw')||'0');var P=window.__tjP||0;
