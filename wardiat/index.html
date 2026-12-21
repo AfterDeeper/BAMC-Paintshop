@@ -1075,18 +1075,94 @@ srows.push([{v:pi?p2:p1,s:1},{v:'',s:1},{v:'',s:1},{v:'',s:1}]);
 srows.push([{v:'المطلوب',s:4},{v:need+k,s:2},{v:P?(need+' أساسي + '+k+' احتياطي غياب'):'',s:2},{v:'',s:0}]);
 srows.push([{v:'المتاح حاليًا',s:4},{v:av,s:2},{v:'',s:2},{v:'',s:0}]);
 srows.push([{v:'العجز على إجمالي القوة',s:4},{v:gap,s:2},{v:'',s:2},{v:'',s:0}]);
-srows.push([{v:'تعيين جديد مطلوب',s:6},{v:hire,s:2},{v:'بعد '+cp.reduce(function(x,y){return x+y[1]},0)+' من قائمة الانتظار',s:2},{v:'',s:0}]);
+srows.push([{v:'تعيين جديد مطلوب',s:6},{v:hire,s:2},{v:'بعد '+cp.reduce(function(x,y){return x+y[1]},0)+' من قائمة الانتظار',s:2},{v:'',s:0}]);var JPH=window.__tjJPH||4,c1=num((S[pi*2].prod.match(/[0-9٠-٩]+/)||['0'])[0])||0,c2=num((S[pi*2+1].prod.match(/[0-9٠-٩]+/)||['0'])[0])||0;srows.push([{v:'الإنتاج (عربية/يوم)',s:4},{v:c1+c2,s:2},{v:S[pi*2].name+' '+c1+' + '+S[pi*2+1].name+' '+c2,s:2},{v:'',s:0}]);srows.push([{v:'JPH (عربية/ساعة)',s:4},{v:JPH,s:2},{v:'ساعات التشغيل: '+(Math.round(c1/JPH*100)/100)+' + '+(Math.round(c2/JPH*100)/100),s:2},{v:'',s:0}]);srows.push([{v:'الأفراد لكل عربية (المطلوب ÷ الإنتاج)',s:4},{v:(c1+c2)?Math.round((need+k)/(c1+c2)*100)/100:'',s:2},{v:'',s:2},{v:'',s:0}]);
 srows.push([]);
 var cols=[['العجز بالتخصص',it],['يتغطى بالتعيينات',cp],['صافي العجز',rm],['جاي زيادة (من الانتظار)',ex],['المتاح بالتخصص',avl]];
 cols.forEach(function(cl){srows.push([{v:cl[0],s:4},{v:cl[1].reduce(function(x,y){return x+y[1]},0),s:4}]);cl[1].forEach(function(x){srows.push([{v:x[0],s:2},{v:x[1],s:2}])});srows.push([])});
 });
 var sh2={name:'الملخص',rows:srows,widths:[28,12,34,4],merges:[]};
-return [sh1,sh2]}
+/* per-shift sheets */
+var SHEETS=[sh1,sh2];var defs=[[0,1,p1],[1,2,p1],[2,8,p2],[3,9,p2]];
+defs.forEach(function(df){var si=df[0],ci=df[1],S0=S[si];if((si<2&&!showP1)||(si>=2&&!showP2))return;var rr=[];
+rr.push([{v:S0.name+' — '+S0.prod,s:5}]);rr.push([{v:df[2],s:0}]);rr.push([]);
+rr.push([{v:'عدد الوردية',s:3},{v:S0.n===null?'':S0.n,s:3}]);if(P){rr.push([{v:'احتياطي الغياب',s:6},{v:S0.b===null?'':S0.b,s:6}]);rr.push([{v:'مع الغياب',s:3},{v:S0.a===null?'':S0.a,s:3}])}var JPH=window.__tjJPH||4,cars=num((S0.prod.match(/[0-9٠-٩]+/)||['0'])[0])||0,hrs=cars/JPH,ppl=(S0.a||S0.n||0);rr.push([]);rr.push([{v:'الإنتاج (عربية)',s:4},{v:cars,s:2}]);rr.push([{v:'JPH (عربية/ساعة)',s:4},{v:JPH,s:2}]);rr.push([{v:'ساعات التشغيل = الإنتاج ÷ JPH',s:4},{v:Math.round(hrs*100)/100,s:2}]);rr.push([{v:'الأفراد لكل JPH = عدد الوردية ÷ JPH',s:4},{v:Math.round(ppl/JPH*100)/100,s:2}]);rr.push([{v:'الأفراد لكل عربية = عدد الوردية ÷ الإنتاج',s:4},{v:cars?Math.round(ppl/cars*100)/100:'',s:2}]);rr.push([]);
+rr.push([{v:'المحطة',s:1},{v:'العدد في الوردية',s:1},{v:'أفراد لكل JPH',s:1},{v:'المتاح حاليًا (الورديتين)',s:1},{v:'ملاحظة',s:1}]);
+[].slice.call(T.tBodies[0].rows).forEach(function(r){var th=r.querySelector('th.sn');if(!th)return;var tot=r.classList.contains('tot');var st=tot?3:2;var nm=txt(th.childNodes[0]);var en=th.querySelector('small');var avE=th.querySelector('.tjav');var av=avE?num((txt(avE).match(/[0-9٠-٩]+/)||[''])[0]):null;var v=cellVal(r.cells[ci],st);var pj=(typeof v.v==='number')?Math.round(v.v/JPH*100)/100:'';rr.push([{v:nm+(en?' — '+txt(en):''),s:st},v,{v:pj,s:st},{v:av===null?'':av,s:st},{v:r.classList.contains('lead')?'بحساب المسؤول':'',s:st}])});
+var nm2=S0.name.replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31);SHEETS.push({name:nm2,rows:rr,widths:[34,16,14,22,18],merges:[]})});
+return SHEETS}
 function download(){var sheets=build();if(!sheets){alert('الجدول مش جاهز');return}
 var bytes=workbook(sheets);var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='تجهيز الورديات '+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
 window.__tjXlsx=download;
 var bar=document.getElementById('tjed');if(bar&&!document.getElementById('tjed-xl')){var b=document.createElement('button');b.type='button';b.id='tjed-xl';b.className='tjbtn xl';b.textContent='Excel ⬇';var h=document.getElementById('tjed-hist');bar.insertBefore(b,h?h.nextSibling:null);b.addEventListener('click',download)}
+})();
+</script>
+<style>#tjprint{display:none}body.tjprinting>*:not(#tjprint){display:none!important}body.tjprinting #tjprint{display:block;direction:rtl;font-family:inherit;color:#0E2443;background:#fff;padding:16px}@page{size:A4 landscape;margin:9mm}@media print{body.tjprinting{background:#fff!important}#tjprint{padding:0}}#tjprint .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1E3A5F;padding-bottom:8px;margin-bottom:12px}#tjprint h1{margin:0;font-size:22px;color:#0E2443}#tjprint .ph p{margin:4px 0 0;color:#475569;font-size:13px}#tjprint .by{text-align:left;font-weight:800;font-size:13px;color:#1E3A5F}#tjprint .by small{font-weight:600;color:#64748B}#tjprint h2{font-size:16px;margin:14px 0 6px;color:#1E3A5F;border-inline-start:5px solid #1E3A5F;padding-inline-start:8px}#tjprint h2.pb{break-before:page}#tjprint table{border-collapse:collapse;width:100%;font-size:12px}#tjprint th,#tjprint td{border:1px solid #CBD5E1;padding:4px 6px;text-align:center;vertical-align:middle}#tjprint th.p1,#tjprint .p1>h3,#tjprint .nb.p1 h3{background:#2B6CB0;color:#fff}#tjprint th.p2,#tjprint .nb.p2 h3{background:#B98A0E;color:#fff}#tjprint th small{display:block;font-weight:600;font-size:10px;opacity:.9}#tjprint table.cmp{width:auto;min-width:70%;margin:0 auto;font-size:13px}#tjprint table.cmp tbody th{text-align:right;background:#F1F5F9;color:#0E2443;width:200px}#tjprint table.cmp thead th:first-child{background:#fff;border-color:#fff #CBD5E1 #CBD5E1 #fff}#tjprint table.cmp td{min-width:220px}#tjprint table.cmp tr.g td{background:#DCFCE7}#tjprint table.cmp tr.b td{background:#DBEAFE}#tjprint table.cmp tr.r td{background:#FEE2E2}#tjprint table.cmp tr.y td{background:#FEF3C7}#tjprint .big{font-size:20px}#tjprint .verd{text-align:center;font-weight:900;font-size:15px;margin:8px 0 0;color:#0E2443}#tjprint .notes{break-inside:avoid;display:grid;grid-template-columns:1fr 1fr;gap:12px}#tjprint .nb{border:1px solid #CBD5E1;border-radius:8px;overflow:hidden}#tjprint .nb h3{margin:0;padding:6px 10px;font-size:14px}#tjprint .nb ul{margin:6px 0;padding-inline-start:22px;font-size:12.5px;line-height:1.55}#tjprint table.st thead th{background:#1E3A5F;color:#fff}#tjprint table.st tbody th{text-align:right;background:#F8FAFC;color:#0E2443}#tjprint table.st tbody th small{display:block;color:#64748B;font-size:9.5px;font-weight:600}#tjprint table.st tr{break-inside:avoid}#tjprint table.st tr.tot td,#tjprint table.st tr.tot th{background:#E2E8F0;font-weight:900}#tjprint .bk{display:grid;grid-template-columns:1fr 1fr;gap:12px}#tjprint .bp{break-inside:avoid;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden}#tjprint .bp h3{margin:0;padding:6px 10px;font-size:14px;color:#fff}#tjprint .bp.p2 h3{background:#B98A0E}#tjprint .bcs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}#tjprint .bc h4{margin:0 0 4px;font-size:11px;color:#334155}#tjprint .bc h4 b{background:#E2E8F0;border-radius:999px;padding:0 6px}#tjprint .bc div{font-size:11px;padding:2px 4px;border-inline-start:3px solid #CBD5E1;margin-bottom:2px;background:#F8FAFC}#tjprint .bc div b{display:inline-block;min-width:16px}#tjprint .bc.r div{border-color:#B91C1C}#tjprint .bc.r div b{color:#B91C1C}#tjprint .bc.g div{border-color:#15803D}#tjprint .bc.g div b{color:#15803D}#tjprint .bc.y div{border-color:#CA8A04}#tjprint .bc.y div b{color:#A16207}#tjprint .bc.b div{border-color:#1D4ED8}#tjprint .bc.b div b{color:#1D4ED8}#tjprint .bc .e{border:0;background:none;color:#94A3B8}#tjprint .ft{font-size:10.5px;color:#64748B;margin-top:12px;border-top:1px solid #CBD5E1;padding-top:6px}.tjbtn.pdf{background:#B42318;margin-inline-start:auto}</style><script>(function(){
+/* عرض المقترحات — PDF يتولد من أرقام الصفحة الحالية (طباعة/حفظ كـ PDF) */
+var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})}
+function toEn(t){return String(t||'').replace(/[٠-٩]/g,function(d){return AR.indexOf(d)})}
+function num(t){var s=toEn(t).trim();return /^-?\d+$/.test(s)?parseInt(s,10):null}
+function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function cellText(td){if(!td)return '';var pl=td.querySelector('.tjpl');if(pl){var base=txt(td.querySelector('.tjnd')?td.querySelector('.tjnd').childNodes[0]:td.childNodes[0]);return base+' + '+txt(pl).replace('+','')+' احتياطي'}
+var parts=[];[].slice.call(td.childNodes).forEach(function(n){var t=n.nodeType===3?n.textContent:(n.innerText||n.textContent);t=t.replace(/\s+/g,' ').replace(/التفاصيل ▾/g,'').trim();if(t)parts.push(t)});return parts.join(' — ').replace(/ — $/,'')}
+function dateAr(){var d=new Date();return ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear())}
+function build(){var T=document.querySelector('table.tjt');var D=window.__tjCalc?window.__tjCalc():null;if(!T||!D)return '';
+var W=window.__tjWL||{},P=window.__tjP||0;
+var hd=[].slice.call(T.tHead.rows[1].cells);
+function sh(th){return {name:txt(th.childNodes[0]),prod:num((txt(th.querySelector('small')).match(/[0-9٠-٩]+/)||['0'])[0]),n:num(txt(th.querySelector('.tjn')))||0,b:num(txt(th.querySelector('.tjnb')))||0,a:num(txt(th.querySelector('.tjna')))||0}}
+var S=[sh(hd[0]),sh(hd[1]),sh(hd[7]),sh(hd[8])];
+var PR=[{t:'الاقتراح الأول',s:'وردية كبيرة + وردية صغيرة',cls:'p1'},{t:'الاقتراح التاني',s:'ورديتين قد بعض',cls:'p2'}];
+var SUM=[0,1].map(function(pi){var need=0,k=0,av=0,gap=0,hire=0,comp=0,it=[],cp=[],rm=[],ex=[];
+D.rows.forEach(function(o){if(o.av===null)return;need+=o.n[pi];k+=o.k[pi];av+=o.av;var d=o.n[pi]+o.k[pi]-o.av;var cv=window.__tjCov?window.__tjCov(o.r):'';var c=(W[o.nm]||[]).length,cm=(d>0&&!cv)?Math.min(d,c):0,rem=(d>0&&!cv)?d-cm:0,extra=c-cm;
+if(extra>0)ex.push([o.nm,extra]);if(d>0){gap+=d;it.push([o.nm,d]);if(cm>0){cp.push([o.nm,cm]);comp+=cm}if(rem>0){rm.push([o.nm,rem]);hire+=rem}}});
+return {need:need,k:k,av:av,gap:gap,comp:comp,hire:hire,it:it,cp:cp,rm:rm,ex:ex}});
+var h='';
+h+='<div class="ph"><div><h1>مقترحات تشغيل الورديات — قسم الدهان</h1><p>تجهيز الورديات · '+dateAr()+(P?' · بحساب احتياطي غياب '+ar(P)+'٪':'')+'</p></div><div class="by">إعداد: م. محمد عبد الرحمن سيف الدين<br><small>Paintshop Section Head</small></div></div>';
+/* comparison */
+h+='<h2>١) المقارنة</h2><table class="cmp"><thead><tr><th></th><th class="p1">'+PR[0].t+'<small>'+PR[0].s+'</small></th><th class="p2">'+PR[1].t+'<small>'+PR[1].s+'</small></th></tr></thead><tbody>';
+function row(l,a,b,cls){return '<tr class="'+(cls||'')+'"><th>'+l+'</th><td>'+a+'</td><td>'+b+'</td></tr>'}
+h+=row('الإنتاج (عربية/يوم)',ar(S[0].prod)+' + '+ar(S[1].prod)+' = <b>'+ar(S[0].prod+S[1].prod)+'</b>',ar(S[2].prod)+' + '+ar(S[3].prod)+' = <b>'+ar(S[2].prod+S[3].prod)+'</b>');
+h+=row('الورديات',S[0].name+' <b>'+ar(S[0].n)+'</b> · '+S[1].name+' <b>'+ar(S[1].n)+'</b>',S[2].name+' <b>'+ar(S[2].n)+'</b> · '+S[3].name+' <b>'+ar(S[3].n)+'</b>');
+if(P)h+=row('احتياطي الغياب',ar(S[0].b)+' + '+ar(S[1].b)+' = <b>'+ar(SUM[0].k)+'</b>',ar(S[2].b)+' + '+ar(S[3].b)+' = <b>'+ar(SUM[1].k)+'</b>');
+h+=row('إجمالي المطلوب','<b>'+ar(SUM[0].need+SUM[0].k)+'</b>','<b>'+ar(SUM[1].need+SUM[1].k)+'</b>','g');
+h+=row('المتاح حاليًا','<b>'+ar(SUM[0].av)+'</b>','<b>'+ar(SUM[1].av)+'</b>','b');
+h+=row('العجز على إجمالي القوة','<b>'+ar(SUM[0].gap)+'</b>','<b>'+ar(SUM[1].gap)+'</b>','r');
+h+=row('يتغطى من قائمة الانتظار',ar(SUM[0].comp),ar(SUM[1].comp));
+h+=row('تعيين جديد مطلوب','<b class="big">'+ar(SUM[0].hire)+'</b>','<b class="big">'+ar(SUM[1].hire)+'</b>','y');
+h+='</tbody></table>';
+var dh=SUM[1].hire-SUM[0].hire;
+if(dh!==0)h+='<p class="verd">'+(dh>0?'الاقتراح الأول أوفر بـ <b>'+ar(dh)+'</b> تعيين بنفس الإنتاج.':'الاقتراح التاني أوفر بـ <b>'+ar(-dh)+'</b> تعيين بنفس الإنتاج.')+'</p>';
+/* notes */
+h+='<h2>٢) ملاحظات على كل اقتراح</h2><div class="notes"><div class="nb p1"><h3>'+PR[0].t+' — '+PR[0].s+'</h3><ul>'+
+'<li>نفس الإنتاج اليومي بتعيينات أقل.</li>'+
+'<li>الوردية الكبيرة تشتغل الإنتاج الأساسي، والوردية الصغيرة تكمّل عليها.</li>'+
+'<li>الحمل على الأفراد أعلى، وجزء من الصباحية بيكمّل مع المسائية.</li>'+
+'</ul></div><div class="nb p2"><h3>'+PR[1].t+' — '+PR[1].s+'</h3><ul>'+
+'<li>ورديتين كاملتين، كل وردية تعمل '+ar(S[2].prod)+' عربية.</li>'+
+'<li>مفيش حد من الصباحية يسهر مع المسائية، لأن المسائية كاملة — إلا في حالة الغياب.</li>'+
+'<li>يمنع الإضافي تمامًا.</li>'+
+'<li>تعيينات أكتر من الاقتراح الأول.</li>'+
+'</ul></div></div>';
+/* station table */
+h+='<h2 class="pb">٣) التوزيع على المحطات</h2><table class="st"><thead><tr><th rowspan="2">المحطة</th><th rowspan="2">المتاح<br>حاليًا</th><th colspan="5" class="p1">'+PR[0].t+'</th><th colspan="5" class="p2">'+PR[1].t+'</th></tr><tr>'+
+'<th class="p1">'+S[0].name+'</th><th class="p1">'+S[1].name+'</th><th class="p1">المطلوب</th><th class="p1">الموقف</th><th class="p1">الانتظار</th>'+
+'<th class="p2">'+S[2].name+'</th><th class="p2">'+S[3].name+'</th><th class="p2">المطلوب</th><th class="p2">الموقف</th><th class="p2">الانتظار</th></tr></thead><tbody>';
+[].slice.call(T.tBodies[0].rows).forEach(function(r){var th=r.querySelector('th.sn');if(!th)return;var tot=r.classList.contains('tot');var nm=txt(th.childNodes[0]);var avE=th.querySelector('.tjav');var av=avE?(txt(avE).match(/[0-9٠-٩]+/)||[''])[0]:'';var lead=r.classList.contains('lead')?'<small>بحساب المسؤول</small>':'';
+function c(i){return '<td>'+esc(cellText(r.cells[i]))+'</td>'}
+h+='<tr class="'+(tot?'tot':'')+'"><th>'+esc(nm)+lead+'</th><td>'+av+'</td>'+c(1)+c(2)+c(3)+c(4)+c(5)+c(8)+c(9)+c(10)+c(11)+c(12)+'</tr>'});
+h+='</tbody></table>';
+/* breakdown */
+h+='<h2>٤) العجز بالتخصص</h2><div class="bk">';
+[0,1].forEach(function(pi){var Z=SUM[pi];function col(t,arr,cls){return '<div class="bc '+cls+'"><h4>'+t+' <b>'+ar(arr.reduce(function(x,y){return x+y[1]},0))+'</b></h4>'+(arr.length?arr.map(function(x){return '<div><b>'+ar(x[1])+'</b> '+esc(x[0])+'</div>'}).join(''):'<div class="e">—</div>')+'</div>'}
+h+='<div class="bp '+PR[pi].cls+'"><h3>'+PR[pi].t+'</h3><div class="bcs">'+col('العجز',Z.it,'r')+col('يتغطى بالتعيينات',Z.cp,'g')+col('صافي العجز (تعيين جديد)',Z.rm,'y')+col('جاي زيادة',Z.ex,'b')+'</div></div>'});
+h+='</div>';
+h+='<p class="ft">الأعداد من قائمة الانتظار مبدئية لحد ما نطمن على مستواهم · المشرفين والمرضى مش محسوبين في القوة · الأرقام من صفحة تجهيز الورديات بتاريخ '+dateAr()+'</p>';
+return h}
+function show(){var el=document.getElementById('tjprint');if(!el){el=document.createElement('div');el.id='tjprint';document.body.appendChild(el)}var h=build();if(!h){alert('الجدول مش جاهز');return}el.innerHTML=h;document.body.classList.add('tjprinting');
+var done=function(){document.body.classList.remove('tjprinting')};window.addEventListener('afterprint',done,{once:true});setTimeout(function(){try{window.print()}catch(e){done()}},60);setTimeout(done,120000)}
+window.__tjPdf=show;
+var bar=document.getElementById('tjed');if(bar&&!document.getElementById('tjed-pdf')){var b=document.createElement('button');b.type='button';b.id='tjed-pdf';b.className='tjbtn pdf';b.textContent='عرض المقترحات PDF ⬇';bar.appendChild(b);b.addEventListener('click',show)}
 })();
 </script>
 </body></html>
