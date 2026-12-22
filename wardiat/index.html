@@ -923,7 +923,7 @@ function card(cls,ttl,sub,need,k,rem,pi){var tot=need+k,gap=tot-av;return '<div 
 function tot(){var rows=[].slice.call(T.tBodies[0].rows).filter(function(r){return !r.classList.contains('tot')}),C=[1,2,8,9],sum=[0,0,0,0];rows.forEach(function(r){C.forEach(function(c,k){sum[k]+=en(r.cells[c].textContent)})});
 var tr=T.querySelector('tr.tot');C.forEach(function(c,k){tr.cells[c].textContent=sum[k]?ar(sum[k]):''});var ns=T.querySelectorAll('.tjn');for(var k=0;k<4;k++)ns[k].textContent=ar(sum[k])}
 tot();window.__tjTot=function(){tot();if(window.__tjDef)window.__tjDef()};if(window.__tjDef)window.__tjDef()})();</script>
-<script>window.__tjPatch={at:'2026-12-21 23:50:00',note:'السيلر ١١ و٩ بحساب المسؤول',rows:{'السيلر':{b:[11,9,null,null]}},lead:{'السيلر':true}};</script>
+<script>window.__tjPatch={at:'2026-12-22 19:40:00',note:'الغسيل ٢ و٢ في الاقتراح الأول (والسيلر ١١ و٩ بحساب المسؤول)',rows:{'السيلر':{b:[11,9,null,null]},'الغسيل':{b:[2,2,null,null]}},lead:{'السيلر':true}};</script>
 <script>(function(){var C=document.getElementById('tjc'),T=document.querySelector('table.tjt');if(!C||!T)return;
 var API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec',KEY='sh_tj';
 var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})},en=function(t){return String(t||'').replace(/[٠-٩]/g,function(d){return AR.indexOf(d)})};
