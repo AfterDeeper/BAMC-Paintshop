@@ -259,7 +259,7 @@ async function unlock(pw){
   catch(e){
     canWrite=false;
     if(String(e.message)==='pw'){lock(); throw e}
-    status(/store|bad/i.test(e.message)?'Online storage is not ready yet. Deploy the evaluation Apps Script, then open this tab again.':'Data error: '+(e.message||'unknown'), true);
+    status(/store|bad/i.test(e.message)?'الحفظ على النت لسه مش جاهز. افتح التاب تاني بعد شوية.':'مش قادر أحمّل التقييم دلوقتي.', true);
     reasons=[]; entries=[]; refs={}; render();
   }
 }
