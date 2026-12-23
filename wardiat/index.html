@@ -402,6 +402,13 @@ body.e-on{padding-bottom:70px}
 #poolg .pp>div:not(.e-qa){flex:1;min-width:0}
 .e-qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;width:100%;flex:1 0 100%}
 .e-qa button{border:0;border-radius:999px;padding:10px 6px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background:#1F6FB8;color:#fff;min-height:40px}
+.a-hits{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;margin-top:4px}
+.a-hit{display:flex;align-items:center;gap:8px;width:100%;text-align:right;border:1px solid #D5E0EC;background:#F8FAFC;border-radius:12px;padding:10px;font-family:inherit;cursor:pointer}
+.a-hit.on{border-color:#1F6FB8;background:#E8F2FC}
+.a-hit img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#DDE4EC;flex:none}
+.a-hit b{display:block;font-size:15px;color:#16263D}
+.a-hit small{display:block;color:#5B6B82;font-weight:700}
+.a-hitnote{font-size:13px;font-weight:700;color:#5B6B82}
 .e-qa button.eve{background:#23864F}
 .e-qa button.sup{background:#6B7280}
 #tab-ps nav #e-btn{order:-1}
@@ -987,20 +994,57 @@ function chipMenu(id,from){
   $('#e-rm1').onclick=()=>{if(!confirm('إزالة '+n+' من «'+keyName(from)+'»؟'))return;closeM();send({t:'rm',id,from})};
   $('#e-rmall').onclick=()=>{if(!confirm('إزالة '+n+' من كل الورديات والإشراف؟ (بيفضل في تاب «الكل»)'))return;closeM();send({t:'rm',id,from:'*'})};
 }
+function normSearch(s){return en(String(s||'')).replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim()}
+function paintSearchIndex(){const out=[],seen=new Set();const add=(id,n,st)=>{id=String(id||'');if(!id||seen.has(id))return;seen.add(id);out.push({id,n:n||nameOf(id),st:st||''})};JAN.people.forEach(p=>add(p.id,nameOf(p.id),p.st));JAN.added.forEach(p=>add(p.id,p.n,''));return out}
+function janPlaceOf(id){if(poolChips(id).length||(JAN.people.find(x=>x.id===String(id))&&!assignedIds().has(String(id))))return 'غير موزّع';const td=$$('#mx td .pp[data-pid="'+id+'"]').map(p=>p.closest('td')).find(Boolean);if(td)return (td.dataset.st||'')+' – '+(COLN[td.dataset.col]||'');const sv=$$('#sv .pp[data-pid="'+id+'"]')[0];if(sv)return 'الإشراف';return 'غير موزّع'}
+function janFromOf(id){if(poolChips(id).length)return 'pool|u';const base=baseChips(id).find(p=>p.closest('#mx td'));if(base)return keyOf(base.closest('td'));const sv=$$('#sv .svb .pp[data-pid="'+id+'"]')[0];if(sv){const cell=sv.parentElement;const wk=cell.dataset.sv==='w'?(sv.querySelector('i>u.w2')?'w2':'w1'):cell.dataset.sv;return 'sv|'+wk}if(JAN.people.find(x=>x.id===String(id))&&!assignedIds().has(String(id)))return 'pool|u';return ''}
+async function assignJanPerson(id,st,col){
+  const from=janFromOf(id);if(!from){msg('الشخص مش موجود في أفراد الدهان',1);return}
+  if(col==='c1'||col==='c2'){
+    const morning=$('#mx td.cd .pp[data-pid="'+id+'"]')||$('#sv .svb>div[data-sv="d"] .pp[data-pid="'+id+'"]');
+    if(!morning){
+      if(assignedIds().has(String(id))&&from!=='pool|u'){msg('سهرة الدعم بتتضاف للي في الصباحية — انقله للصباحية الأول',1);return}
+      await send({t:'mv',id,from,to:st+'|cd'});
+    }
+    const src=$('#mx td.cd .pp[data-pid="'+id+'"]')?st+'|cd':($('#sv .svb>div[data-sv="d"] .pp[data-pid="'+id+'"]')?'sv|d':'');
+    if(!src){msg('ما اتحطش في الصباحية، فسهرة الدعم ما اتضافتش',1);return}
+    await send({t:'mv',id,from:src,to:src==='sv|d'?'sv|'+(col==='c1'?'w1':'w2'):st+'|'+col});
+    return;
+  }
+  if(from==='pool|u'){await send({t:'mv',id,from,to:st+'|'+col});return}
+  doMove(id,from,st+'|'+col);
+}
 $('#e-add').onclick=()=>{
-  modal(MONTH==='jan'?'إضافة فرد — يناير':'إضافة فرد جديد','<div class="e-sec"><div class="e-row"><label>الكود<input id="a-id" dir="ltr" inputmode="numeric"></label><label>الاسم<input id="a-n"></label></div><div class="e-row"><label>المواصلات<input id="a-tr" list="e-trl"></label><datalist id="e-trl">'+lineBank().map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist><label>تاريخ التعيين <small>يوم/شهر/سنة</small><input id="a-hd" dir="ltr" placeholder="17/12/2026"></label><label>الوظيفة <small>(اختياري)</small><input id="a-job" dir="ltr"></label></div><div class="e-row"><label>المحطة<select id="a-st">'+stationOptions('')+'</select></label><label>الوردية<select id="a-c"><option value="cd">الصباحية</option><option value="ce"'+(MONTH==='jan'?' selected':'')+'>المسائية التبديلة ١</option><option value="cf">المسائية التبديلة ٢</option></select></label></div><b>المهارات</b><div id="e-sk" class="e-sk"></div><div class="e-row"><input id="e-sk-n" placeholder="مهارة جديدة"><select id="e-sk-c">'+PAL.map(c=>'<option value="'+c+'" style="background:'+c+';color:#fff">'+c+'</option>').join('')+'</select><button type="button" id="e-sk-add">إضافة</button></div><div class="e-err" id="e-err"></div><div class="e-act"><button type="button" id="a-ok" class="p">إضافة</button><button type="button" id="a-cn">إلغاء</button></div><small>'+(MONTH==='jan'?'لو الكود موجود في غير الموزّعين، بيتنقل للوردية والمحطة اللي اخترتهم.':'الصورة: لو فيه صورة باسم الكود (f/الكود.jpg) هتظهر لوحدها بعد رفعها.')+'</small></div>');
-  if(MONTH==='jan'){$('#a-id').oninput=()=>{const id=en($('#a-id').value.trim());if(poolChips(id).length||JAN.people.find(x=>x.id===id)){$('#a-n').value=nameOf(id);const home=(JAN.people.find(x=>x.id===id)||{}).st;if(home)$('#a-st').value=home}};}
+  const jan=MONTH==='jan';
+  modal(jan?'إضافة فرد — يناير':'إضافة فرد جديد','<div class="e-sec">'+(jan?'<label>الاسم أو الكود<input id="a-n" autocomplete="off" placeholder="اكتب الاسم أو الكود"></label><div id="a-hits" class="a-hits"></div><div id="a-pick" class="a-hitnote">اكتب جزء من الاسم أو الكود، وهيظهر أفراد الدهان المطابقين.</div>':'')+'<div class="e-row"><label>الكود<input id="a-id" dir="ltr" inputmode="numeric"></label>'+(jan?'':'<label>الاسم<input id="a-n"></label>')+'</div><div class="e-row"><label>المواصلات<input id="a-tr" list="e-trl"></label><datalist id="e-trl">'+lineBank().map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist><label>تاريخ التعيين <small>يوم/شهر/سنة</small><input id="a-hd" dir="ltr" placeholder="17/12/2026"></label><label>الوظيفة <small>(اختياري)</small><input id="a-job" dir="ltr"></label></div><div class="e-row"><label>المحطة<select id="a-st">'+stationOptions('')+'</select></label><label>الوردية<select id="a-c"><option value="cd">الصباحية</option><option value="ce"'+(jan?' selected':'')+'>المسائية التبديلة ١</option><option value="cf">المسائية التبديلة ٢</option>'+(jan?'<option value="c1">سهرة الدعم التبديلة ١</option><option value="c2">سهرة الدعم التبديلة ٢</option>':'')+'</select></label></div><b>المهارات</b><div id="e-sk" class="e-sk"></div><div class="e-row"><input id="e-sk-n" placeholder="مهارة جديدة"><select id="e-sk-c">'+PAL.map(c=>'<option value="'+c+'" style="background:'+c+';color:#fff">'+c+'</option>').join('')+'</select><button type="button" id="e-sk-add">إضافة</button></div><div class="e-err" id="e-err"></div><div class="e-act"><button type="button" id="a-ok" class="p">'+(jan?'إضافة / توزيع':'إضافة')+'</button><button type="button" id="a-cn">إلغاء</button></div><small>'+(jan?'اختار فرد من نتيجة البحث، وبعدين حدّد المسائية أو سهرة الدعم. لو الاسم جديد كمّل باقي البيانات.':'الصورة: لو فيه صورة باسم الكود (f/الكود.jpg) هتظهر لوحدها بعد رفعها.')+'</small></div>');
+  let picked='';
+  const drawHits=()=>{
+    if(!jan)return;
+    const q=normSearch(($('#a-n').value||'')+' '+($('#a-id').value||''));
+    const box=$('#a-hits'), note=$('#a-pick');
+    if(!q){box.innerHTML='';note.textContent='اكتب جزء من الاسم أو الكود، وهيظهر أفراد الدهان المطابقين.';return}
+    const hits=paintSearchIndex().filter(p=>normSearch(p.n).indexOf(q)>=0||normSearch(p.id).indexOf(q)>=0||normSearch(ar(p.id)).indexOf(q)>=0).slice(0,12);
+    box.innerHTML=hits.map(p=>'<button type="button" class="a-hit'+(picked===p.id?' on':'')+'" data-pick="'+esc(p.id)+'"><img src="f/'+esc(p.id)+'.jpg" alt="" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(p.n)+'</b><small>'+ar(p.id)+(p.st?' · '+esc(p.st):'')+' · '+esc(janPlaceOf(p.id))+'</small></span></button>').join('')||'<div class="a-hitnote">مفيش فرد دهان مطابق. لو الشخص جديد كمّل الكود والاسم.</div>';
+    note.textContent=picked?('اتحدد: '+nameOf(picked)+' · '+ar(picked)+' — اختار المحطة والوردية ودوس إضافة / توزيع'):(hits.length?('نتائج البحث: '+ar(hits.length)):'مفيش فرد دهان مطابق');
+    $$('#a-hits .a-hit').forEach(b=>b.onclick=()=>{picked=b.dataset.pick;$('#a-id').value=picked;$('#a-n').value=nameOf(picked);const home=(JAN.people.find(x=>x.id===picked)||{}).st;if(home)$('#a-st').value=home;drawHits()});
+  };
+  if(jan){$('#a-n').oninput=drawHits;$('#a-id').oninput=()=>{const id=en($('#a-id').value.trim());if(paintSearchIndex().find(p=>p.id===id)){picked=id;$('#a-n').value=nameOf(id);const home=(JAN.people.find(x=>x.id===id)||{}).st;if(home)$('#a-st').value=home}drawHits()};setTimeout(()=>$('#a-n').focus(),40)}
   const bank=skillBank();const cur=new Map();
   const drawSk=()=>{$('#e-sk').innerHTML=[...bank.entries()].map(([n,c])=>'<label class="e-skl"><input type="checkbox" value="'+esc(n)+'" data-c="'+esc(c)+'"'+(cur.has(n)?' checked':'')+'><u class="sk" style="background:'+esc(c)+'">'+esc(n)+'</u></label>').join('')};drawSk();
   $('#e-sk-add').onclick=()=>{const v=$('#e-sk-n').value.trim();if(!v)return;bank.set(v,$('#e-sk-c').value);cur.set(v,$('#e-sk-c').value);$('#e-sk-n').value='';drawSk()};
   $('#a-cn').onclick=closeM;
-  $('#a-ok').onclick=()=>{const id=en($('#a-id').value.trim()),n=$('#a-n').value.trim(),tr=$('#a-tr').value.trim(),hd=en($('#a-hd').value.trim()),job=$('#a-job').value.trim();const er=$('#e-err');
+  $('#a-ok').onclick=async()=>{const id=en($('#a-id').value.trim()),n=$('#a-n').value.trim(),tr=$('#a-tr').value.trim(),hd=en($('#a-hd').value.trim()),job=$('#a-job').value.trim();const er=$('#e-err');
+    const st=$('#a-st').value, col=$('#a-c').value, to=st+'|'+col;
+    if(jan&&(picked||paintSearchIndex().find(p=>p.id===id||normSearch(p.n)===normSearch(n)))){
+      const hit=picked||((paintSearchIndex().find(p=>p.id===id)||paintSearchIndex().find(p=>normSearch(p.n)===normSearch(n))||{}).id);
+      if(!hit){er.textContent='اختار الفرد من نتيجة البحث';return}
+      closeM();await assignJanPerson(hit,st,col);return;
+    }
     if(!/^\d{2,6}$/.test(id)){er.textContent='الكود لازم يكون رقم';return}
-    const to=$('#a-st').value+'|'+$('#a-c').value;
-    if(MONTH==='jan'&&(poolChips(id).length||(JAN.people.find(x=>x.id===id)&&!assignedIds().has(id)))){closeM();doMove(id,'pool|u',to);return}
     if(!n){er.textContent='اكتب الاسم';return}
-    if((MONTH!=='jan'&&(DET[id]||$('.pp[data-pid="'+id+'"]')))||(MONTH==='jan'&&(JAN.added.find(x=>String(x.id)===id)||assignedIds().has(id)))){er.textContent='الكود '+ar(id)+' موجود بالفعل ('+nameOf(id)+')';return}
+    if((MONTH!=='jan'&&(DET[id]||$('.pp[data-pid="'+id+'"]')))||(MONTH==='jan'&&(JAN.added.find(x=>String(x.id)===id)||assignedIds().has(id)||JAN.people.find(x=>x.id===id)))){er.textContent='الكود '+ar(id)+' موجود بالفعل ('+nameOf(id)+')';return}
     if(hd&&!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(hd)){er.textContent='التاريخ بالشكل يوم/شهر/سنة';return}
+    if(jan&&(col==='c1'||col==='c2')){er.textContent='سهرة الدعم بتتضاف لفرد موجود في الصباحية';return}
     const sk=$$('#e-sk input:checked').map(i=>[i.value,i.dataset.c]);closeM();send({t:'add',p:{id,n,tr,hd,job,sk},to})};
 };
 })();
