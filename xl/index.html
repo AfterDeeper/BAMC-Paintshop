@@ -76,7 +76,7 @@ async function unpay(z){if(!z)return null;const k=z[0],body=ub(z.slice(1));let u
 function norm(j){if(!j||!Array.isArray(j.sel))return null;return {d:String(j.d||''),f:String(j.f||'15:30'),t:String(j.t||'20:30'),rs:String(j.rs||''),at:String(j.at||''),
  sel:j.sel.filter(r=>r&&r.i!=null).map(r=>({i:String(r.i),n:String(r.n||r.i),st:String(r.st||''),sh:String(r.sh||''),f:String(r.f||''),t:String(r.t||''),ab:String(r.ab||''),abn:String(r.abn||''),nt:String(r.nt||'')}))}}
 /* نفس نص الواتساب اللي في كشف السهرة */
-function textOf(S){const gh=hrs(S.f,S.t);const o=['كشف حضور السهرة – قسم الدهان','التاريخ: '+dAr(S.d),'الوقت: من '+h12(S.f)+' لـ '+h12(S.t)+' ('+hw(gh)+')','عدد الأفراد: '+A(S.sel.length)];if(S.rs.trim())o.push('السبب: '+S.rs.trim());o.push('');
+function textOf(S){const gh=hrs(S.f,S.t);const o=['كشف حضور السهرة – قسم الدهان / F2 / البلاستيك','التاريخ: '+dAr(S.d),'الوقت: من '+h12(S.f)+' لـ '+h12(S.t)+' ('+hw(gh)+')','عدد الأفراد: '+A(S.sel.length)];if(S.rs.trim())o.push('السبب: '+S.rs.trim());o.push('');
  S.sel.forEach((r,k)=>{const f=r.f||S.f,t=r.t||S.t,h=hrs(f,t);let s=A(k+1)+'. '+r.n+' ('+A(r.i)+') – '+r.st+' – '+r.sh+' – '+((r.f||r.t)?('من '+h12(f)+' لـ '+h12(t)+' ('+hw(h)+')'):hw(h));
   if(r.ab)s+='\n   تعويض غياب المسائية: '+r.abn+' ('+A(r.ab)+')';if(r.nt.trim())s+='\n   ملاحظة: '+r.nt.trim();o.push(s)});return o.join('\n')}
 /* ملف الإكسل الأصلي من المخزن (بيتحفظ على الجهاز بعد أول مرة) */
