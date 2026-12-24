@@ -1664,6 +1664,12 @@ document.addEventListener('focusin',e=>{
 window.addEventListener('scroll',()=>{if(PC.anchor&&$('#pcard')&&!$('#pcard').hidden)placePCard(PC.anchor)},{passive:true});
 window.addEventListener('resize',()=>{if(PC.anchor&&$('#pcard')&&!$('#pcard').hidden)placePCard(PC.anchor)});
 
+/* تذكّر مكان التمرير بعد الريفرش */
+{let _st;window.addEventListener('scroll',()=>{clearTimeout(_st);_st=setTimeout(()=>{try{localStorage.setItem('sh_scroll',String(Math.round(window.scrollY)))}catch(e){}},150)},{passive:true});
+ let _y=0;try{_y=parseInt(localStorage.getItem('sh_scroll')||'0',10)||0}catch(e){}
+ if(_y>0){let _tries=0,_stop=false;const _halt=()=>{_stop=true};['wheel','touchstart','keydown','pointerdown'].forEach(ev=>window.addEventListener(ev,_halt,{passive:true,once:true}));
+  const _go=()=>{if(_stop)return;window.scrollTo(0,_y);if(++_tries<7)setTimeout(_go,350)};setTimeout(_go,250)}}
+
 /* ===== يناير — عمود «التوزيع» في وضع التحرير، وشارة غير الموزّعين ===== */
 function jdRole(id){const p=$('.pp[data-pid="'+id+'"]');if(!p)return 'o';if(p.classList.contains('eng'))return 'e';if(p.classList.contains('spv'))return 's';return 'o'}
 function jdCols(id){const rec=janLiveMap().get(String(id));return rec?rec.cols:new Set()}
