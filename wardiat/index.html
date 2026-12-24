@@ -1610,7 +1610,7 @@ window.__pcard=function(id,anchor,pin){showPCard(id,anchor,pin!==false)};
 window.__pcardHover=function(id,anchor){if(PC.pin)return;showPCard(id,anchor,false)};
 window.__pcardLeave=function(){if(PC.pin)return;clearTimeout(PC.hideT);PC.hideT=setTimeout(()=>{if(!PC.pin)hidePCard()},140)};
 document.addEventListener('mouseover',e=>{
-  if(ED.on)return;
+  return; /* بالونة الاسم عند الوقوف بالماوس متوقفة — الكارت بالضغط بس */
   const card=e.target.closest&&e.target.closest('#pcard');if(card){clearTimeout(PC.hideT);return}
   const p=e.target.closest&&e.target.closest('.pp[data-pid],.ssv[data-pid],.mgr[data-pid]');
   if(!p||e.target.closest('.edc'))return;
