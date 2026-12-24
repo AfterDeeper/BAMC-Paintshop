@@ -375,6 +375,8 @@ body.e-on{padding-bottom:70px}
 .e-bar button#e-save{background:#15803D;box-shadow:0 0 0 2px #86EFAC inset;font-size:14.5px;padding:8px 18px}
 .e-bar button#e-save.ok{background:#166534}
 .e-bar button#e-save.bad{background:#B42318;box-shadow:0 0 0 2px #FECACA inset}
+.e-bar button#e-reset{background:#B42318}
+.e-bar button#e-reset[hidden],.jbar #j-reset[hidden]{display:none!important}
 .e-bar button.x{background:#4B5563}
 #e-save-nav{display:none;background:#15803D!important;color:#fff!important}
 body.e-on #e-save-nav{display:inline-flex;align-items:center}
@@ -427,6 +429,8 @@ body.e-on #e-save-nav{display:inline-flex;align-items:center}
 .jbar #j-save[hidden]{display:none!important}
 .jbar #j-save.ok{background:#166534}
 .jbar #j-save.bad{background:#B42318}
+.jbar #j-save.dirty,#e-save.dirty,#e-save-nav.dirty{box-shadow:0 0 0 3px #F5C518}
+.jbar #j-reset{background:#B42318;color:#fff}
 .jbar #j-add-eve{background:#1B7F3B;color:#fff}
 .jbar #j-pool{background:#0F766E;color:#fff}
 #poolq{width:100%;margin:0 0 8px;padding:12px;border:1px solid #C9D6E4;border-radius:12px;font-family:inherit;font-size:16px}
@@ -487,7 +491,7 @@ body.jan-on table.mx thead th small{white-space:normal;line-height:1.35;font-siz
 <div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb on" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb" data-month="jan">يناير ٢٠٢٧</button></div>
 <p class="mhint" id="mhint">ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.</p>
 <div class="janweeks" id="janweeks" hidden><div class="jw r1"><b>النصف الأول (٣ – ١٤ يناير ٢٠٢٧)</b><span>نصف أول صباحي · نصف أول مسائي</span><span>الأسبوع ١: ٣ – ٧ يناير</span><span>الأسبوع ٢: ١٠ – ١٤ يناير</span><small>كل فرد ياخد صباحي أو مسائي في النصف ده، مش الاتنين مع بعض</small></div><div class="jw r2"><b>النصف الثاني (١٧ – ٢٨ يناير ٢٠٢٧)</b><span>نصف ثاني صباحي · نصف ثاني مسائي</span><span>الأسبوع ٣: ١٧ – ٢١ يناير</span><span>الأسبوع ٤: ٢٤ – ٢٨ يناير</span><small>تبديل الورديات كل أسبوعين · النصفين مستقلين</small></div></div>
-<div class="jbar" id="jbar" hidden><button type="button" id="j-save" hidden>حفظ</button><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة تعيين جديد</button><button type="button" id="j-pool">غير موزّعين</button></div>
+<div class="jbar" id="jbar" hidden><button type="button" id="j-save" hidden>حفظ</button><button type="button" id="j-reset" hidden>إعادة تعيين الورديات</button><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة تعيين جديد</button><button type="button" id="j-pool">غير موزّعين</button></div>
 <div class="sec" id="pool" hidden><div class="st"><i class="nb" style="background:#0F766E"><span>٠</span></i><h2>غير موزّعين</h2><small>من التحرير: لكل فرد نصف أول ونصف ثاني. في كل نصف اختار صباحي أو مسائي أو سيبه فاضي. النصفين مستقلين.</small></div><input id="poolq" type="search" placeholder="دور على الاسم أو الكود" enterkeyhint="search"><div class="poolg" id="poolg" data-st="pool" data-col="u"></div></div>
 <div class="kp">
 <div class="k d" data-l="d" data-t="الوردية الصباحية" role="button" tabindex="0"><b>٥٥</b><em class="dw">قوة العمل المباشرة</em><span>الوردية الصباحية</span><small>٧:٠٠ ص – ٣:٣٠ م</small></div>
@@ -641,7 +645,8 @@ const WK=k=>(k==='c1'||k==='w1')?'w1':(k==='c2'||k==='w2')?'w2':'';
 const tbody=$('#mx table.mx tbody'),svb=$('#sv .svb');
 if(!tbody||!svb)return;
 const ED={on:false,pw:'',who:''};
-const SAVE={pending:false,failed:false,retry:null,inflight:null};
+const SAVE={pending:false,failed:false,retry:null,inflight:null,dirty:false};
+let JAN_HOLD=false;
 
 /* ---------- تجهيز الجدول: اسم المحطة على كل خلية ---------- */
 function tagCells(){
@@ -711,7 +716,45 @@ function janHeadHTML(){return '<tr><th class="sn">المحطة</th><th class="hd
 function janEmptyCell(col){return '<td class="'+col+'"><div class="mh"><b class="o1">٠</b></div><div class="none">لا يوجد</div></td>'}
 function janGridHTML(){return stations().map(([st,en])=>'<tr><th class="sn">'+esc(st)+(en?'<small>'+esc(en)+'</small>':'')+'<div class="sct"><span class="cdy">نصف أول صباحي (٠)</span><span class="cev">نصف أول مسائي (٠)</span><span class="cdy">نصف ثاني صباحي (٠)</span><span class="cev2">نصف ثاني مسائي (٠)</span></div></th>'+JAN_COLS.map(janEmptyCell).join('')+'</tr>').join('')}
 function janChip(id){const rec=JAN.people.find(x=>x.id===String(id));if(rec)return el(rec.html);const added=JAN.added.find(x=>String(x.id)===String(id));if(added)return el(chipHTML(added));return el('<div class="pp" data-pid="'+esc(id)+'" role="button" tabindex="0"><img src="f/'+esc(id)+'.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><i>'+esc(nameOf(id))+'</i><em>'+ar(id)+' | —</em></div></div>')}
-function janSlots(id){return baseChips(id).map(p=>p.parentElement&&p.parentElement.dataset.col).filter(c=>JAN_COLS.includes(c))}
+function janSlotsDom(id){return baseChips(id).map(p=>p.parentElement&&p.parentElement.dataset.col).filter(c=>JAN_COLS.includes(c))}
+function janLiveMap(){
+  const map=new Map();
+  const ensure=id=>{id=String(id);if(!map.has(id))map.set(id,{st:'',cols:new Set()});return map.get(id)};
+  JAN_BASE.forEach(([st,id,cols])=>{const rec=ensure(id);rec.st=st;(cols||[]).forEach(c=>{if(JAN_COLS.includes(c))rec.cols.add(c)})});
+  (JAN_OPS||[]).forEach(op=>{
+    const id=String(op.id||(op.p&&op.p.id)||'');if(!id)return;
+    if(op.t==='add'&&op.p){
+      const rec=ensure(id);const to=String(op.to||'');const st=to.split('|')[0];const col=to.split('|')[1];
+      if(JAN_COLS.includes(col)&&st&&st!=='pool'){rec.st=st;rec.cols.add(col);rec.cols.delete(JAN_PAIR[col])}
+      return;
+    }
+    if(op.t==='sl'){
+      const rec=ensure(id);const col=String(op.col||'');if(!JAN_COLS.includes(col))return;
+      if(op.st)rec.st=String(op.st);
+      if(op.on===0||op.on===false)rec.cols.delete(col);
+      else{rec.cols.add(col);rec.cols.delete(JAN_PAIR[col])}
+      return;
+    }
+    if(op.t==='mv'){
+      const rec=ensure(id);const to=String(op.to||'');
+      if(to.startsWith('pool|')){rec.cols.clear();return}
+      const st=to.split('|')[0],col=to.split('|')[1];
+      if(JAN_COLS.includes(col)&&st){rec.st=st;rec.cols.add(col);rec.cols.delete(JAN_PAIR[col])}
+      return;
+    }
+    if(op.t==='rm'){
+      const rec=ensure(id);
+      if(op.from==='*'){rec.cols.clear();return}
+      const col=String(op.from||'').split('|')[1];
+      if(JAN_COLS.includes(col))rec.cols.delete(col);
+    }
+  });
+  return map;
+}
+function janSlots(id){
+  if(JAN_HOLD){const rec=janLiveMap().get(String(id));return rec?JAN_COLS.filter(c=>rec.cols.has(c)):[]}
+  return janSlotsDom(id);
+}
 function janHas(id,col){return janSlots(id).includes(col)}
 function janShiftText(id){const cols=janSlots(id);if(!cols.length)return 'غير موزع على الورديات حاليًا';return JAN_COLS.filter(c=>cols.includes(c)).map(c=>JAN_COLN[c]).join(' + ')}
 function janQaHTML(id,opt){opt=opt||{};const compact=!!opt.compact;const checked=c=>id&&janHas(id,c)?' checked':'';const half=(n,title,dates,am,pm)=>'<div class="e-half" data-half="'+n+'"><b>'+title+'</b><small>'+dates+'</small><label class="am"><input type="checkbox" data-qa="'+am+'"'+checked(am)+'><span>'+JAN_COLN[am]+'</span></label><label class="pm"><input type="checkbox" data-qa="'+pm+'"'+checked(pm)+'><span>'+JAN_COLN[pm]+'</span></label></div>';return '<div class="e-qa'+(compact?' compact':'')+'"'+(opt.boxId?' id="'+opt.boxId+'"':'')+'>'+half(1,'النصف الأول (٣–١٤ يناير)','اختار صباحي أو مسائي، أو سيب النصف فاضي','cd','ce')+half(2,'النصف الثاني (١٧–٢٨ يناير)','اختار صباحي أو مسائي، أو سيب النصف فاضي','cm','cf')+'</div>'}
@@ -720,7 +763,7 @@ function fillJanQa(root,id){if(!root)return;JAN_COLS.forEach(c=>{const i=root.qu
 function bindJanExclusive(root){if(!root)return;paintJanQa(root);$$('input[data-qa]',root).forEach(inp=>{inp.addEventListener('change',()=>{if(inp.checked){const other=JAN_PAIR[inp.dataset.qa];const pair=root.querySelector('input[data-qa="'+other+'"]');if(pair)pair.checked=false}paintJanQa(root)})})}
 function readJanQa(root){const o={};JAN_COLS.forEach(c=>{const i=root&&root.querySelector('input[data-qa="'+c+'"]');o[c]=!!(i&&i.checked)});return o}
 function janWanted(want){return JAN_COLS.filter(c=>want&&want[c])}
-function janStationOf(id){const td=$$('#mx td .pp[data-pid="'+id+'"]').map(p=>p.closest('td')).find(Boolean);return (td&&td.dataset.st)||''}
+function janStationOf(id){if(JAN_HOLD){const rec=janLiveMap().get(String(id));if(rec&&rec.st)return rec.st}const td=$$('#mx td .pp[data-pid="'+id+'"]').map(p=>p.closest('td')).find(Boolean);return (td&&td.dataset.st)||''}
 function janAssignOps(id,from,st,want){id=String(id);const ops=[];const slots=janWanted(want);if(!st||st==='pool'||!slots.length){if(!isPool(from)||assignedIds().has(id))ops.push({t:'mv',id,from:from||janFromOf(id)||'pool|u',to:'pool|u'});return ops}const curSt=janStationOf(id);JAN_COLS.forEach(col=>{const has=janHas(id,col);const on=!!want[col];if(on&&(!has||(curSt&&curSt!==st)))ops.push({t:'sl',id,st,col,on:1});else if(!on&&has)ops.push({t:'sl',id,st:curSt||st,col,on:0})});return ops}
 function placeJanSlot(id,st,col){const cell=cellOf(st+'|'+col);if(!cell)return;if(chipIn(cell,String(id)))return;insertChip(cell,janChip(id));poolChips(id).forEach(x=>x.remove())}
 function applyJanBaseline(){JAN_BASE.forEach(([st,id,cols])=>cols.forEach(col=>placeJanSlot(id,st,col)))}
@@ -914,7 +957,34 @@ function lineOf(p){const em=p.querySelector(':scope>div>em');const t=em?em.textC
 function rankOf(p){if(p.classList.contains('eng'))return 0;if(p.classList.contains('spv')||p.classList.contains('svr')||[...p.querySelectorAll('.sk.lv')].some(u=>/Supervisor/i.test(u.textContent)))return 1;if([...p.querySelectorAll('.sk.lv')].some(u=>/Team Leader/i.test(u.textContent)))return 2;return 3}
 function sortCells(){const cells=$$('td[data-col]',tbody).concat($$(':scope>div',svb));cells.forEach(cell=>{const ps=chips(cell);if(ps.length<2)return;const sorted=ps.slice().sort((a,b)=>rankOf(a)-rankOf(b)||(+a.dataset.pid)-(+b.dataset.pid));if(sorted.every((p,i)=>p===ps[i]))return;const ref=document.createComment('');ps[0].before(ref);sorted.forEach(p=>ref.before(p));ref.remove()})}
 function uniqueAssigned(){const ids=new Set();$$('.pp[data-pid]',tbody).forEach(p=>{if(!p.classList.contains('xn'))ids.add(p.dataset.pid)});$$('.pp[data-pid]',svb).forEach(p=>ids.add(p.dataset.pid));return ids}
+function deriveJanHold(){
+  const map=janLiveMap();
+  const cellN=(st,c)=>{let n=0;map.forEach(rec=>{if((rec.st||'')===st&&rec.cols.has(c))n++});return n};
+  $$('td',tbody).forEach(td=>{const c=td.dataset.col;if(!c)return;const n=cellN(td.dataset.st,c);let b=td.querySelector(':scope>.mh b');if(!b)return;b.textContent=ar(n);b.className=n?'ok':'bad'});
+  $$('tr',tbody).forEach(tr=>{const th=tr.querySelector('th.sn');if(!th)return;const st=(th.childNodes[0]&&th.childNodes[0].textContent||'').trim();
+    const spans=th.querySelectorAll('.sct span');
+    if(spans[0])spans[0].textContent='نصف أول صباحي ('+ar(cellN(st,'cd'))+')';
+    if(spans[1])spans[1].textContent='نصف أول مسائي ('+ar(cellN(st,'ce'))+')';
+    if(spans[2])spans[2].textContent='نصف ثاني صباحي ('+ar(cellN(st,'cm'))+')';
+    if(spans[3])spans[3].textContent='نصف ثاني مسائي ('+ar(cellN(st,'cf'))+')'});
+  const cnt=c=>{let n=0;map.forEach(rec=>{if(rec.cols.has(c))n++});return n};
+  const d=cnt('cd'),n=cnt('ce'),m2=cnt('cm'),n2=cnt('cf');
+  const hd=(sel,txt)=>{const th=$(sel);if(th)th.childNodes[0].textContent=txt};
+  hd('#mx th.hd1','نصف أول صباحي ('+ar(d)+')');hd('#mx th.hd2','نصف أول مسائي ('+ar(n)+')');hd('#mx th.hd6','نصف ثاني صباحي ('+ar(m2)+')');hd('#mx th.hd5','نصف ثاني مسائي ('+ar(n2)+')');
+  const uniq=new Set();map.forEach((rec,id)=>{if(rec.cols.size)uniq.add(id)});
+  const setK=(sel,val)=>{const b=$(sel);if(b)b.textContent=ar(val)};
+  setK('.kp [data-l="d"]>b',d);setK('.kp [data-l="n"]>b',n);setK('.kp [data-l="m2"]>b',m2);setK('.kp [data-l="n2"]>b',n2);setK('.kp [data-l="u"]>b',uniq.size);
+  const allIds=new Set();
+  JAN.people.forEach(p=>allIds.add(p.id));JAN.added.forEach(p=>allIds.add(String(p.id)));
+  let poolN=0;allIds.forEach(id=>{const rec=map.get(String(id));if(!rec||!rec.cols.size)poolN++});
+  const pn=$('#pool .st i span');if(pn)pn.textContent=ar(poolN);
+  allIds.forEach(id=>{const det=DET[id];if(!det)return;const set=(k,v)=>{const r=det.r.find(x=>x[0]===k);if(r)r[1]=v;else det.r.splice(Math.min(2,det.r.length),0,[k,v])};
+    const rec=map.get(String(id));
+    if(rec&&rec.cols.size){set('المحطة',esc(rec.st||''));set('الوردية',janShiftText(id))}
+    else set('الوردية','غير موزع على الورديات حاليًا')});
+}
 function deriveJan(){
+  if(JAN_HOLD){deriveJanHold();return}
   sortCells();
   $$('td',tbody).forEach(td=>{const c=td.dataset.col;if(!c)return;const n=counted(td).length;let b=td.querySelector(':scope>.mh b');if(!b)return;b.textContent=ar(n);b.className=n?'ok':'bad'});
   $$('tr',tbody).forEach(tr=>{const th=tr.querySelector('th.sn');if(!th)return;const cnt=c=>{const td=tr.querySelector('td.'+c);return td?counted(td).length:0};
@@ -1055,6 +1125,7 @@ function paintMonthChrome(){$$('#mtabs .mtb').forEach(b=>b.classList.toggle('on'
   const jw=$('#janweeks');if(jw)jw.hidden=MONTH!=='jan';
   bindShiftLists()}
 function render(){
+  JAN_HOLD=false;
   const scroll=captureScroll();
   touched.clear();
   OPS=monthOps();AT=monthAt();
@@ -1105,17 +1176,21 @@ async function pullDec(){
   catch(e){return false}
 }
 async function pullJan(){
-  try{const r=await fetch(API+'?k=shj',{cache:'no-store'});const j=await r.json();if(!j||j.k!=='shj'||!Array.isArray(j.ops))throw 0;JAN_REMOTE=true;if(j.ops.length||!JAN_OPS.length){JAN_OPS=j.ops;JAN_AT=j.at||'';localStorage.setItem('sh_ops_jan',JSON.stringify({ops:JAN_OPS,at:JAN_AT}))}return true}
+  try{const r=await fetch(API+'?k=shj',{cache:'no-store'});const j=await r.json();if(!j||j.k!=='shj'||!Array.isArray(j.ops))throw 0;JAN_REMOTE=true;if(SAVE.dirty||JAN_HOLD)return true;if(j.ops.length||!JAN_OPS.length){JAN_OPS=j.ops;JAN_AT=j.at||'';localStorage.setItem('sh_ops_jan',JSON.stringify({ops:JAN_OPS,at:JAN_AT}))}return true}
   catch(e){JAN_REMOTE=false;return false}
 }
 async function pull(){
-  if(SAVE.pending||SAVE.failed){OPS=monthOps();AT=monthAt();render();if(ED.on)decorate();return true}
-  await pullDec();await pullJan();OPS=monthOps();AT=monthAt();render();
+  if(SAVE.pending||SAVE.failed||SAVE.dirty||JAN_HOLD){if(!JAN_HOLD){OPS=monthOps();AT=monthAt();render();if(ED.on)decorate()}return true}
+  await pullDec();
+  if(SAVE.pending||SAVE.failed||SAVE.dirty||JAN_HOLD)return true;
+  await pullJan();
+  if(SAVE.pending||SAVE.failed||SAVE.dirty||JAN_HOLD)return true;
+  OPS=monthOps();AT=monthAt();render();
   const st=$('#e-st');if(st&&!OPS.length&&MONTH!=='jan')st.textContent='';
   return true;
 }
 pull();
-function setMonth(m){if(m!=='jan'&&m!=='dec')return;MONTH=m;OPS=monthOps();AT=monthAt();render();if(ED.on)decorate()}
+function setMonth(m){if(m!=='jan'&&m!=='dec')return;JAN_HOLD=false;MONTH=m;OPS=monthOps();AT=monthAt();render();if(ED.on)decorate();syncJanBar()}
 $$('#mtabs .mtb').forEach(b=>b.onclick=()=>setMonth(b.dataset.month));
 
 /* بيانات الأفراد الجدد/المعدّلين لصفحة تنزيل Excel */
@@ -1125,15 +1200,16 @@ window.__edNP=()=>{const ids=new Set();monthOps().forEach(o=>{if(o.t==='add'&&o.
 try{const s=JSON.parse(localStorage.getItem('sh_ed')||'null');if(s&&s.pw){ED.pw=s.pw;ED.who=s.who||''}}catch(e){}
 const nav=$('nav');
 if(nav){const s=document.createElement('a');s.href='#';s.id='e-save-nav';s.className='n10';s.textContent='حفظ';s.onclick=e=>{e.preventDefault();flushSave()};nav.insertBefore(s,nav.firstChild);const a=document.createElement('a');a.href='#';a.id='e-btn';a.className='n10';a.textContent='تحرير ✎';a.style.cssText='background:#B45309;color:#fff';a.onclick=e=>{e.preventDefault();ED.on?requestStopEdit():startEdit()};nav.insertBefore(a,s.nextSibling)}
-function syncJanBar(){const bar=$('#jbar');if(bar)bar.hidden=MONTH!=='jan';const b=$('#j-edit');if(b)b.textContent=ED.on?'إنهاء التحرير':'تحرير ✎';const sv=$('#j-save');if(sv)sv.hidden=!(MONTH==='jan'&&ED.on)}
+function syncJanBar(){const bar=$('#jbar');if(bar)bar.hidden=MONTH!=='jan';const b=$('#j-edit');if(b)b.textContent=ED.on?'إنهاء التحرير':'تحرير ✎';const on=MONTH==='jan'&&ED.on;const sv=$('#j-save');if(sv)sv.hidden=!on;const jr=$('#j-reset');if(jr)jr.hidden=!on;const er=$('#e-reset');if(er)er.hidden=!on}
 $('#j-edit')&&($('#j-edit').onclick=()=>{ED.on?requestStopEdit():startEdit()});
 $('#j-save')&&($('#j-save').onclick=()=>flushSave());
+$('#j-reset')&&($('#j-reset').onclick=()=>resetJanShifts());
 $('#j-pool')&&($('#j-pool').onclick=()=>{$('#pool')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('#j-add-eve')&&($('#j-add-eve').onclick=()=>{if(!ED.on){AFTER_EDIT=()=>$('#e-add')?.click();startEdit();return}$('#e-add')?.click()});
 $('#poolq')&&($('#poolq').oninput=()=>{const q=($('#poolq').value||'').trim();$$('#poolg .pp').forEach(p=>{const t=(p.textContent||'')+' '+(p.dataset.pid||'');p.hidden=!!q&&t.indexOf(q)<0&&ar(p.dataset.pid).indexOf(q)<0})});
 const hint=$('.hint');if(hint)hint.insertAdjacentHTML('afterend','<div id="e-st" class="e-st"></div>');
 document.body.insertAdjacentHTML('beforeend',
- '<div id="e-bar" class="e-bar" hidden><b>وضع التحرير</b><span id="e-who"></span><button type="button" id="e-add">＋ إضافة تعيين جديد</button><button type="button" id="e-log">السجل</button><button type="button" id="e-undo">↶ تراجع عن آخر تعديل</button><button type="button" id="e-save">حفظ</button><button type="button" id="e-exit" class="x">خروج</button><span id="e-msg" class="e-msg"></span></div>'+
+ '<div id="e-bar" class="e-bar" hidden><b>وضع التحرير</b><span id="e-who"></span><button type="button" id="e-add">＋ إضافة تعيين جديد</button><button type="button" id="e-log">السجل</button><button type="button" id="e-undo">↶ تراجع عن آخر تعديل</button><button type="button" id="e-save">حفظ</button><button type="button" id="e-reset" hidden>إعادة تعيين الورديات</button><button type="button" id="e-exit" class="x">خروج</button><span id="e-msg" class="e-msg"></span></div>'+
  '<div id="e-m" class="e-m" hidden><div class="e-d" dir="rtl"><div class="e-h"><b id="e-mt"></b><button type="button" id="e-mx" aria-label="إغلاق">×</button></div><div id="e-mb" class="e-mb"></div></div></div>');
 const M=$('#e-m'),MB=$('#e-mb'),MT=$('#e-mt');
 function modal(title,html){MT.textContent=title;MB.innerHTML=html;M.hidden=false}
@@ -1144,18 +1220,51 @@ async function post(body){const r=await fetch(API,{method:'POST',headers:{'Conte
 async function postJan(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({k:'shj'},body))});const j=await r.json();if(!j||j.error||j.k!=='shj')throw new Error((j&&j.error)||'bad');return j}
 function saveJanLocal(){localStorage.setItem('sh_ops_jan',JSON.stringify({ops:JAN_OPS,at:JAN_AT}))}
 function persistLocal(){try{localStorage.setItem('sh_ops',JSON.stringify({ops:DEC_OPS,at:DEC_AT}));saveJanLocal()}catch(e){}}
-function markSaveButtons(state){['#e-save','#e-save-nav','#j-save'].forEach(sel=>{const b=$(sel);if(!b)return;b.classList.toggle('ok',state==='ok');b.classList.toggle('bad',state==='bad');if(state==='ok')b.textContent='تم الحفظ ✓';else if(state==='bad')b.textContent='حفظ تاني';else b.textContent='حفظ'});clearTimeout(markSaveButtons.t);if(state==='ok')markSaveButtons.t=setTimeout(()=>markSaveButtons(''),2500)}
+function markSaveButtons(state){['#e-save','#e-save-nav','#j-save'].forEach(sel=>{const b=$(sel);if(!b)return;b.classList.toggle('ok',state==='ok');b.classList.toggle('bad',state==='bad');if(state==='ok'||state==='bad')b.classList.remove('dirty');if(state==='ok')b.textContent='تم الحفظ ✓';else if(state==='bad')b.textContent='حفظ تاني';else b.textContent='حفظ'});clearTimeout(markSaveButtons.t);if(state==='ok')markSaveButtons.t=setTimeout(()=>markSaveButtons(''),2500)}
+function markJanDirty(){SAVE.dirty=true;['#e-save','#e-save-nav','#j-save'].forEach(sel=>{const b=$(sel);if(!b)return;b.classList.add('dirty');b.classList.remove('ok','bad');b.textContent='حفظ'});msg('تعديل مش محفوظ — دوس حفظ')}
+function stampJanOps(ops){const batch=ops.length>1?(Date.now().toString(36)+Math.random().toString(36).slice(2,6)):'';ops.forEach(op=>{op.i=Date.now().toString(36)+Math.random().toString(36).slice(2,6);op.m='jan';if(batch)op.b=batch});return ops}
+function paintHeldJanCards(id){$$('#tab-ps .pp[data-pid="'+id+'"]').forEach(p=>{const qa=p.querySelector(':scope>.e-qa');if(qa)fillJanQa(qa,id)});applyWorkerSel()}
+function holdJanSlot(id,st,col,on){
+  id=String(id);JAN_HOLD=true;
+  const rec=janLiveMap().get(id)||{st:'',cols:new Set()};
+  const ops=[];
+  if(on){
+    const other=JAN_PAIR[col];
+    if(rec.cols.has(other))ops.push({t:'sl',id,st:rec.st||st,col:other,on:0});
+    if(!rec.cols.has(col)||(rec.st&&st&&rec.st!==st))ops.push({t:'sl',id,st,col,on:1});
+  }else if(rec.cols.has(col))ops.push({t:'sl',id,st:rec.st||st,col,on:0});
+  if(ops.length){stampJanOps(ops);setMonthOps(JAN_OPS.concat(ops),new Date().toISOString());persistLocal();markJanDirty()}
+  paintHeldJanCards(id);deriveJanHold();selectWorker(id);
+}
+function resetJanShifts(){
+  if(MONTH!=='jan'||!ED.on)return;
+  if(!ED.pw){startEdit();return}
+  if(!confirm('إعادة تعيين ورديات يناير ٢٠٢٧ فقط؟ سيتم مسح اختيارات الورديات لكل الأفراد في يناير ٢٠٢٧ مع الإبقاء على جميع الأسماء والمحطات وديسمبر ٢٠٢٦ كما هي.'))return;
+  const map=janLiveMap();
+  const ops=[];
+  map.forEach((rec,id)=>{if(rec.cols.size)ops.push({t:'mv',id,from:janFromOf(id)||'pool|u',to:'pool|u'})});
+  if(!ops.length){msg('مفيش ورديات يناير لإعادة التعيين');return}
+  stampJanOps(ops);
+  setMonthOps(JAN_OPS.concat(ops),new Date().toISOString());
+  persistLocal();
+  JAN_HOLD=false;
+  render();if(ED.on)decorate();
+  markJanDirty();
+  msg('اتمسحت ورديات يناير ٢٠٢٧ — الأسماء والمحطات وديسمبر زي ما هم. دوس حفظ');
+}
 async function postFailedOps(){const pack=SAVE.retry;if(!pack||!pack.ops||!pack.ops.length)return true;const month=pack.month;try{if(month==='jan'){saveJanLocal();if(!JAN_REMOTE)await pullJan();if(JAN_REMOTE){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||'';saveJanLocal();if(MONTH==='jan'){OPS=JAN_OPS;AT=JAN_AT;render()}}}else{persistLocal();return true}}else{const j=await post({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){DEC_OPS=j.ops;DEC_AT=j.at||'';localStorage.setItem('sh_ops',JSON.stringify({ops:DEC_OPS,at:DEC_AT}));if(MONTH!=='jan'){OPS=DEC_OPS;AT=DEC_AT;render()}}}SAVE.failed=false;SAVE.retry=null;return true}catch(e){SAVE.failed=true;if(/pw/i.test(e.message)){forget();msg('كلمة السر غلط — ادخل تاني',1);startEdit()}else msg('ما اتحفظش: '+e.message,1);return false}}
 async function flushSave(){if(!ED.on){persistLocal();return true}if(!ED.pw){startEdit();return false}if(SAVE.inflight){try{await SAVE.inflight}catch(e){}}SAVE.pending=true;msg('جاري الحفظ…');markSaveButtons('');
   try{persistLocal();
+    JAN_HOLD=false;
+    if(MONTH==='jan'){OPS=JAN_OPS;AT=JAN_AT;render();if(ED.on)decorate()}
     if(SAVE.failed){const ok=await postFailedOps();if(!ok){SAVE.pending=false;markSaveButtons('bad');return false}}
     if(MONTH==='jan'){
       if(!JAN_REMOTE)await pullJan();
       if(JAN_REMOTE){const remote=await fetch(API+'?k=shj',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);if(remote&&remote.k==='shj'&&Array.isArray(remote.ops)){const have=new Set(remote.ops.map(o=>o&&o.i).filter(Boolean));const missing=JAN_OPS.filter(o=>o&&o.i&&!have.has(o.i));if(missing.length){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:missing});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||''}}}await pullJan()}
       persistLocal();OPS=JAN_OPS;AT=JAN_AT;render();if(ED.on)decorate();
     }else{await pullDec();persistLocal();OPS=DEC_OPS;AT=DEC_AT;render();if(ED.on)decorate()}
-    SAVE.pending=false;SAVE.failed=false;SAVE.retry=null;msg('تم الحفظ ✓');markSaveButtons('ok');return true}
-  catch(e){SAVE.pending=false;SAVE.failed=true;persistLocal();msg('ما اتحفظش: '+(e&&e.message||e),1);markSaveButtons('bad');return false}}
+    SAVE.pending=false;SAVE.failed=false;SAVE.retry=null;SAVE.dirty=false;msg('تم الحفظ ✓');markSaveButtons('ok');return true}
+  catch(e){SAVE.pending=false;SAVE.failed=true;persistLocal();if(MONTH==='jan'){JAN_HOLD=false;render();if(ED.on)decorate()}msg('ما اتحفظش: '+(e&&e.message||e),1);markSaveButtons('bad');return false}}
 
 function startEdit(){
   if(ED.pw){enterEdit();return}
@@ -1168,10 +1277,11 @@ function startEdit(){
 }
 let AFTER_EDIT=null;
 function enterEdit(){ED.on=true;document.body.classList.add('e-on');$('#e-bar').hidden=false;$('#e-who').textContent=ED.who;$('#e-btn').textContent='إنهاء التحرير';syncJanBar();decorate();pull();if(MONTH==='jan')setTimeout(()=>$('#pool')?.scrollIntoView({behavior:'smooth',block:'start'}),80);if(AFTER_EDIT){const fn=AFTER_EDIT;AFTER_EDIT=null;setTimeout(fn,120)};hidePCard()}
-function stopEdit(){ED.on=false;document.body.classList.remove('e-on');$('#e-bar').hidden=true;$('#e-btn').textContent='تحرير ✎';syncJanBar();render();hidePCard()}
-async function requestStopEdit(){if(SAVE.pending||SAVE.failed){const go=confirm(SAVE.failed?'آخر حفظ ما اكتملش. تحفظ دلوقتي قبل إنهاء التحرير؟':'فيه حفظ لسه شغال. تستنى الحفظ وبعدين تخرج؟');if(!go)return;const ok=await flushSave();if(!ok)return}stopEdit()}
+function stopEdit(){ED.on=false;JAN_HOLD=false;document.body.classList.remove('e-on');$('#e-bar').hidden=true;$('#e-btn').textContent='تحرير ✎';syncJanBar();render();hidePCard()}
+async function requestStopEdit(){if(SAVE.pending||SAVE.failed||SAVE.dirty){const go=confirm(SAVE.failed?'آخر حفظ ما اكتملش. تحفظ دلوقتي قبل إنهاء التحرير؟':SAVE.dirty?'فيه تعديلات يناير مش محفوظة. تحفظ دلوقتي قبل إنهاء التحرير؟':'فيه حفظ لسه شغال. تستنى الحفظ وبعدين تخرج؟');if(!go)return;const ok=await flushSave();if(!ok)return}stopEdit()}
 $('#e-exit').onclick=()=>requestStopEdit();
 $('#e-save')&&($('#e-save').onclick=()=>flushSave());
+$('#e-reset')&&($('#e-reset').onclick=()=>resetJanShifts());
 function forget(){ED.pw='';localStorage.removeItem('sh_ed')}
 
 async function send(op){return sendOps(op?[op]:[])}
@@ -1189,6 +1299,7 @@ async function sendOps(list){
   const next=prev.concat(ops);
   setMonthOps(next,new Date().toISOString());
   persistLocal();
+  JAN_HOLD=false;
   render();msg('جاري الحفظ…');
   SAVE.pending=true;SAVE.failed=false;
   const run=(async()=>{
@@ -1251,7 +1362,7 @@ function decorate(){
 }
 document.addEventListener('click',e=>{const box=e.target.closest&&e.target.closest('.pp>.e-qa');if(!box||!ED.on||MONTH!=='jan')return;const p=box.closest('.pp');if(p)selectWorker(p.dataset.pid);e.stopPropagation();e.stopImmediatePropagation()},true);
 document.addEventListener('mousedown',e=>{const box=e.target.closest&&e.target.closest('.pp>.e-qa');if(!box||!ED.on||MONTH!=='jan')return;e.stopPropagation()},true);
-document.addEventListener('change',e=>{const inp=e.target.closest&&e.target.closest('.pp>.e-qa input[data-qa]');if(!inp||!ED.on||MONTH!=='jan')return;e.stopPropagation();const p=inp.closest('.pp');if(!p)return;const id=p.dataset.pid;selectWorker(id);const qa=inp.dataset.qa;if(!JAN_COLS.includes(qa))return;const cell=p.parentElement;const home=(JAN.people.find(x=>x.id===id)||{}).st;const st=(cell&&cell.dataset.st&&cell.dataset.st!=='pool'?cell.dataset.st:'')||home||janStationOf(id)||(stations()[0]&&stations()[0][0]);if(!st){msg('اختار المحطة من ✎',1);render();if(ED.on)decorate();return}send({t:'sl',id,st,col:qa,on:inp.checked?1:0})},true);
+document.addEventListener('change',e=>{const inp=e.target.closest&&e.target.closest('.pp>.e-qa input[data-qa]');if(!inp||!ED.on||MONTH!=='jan')return;e.stopPropagation();const p=inp.closest('.pp');if(!p)return;const id=p.dataset.pid;selectWorker(id);const qa=inp.dataset.qa;if(!JAN_COLS.includes(qa))return;if(!ED.pw){startEdit();return}const cell=p.parentElement;const home=(JAN.people.find(x=>x.id===id)||{}).st;const liveSt=(janLiveMap().get(String(id))||{}).st||'';const st=(cell&&cell.dataset.st&&cell.dataset.st!=='pool'?cell.dataset.st:'')||liveSt||home||janStationOf(id)||(stations()[0]&&stations()[0][0]);if(!st){msg('اختار المحطة من ✎',1);fillJanQa(p.querySelector(':scope>.e-qa'),id);return}holdJanSlot(id,st,qa,inp.checked)},true);
 let DRAG=null;
 document.addEventListener('dragstart',e=>{if(!ED.on)return;const p=e.target.closest&&e.target.closest('.pp[data-pid]');if(!p||!(tbody.contains(p)||svb.contains(p)||(poolBox()&&poolBox().contains(p))))return;const cell=p.parentElement;const wk=cell.dataset.sv==='w'?(p.querySelector('i>u.w2')?'w2':'w1'):'';DRAG={id:p.dataset.pid,from:cell.id==='poolg'||cell.dataset.col==='u'?'pool|u':cell.dataset.sv?'sv|'+(cell.dataset.sv==='w'?wk:cell.dataset.sv):keyOf(cell)};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',DRAG.id)}catch(x){}p.classList.add('e-drag')});
 document.addEventListener('dragend',e=>{$$('.e-drag').forEach(x=>x.classList.remove('e-drag'));$$('.e-over').forEach(x=>x.classList.remove('e-over'));DRAG=null});
@@ -1356,7 +1467,8 @@ $('#e-add').onclick=()=>{
     if(jan){const ops=[{t:'add',p:{id,n,tr,hd,job,sk},to}].concat(slots.slice(1).map(c=>({t:'sl',id,st,col:c,on:1})));sendOps(ops);return}
     send({t:'add',p:{id,n,tr,hd,job,sk},to})};
 };
-window.addEventListener('beforeunload',e=>{if(SAVE.pending||SAVE.failed){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(SAVE.pending||SAVE.failed||SAVE.dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tab]');if(!b||!JAN_HOLD)return;JAN_HOLD=false;render();if(ED.on)decorate()},true);
 
 /* ---------- كارت الفرد المختصر ---------- */
 const PC={el:null,pin:false,id:'',hideT:0,anchor:null};
