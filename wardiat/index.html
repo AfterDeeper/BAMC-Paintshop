@@ -751,7 +751,7 @@ function janChip(id){const rec=JAN.people.find(x=>x.id===String(id));if(rec)retu
 function janSlotsDom(id){return $$('#mx td .pp[data-pid="'+id+'"]').map(p=>{const td=p.closest('td');if(!td)return '';return td.dataset.col}).filter(c=>JAN_COLS.includes(c))}
 function janLiveMap(){
   const map=new Map();
-  const ensure=id=>{id=String(id);if(!map.has(id))map.set(id,{st:janHomeOf(id),cols:new Set()});return map.get(id)};
+  const ensure=id=>{id=String(id);if(!map.has(id)){const h=janHomeOf(id);map.set(id,{st:h,cols:new Set(),sup:h==='الإشراف'})}return map.get(id)};
   janPeopleIds().forEach(id=>ensure(id));
   JAN_BASE.forEach(([st,id,cols])=>{const rec=ensure(id);if(!rec.st||rec.st==='الإشراف')rec.st=janHomeOf(id)||st;(cols||[]).forEach(c=>{if(JAN_COLS.includes(c))rec.cols.add(c)})});
   (JAN_OPS||[]).forEach(op=>{
@@ -764,13 +764,13 @@ function janLiveMap(){
     }
     if(op.t==='sl'){
       const rec=ensure(id);const col=String(op.col||'');if(!JAN_COLS.includes(col))return;
-      if(op.st&&op.st!=='pool')rec.st=String(op.st);
+      if(op.st&&op.st!=='pool'&&!(rec.sup&&!rec.mv))rec.st=String(op.st);
       if(op.on===0||op.on===false)rec.cols.delete(col);
       else{rec.cols.add(col);rec.cols.delete(JAN_PAIR[col])}
       return;
     }
     if(op.t==='mv'){
-      const rec=ensure(id);const to=String(op.to||'');
+      const rec=ensure(id);rec.mv=true;const to=String(op.to||'');
       if(to.startsWith('pool|')){rec.cols.clear();if(!rec.st||rec.st==='pool')rec.st=janHomeOf(id);return}
       const st=to.split('|')[0],col=to.split('|')[1];
       if(st&&st!=='pool')rec.st=st;
