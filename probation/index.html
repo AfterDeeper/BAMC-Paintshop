@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>تقييم فترة الاختبار – BAMC Paintshop</title>
+<meta name="description" content="متابعة فترة الاختبار ونموذج Global Auto S.A.E Probation Evaluation Form">
+<link rel="icon" href="../icon.jpg">
+<style>
+:root{
+  --navy:#1F497D;--navy2:#0E2443;--bg:#F4F7FB;--tx:#1A2332;--muted:#5B6B82;
+  --line:#C5D0DE;--card:#fff;--ok:#166534;--warn:#B45309;--bad:#B91C1C;--info:#1D4ED8;
+  --soon:#C2410C;--soft:#E8EEF6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{color:var(--tx)}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.app{max-width:1180px;margin:0 auto;padding:14px 14px 80px}
+.top{background:linear-gradient(135deg,#0E2443,#1F497D);color:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top img.brand{height:42px;background:#fff;border-radius:8px;padding:4px 8px}
+.top h1{margin:0;font-size:20px}
+.top p{margin:3px 0 0;opacity:.88;font-size:13px}
+.top .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;min-height:40px;color:#1A2332}
+.btn.p{background:#1F497D;border-color:#1F497D;color:#fff}
+.btn.g{background:#0F766E;border-color:#0F766E;color:#fff}
+.btn.d{color:var(--bad)}
+.tabs{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:180px;border:2px solid #CBD5E1;background:#fff;border-radius:12px;padding:10px 12px;font-weight:800}
+.tabs button.on{border-color:#1F497D;background:#E8F0FA;color:#0E2443}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--muted);font-weight:700}
+.kpi.soon b{color:var(--soon)} .kpi.ok b{color:var(--ok)} .kpi.bad b{color:var(--bad)} .kpi.info b{color:var(--info)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.tools input,.tools select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.tools input[type=search]{flex:1;min-width:180px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.filters button.on{background:#1F497D;border-color:#1F497D;color:#fff}
+.tablew{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto}
+.cards{display:none;flex-direction:column;gap:8px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.pcard b{display:block;font-size:15px}
+.pcard .meta{color:var(--muted);font-size:12.5px;margin-top:3px}
+table.trk{width:100%;border-collapse:collapse;min-width:860px}
+table.trk th,table.trk td{padding:9px 10px;border-bottom:1px solid #E6EDF5;text-align:right;vertical-align:middle}
+table.trk th{background:#F0F4FA;font-size:12.5px;color:#334155;position:sticky;top:0}
+table.trk tr{cursor:pointer}
+table.trk tbody tr:hover{background:#F7FAFD}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;white-space:nowrap}
+.b-in{background:#DBEAFE;color:#1E40AF}
+.b-soon{background:#FFEDD5;color:#9A3412}
+.b-done{background:#DCFCE7;color:#166534}
+.b-fail{background:#FEE2E2;color:#991B1B}
+.b-past{background:#F3E8FF;color:#6B21A8}
+.b-ns{background:#E5E7EB;color:#374151}
+.muted{color:var(--muted);font-size:12.5px}
+.note{margin:10px 0;color:var(--muted);font-size:13px}
+.ft{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.panel h2{margin:0 0 8px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 label,.full label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.grid2 input,.grid2 select,.full textarea,.full input{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+.formbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.stmsg{font-size:13px;font-weight:700;color:#0F766E}
+.stmsg.err{color:var(--bad)}
+
+/* Official form */
+.sheetwrap{display:flex;flex-direction:column;gap:18px;align-items:center}
+.sheet{
+  width:210mm;min-height:297mm;background:#fff;color:#000;
+  padding:10mm 12mm 12mm;box-shadow:0 8px 28px rgba(14,36,67,.12);
+  font-family:Arial,Calibri,"Segoe UI",sans-serif;font-size:11px;line-height:1.28;
+  position:relative;
+}
+.sheet *{box-sizing:border-box}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;min-height:42px}
+.fh .co{font-family:Calibri,Arial,sans-serif;font-size:22px;color:#6F7070;font-weight:600}
+.fh img.logos{height:34px;width:auto}
+.fh img.group{height:32px;width:auto;max-width:100%}
+.ftitle{background:#1F497D;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:5px 8px;margin:4px 0 8px;border:1.5px solid #243F60}
+.ftbl{width:100%;border-collapse:collapse;margin:0 0 8px;table-layout:fixed}
+.ftbl th,.ftbl td{border:1px solid #000;padding:3px 6px;vertical-align:top}
+.ftbl .hd{background:#1F497D;color:#fff;font-weight:700;text-align:left}
+.ftbl .lb{font-weight:700;width:22%}
+.ftbl input,.ftbl textarea,.sheet input,.sheet textarea{
+  width:100%;border:0;background:transparent;padding:1px 2px;font:inherit;color:#000;resize:vertical
+}
+.printonly{display:none}
+.ftbl textarea{min-height:42px}
+.rate{display:flex;gap:0}
+.rate button,.rate span.mk{
+  flex:1;border:1px solid #000;background:#fff;min-height:22px;font-weight:700;padding:0
+}
+.rate button.on,.rate span.mk.on{background:#1F497D;color:#fff}
+.crit{font-weight:700;text-decoration:underline}
+.q{font-weight:400;text-decoration:none;display:block;margin-top:2px}
+.just{min-height:28px;width:100%}
+.actbox{display:flex;align-items:flex-start;gap:8px}
+.chk{width:16px;height:16px;border:1.5px solid #000;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 16px;margin-top:1px;background:#fff}
+.chk.on{background:#1F497D;color:#fff}
+.sig td{height:28px;text-align:center}
+.sig .role{text-align:left;font-weight:400}
+.ceo{font-style:italic;margin:6px 0 4px;font-size:11px}
+.ff{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px}
+.ff img{width:100%;height:auto;max-height:48px;object-fit:contain;object-position:left center}
+.fh img.group{height:36px}
+.page2 .fh{justify-content:flex-start}
+.hintp{font-size:12px;color:var(--muted);margin:0 0 8px}
+
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .sheet{width:100%;min-height:0;padding:12px}
+}
+@media(max-width:520px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .top h1{font-size:17px}
+  .tablew{display:none}
+  .cards{display:flex}
+}
+
+@media print{
+  @page{size:A4;margin:8mm 10mm 10mm}
+  html,body{background:#fff!important}
+  #trackerView{display:none!important}
+  #formView .formbar,#formView .panel,#formView .hintp,#formView .no-print{display:none!important}
+  #formView{display:block!important;max-width:none;padding:0;margin:0}
+  .sheetwrap{gap:0}
+  .sheet{
+    width:auto;min-height:0;box-shadow:none;padding:0;margin:0;
+    page-break-after:always;break-after:page;
+  }
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .ftbl input,.ftbl textarea,.sheet input,.sheet textarea{border:0!important;outline:none!important;box-shadow:none!important}
+  .rate button{border:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .chk,.ftitle,.ftbl .hd,.rate button.on,.chk.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .printonly{display:inline!important}
+  input[type=date]{display:none!important}
+  textarea::placeholder{opacity:0;color:transparent}
+  .sheet{width:190mm;min-height:277mm}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="trackerView">
+  <header class="top">
+    <img class="brand" src="assets/image3.png" alt="Global Auto S.A.E">
+    <div>
+      <h1>تقييم فترة الاختبار</h1>
+      <p>متابعة كل فرد حتى نهاية ٩٠ يوم / ٣ شهور · نموذج Global Auto S.A.E</p>
+    </div>
+    <div class="sp">
+      <button type="button" class="btn" id="btnExport">تصدير JSON</button>
+      <button type="button" class="btn" id="btnImport">استيراد JSON</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="on" data-org="bmw" id="tabBmw">BMW Paintshop</button>
+    <button type="button" data-org="geely" id="tabGeely">Geely (F2 &amp; Plastic)</button>
+  </div>
+  <p class="note" id="orgNote">القائمة دي خاصة بـ BMW Paintshop فقط، ومش بتختلط مع Geely.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="بحث بالاسم أو الكود" enterkeyhint="search">
+    <select id="pickEmp" aria-label="اختيار موظف"></select>
+    <button type="button" class="btn p" id="btnOpen">فتح النموذج</button>
+    <button type="button" class="btn" id="btnNew">تعيين جديد يدوي</button>
+  </div>
+  <div class="filters" id="filters">
+    <button type="button" data-f="all">الكل</button>
+    <button type="button" class="on" data-f="in">In Probation / Due Soon</button>
+    <button type="button" data-f="pending">Pending</button>
+    <button type="button" data-f="completed">Completed</button>
+    <button type="button" data-f="unsuccessful">Unsuccessful</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div class="tablew">
+    <table class="trk">
+      <thead>
+        <tr>
+          <th>الكود</th><th>الاسم</th><th>الوظيفة</th><th>القسم</th>
+          <th>تاريخ التعيين</th><th>نهاية الاختبار</th><th>المتبقي</th><th>الحالة</th><th>التقييم</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="syncNote">الحفظ محلي على الجهاز. المزامنة السحابية اختيارية لو المخزن يدعم مفتاح prob.</p>
+  <footer class="ft">م. محمد عبد الرحمن سيف الدين</footer>
+</div>
+
+<div class="app" id="formView" hidden>
+  <div class="formbar no-print">
+    <button type="button" class="btn" id="btnBack">← الرجوع للمتابعة</button>
+    <button type="button" class="btn g" id="btnSave">Save</button>
+    <button type="button" class="btn p" id="btnPrint">Print Form</button>
+    <span class="stmsg" id="formMsg"></span>
+  </div>
+  <div class="panel no-print" id="manualBox" hidden>
+    <h2>تعيين جديد يدوي</h2>
+    <div class="grid2">
+      <label>الكود<input id="mCode" dir="ltr"></label>
+      <label>الاسم<input id="mName"></label>
+      <label>الوظيفة<input id="mJob"></label>
+      <label>القسم
+        <select id="mSec"></select>
+      </label>
+      <label>تاريخ التعيين<input id="mHire" type="date"></label>
+    </div>
+    <div class="formbar">
+      <button type="button" class="btn p" id="btnAddManual">إضافة وفتح النموذج</button>
+    </div>
+  </div>
+  <p class="hintp no-print">املأ النموذج ثم Save. Print Form يطبع نموذج Global Auto S.A.E فقط على ورق A4.</p>
+
+  <div class="sheetwrap" id="sheets">
+    <article class="sheet" id="page1" dir="ltr">
+      <div class="fh">
+        <div class="co">Global Auto S.A.E</div>
+        <img class="logos" src="assets/image3.png" alt="BMW MINI">
+      </div>
+      <div class="ftitle">Probation Evaluation Form</div>
+      <table class="ftbl">
+        <tr><th class="hd" colspan="4">Employee Data</th></tr>
+        <tr>
+          <td class="lb">Employee Name:</td><td><input id="fName" dir="auto"></td>
+          <td class="lb">Employee Code:</td><td><input id="fCode" dir="ltr"></td>
+        </tr>
+        <tr>
+          <td class="lb">Position:</td><td><input id="fPos" dir="auto"></td>
+          <td class="lb">Division/Department:</td><td><input id="fDiv" dir="auto"></td>
+        </tr>
+        <tr>
+          <td class="lb">Location:</td><td><input id="fLoc" value="BAMC"></td>
+          <td class="lb">Reporting To:</td><td><input id="fRep" value="Eng. Mohamed Abd Elrahman"></td>
+        </tr>
+        <tr>
+          <td class="lb">Hiring Date:</td><td><input id="fHire" type="date"><span class="printonly" id="pHire"></span></td>
+          <td class="lb">Evaluation Date:</td><td><input id="fEval" type="date"><span class="printonly" id="pEval"></span></td>
+        </tr>
+      </table>
+      <table class="ftbl">
+        <tr><th class="hd" colspan="2">Introduction</th></tr>
+        <tr>
+          <td style="width:50%">Briefly Describe how the employee is fitting and participating in the Department’s objectives</td>
+          <td><textarea id="fIntro1"></textarea></td>
+        </tr>
+        <tr>
+          <td>Indicate specific training, instructions, or orientation that the employee has received to date to develop skills and knowledge required to fulfill his/her role.</td>
+          <td><textarea id="fIntro2"></textarea></td>
+        </tr>
+        <tr><th class="hd" colspan="2">General Assessment</th></tr>
+        <tr>
+          <td colspan="2">
+            <b><u>Evaluate performance using the following rating:</u></b><br>
+            (4) Expert: Performs beyond expectation. (Justify rating with specific examples of outstanding performance)<br>
+            (3) Superior: Meets and sometime exceeds expectation.<br>
+            (2) Moderate: Meets basic requirements; still needs to improve performance.<br>
+            (1) Insufficient: Does not meet expectation; needs to improve performance. (Indicate corrective action required)
+          </td>
+        </tr>
+      </table>
+      <table class="ftbl" id="critPage1"></table>
+      <div class="ff"><img src="assets/image4.png" alt="Global Auto S.A.E footer"></div>
+    </article>
+
+    <article class="sheet page2" id="page2" dir="ltr">
+      <div class="fh">
+        <img class="group" src="assets/image1.png" alt="Global Auto Group BMW MINI">
+      </div>
+      <table class="ftbl" id="critPage2"></table>
+      <table class="ftbl">
+        <tr><th class="hd" colspan="2">Action Required (Please choose a. or b.)</th></tr>
+        <tr>
+          <td style="width:62%">a. Probation was successfully completed</td>
+          <td><button type="button" class="chk" id="actA" data-act="a" aria-label="Action a"></button></td>
+        </tr>
+        <tr>
+          <td>b. Employee was unsuccessful in demonstrating required competencies.<br>(Line Manager to consult with Human Resources prior to meeting with employee)</td>
+          <td><button type="button" class="chk" id="actB" data-act="b" aria-label="Action b"></button></td>
+        </tr>
+        <tr>
+          <td class="hd" style="width:38%">Line Manager Comments</td>
+          <td><textarea id="fLm" rows="3"></textarea></td>
+        </tr>
+        <tr>
+          <td class="hd">Employee Comments</td>
+          <td><textarea id="fEc" rows="3"></textarea></td>
+        </tr>
+      </table>
+      <table class="ftbl sig">
+        <tr>
+          <th class="hd" style="width:22%">Signatures:</th>
+          <th style="width:28%">Name</th>
+          <th style="width:28%">Signature</th>
+          <th style="width:22%">Date</th>
+        </tr>
+        <tr>
+          <td class="role">Line Manager</td>
+          <td><input id="sigLm" value="Eng. Mohamed Abd Elrahman"></td>
+          <td></td>
+          <td><input id="sigLmD" type="date"><span class="printonly" id="pLmD"></span></td>
+        </tr>
+        <tr>
+          <td class="role">Division Head</td>
+          <td><input id="sigDh" value="Eng. Ahmed Galal"></td>
+          <td></td>
+          <td><input id="sigDhD" type="date"><span class="printonly" id="pDhD"></span></td>
+        </tr>
+        <tr>
+          <td class="role">Employee</td>
+          <td><input id="sigEmp"></td>
+          <td></td>
+          <td><input id="sigEmpD" type="date"><span class="printonly" id="pEmpD"></span></td>
+        </tr>
+        <tr>
+          <td class="role">Human Resources</td>
+          <td><input id="sigHr"></td>
+          <td></td>
+          <td><input id="sigHrD" type="date"><span class="printonly" id="pHrD"></span></td>
+        </tr>
+        <tr>
+          <td class="role">CEO &amp; Board Member</td>
+          <td><input id="sigCeo"></td>
+          <td></td>
+          <td><input id="sigCeoD" type="date"><span class="printonly" id="pCeoD"></span></td>
+        </tr>
+      </table>
+      <p class="ceo">*CEO’s signature is a must for all Middle Management level &amp; above.</p>
+      <div class="ff"><img src="assets/image2.png" alt="Global Auto Group footer"></div>
+    </article>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec';
+var LSKEY='bamc_probation_v1';
+var CRIT=[
+  {id:'skills', title:'Job Skills', q:'Does the employee own the position skill set or able to learn?'},
+  {id:'quality', title:'Quality of Work', q:'Does the employee ensure tasks are completed as required?'},
+  {id:'pressure', title:'Working Under Pressure', q:'Is the employee multi-tasking, capable of completing complex tasks?'},
+  {id:'time', title:'Sense of Time', q:'Is the employee able every time to meet the deadline?'},
+  {id:'team', title:'Team Player', q:'Does the employee work well as part of a team?'},
+  {id:'attend', title:'Attendance & Punctuality', q:'Is the employee punctual? Is the employee regularly present at work as scheduled?'},
+  {id:'fit', title:'Job Suitability', q:'Has the employee demonstrated an overall good fit for the position?'}
+];
+var PEOPLE=[], STORE={v:1, records:{}, manuals:[], at:''};
+var ORG='bmw', FILTER='in', CUR=null, CLOUD=false;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return String(n).padStart(2,'0')}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseHire(s){
+  s=String(s||'').trim();
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s); if(m) return new Date(+m[3],+m[2]-1,+m[1]);
+  return null;
+}
+function isoFromHire(s){var d=parseHire(s); if(!d||isNaN(d)) return ''; return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmtDMY(iso){if(!iso) return '—'; var p=String(iso).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso}
+function addMonths(d,n){var x=new Date(d.getTime()); var day=x.getDate(); x.setMonth(x.getMonth()+n); if(x.getDate()<day) x.setDate(0); return x}
+function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function daysBetween(a,b){return Math.round((startOfDay(b)-startOfDay(a))/86400000)}
+function recKey(p){return ORGKey(p)+':'+p.i}
+function ORGKey(p){return p.org|| (p.s==='Paint'?'bmw':'geely')}
+function recOf(p){return STORE.records[recKey(p)]||null}
+function blankRec(p){
+  return {
+    status:'pending', evalDate:todayISO(), intro1:'', intro2:'',
+    ratings:{skills:'',quality:'',pressure:'',time:'',team:'',attend:'',fit:''},
+    notes:{skills:'',quality:'',pressure:'',time:'',team:'',attend:'',fit:''},
+    action:'', lmComments:'', empComments:'',
+    sig:{lm:'Eng. Mohamed Abd Elrahman', dh:'Eng. Ahmed Galal', emp:p?p.n:'', hr:'', ceo:'',
+         lmDate:'', dhDate:'', empDate:'', hrDate:'', ceoDate:''},
+    printed:false, printedAt:'', savedAt:''
+  };
+}
+function loadStore(){
+  try{var x=JSON.parse(localStorage.getItem(LSKEY)||'null'); if(x&&typeof x==='object'){STORE.records=x.records||{}; STORE.manuals=Array.isArray(x.manuals)?x.manuals:[]; STORE.at=x.at||''}}catch(e){}
+}
+function saveStore(){
+  STORE.at=new Date().toISOString();
+  try{localStorage.setItem(LSKEY, JSON.stringify(STORE))}catch(e){}
+  cloudSave();
+}
+function allPeople(){
+  var extra=(STORE.manuals||[]).filter(function(p){return p&&p.i});
+  var map={};
+  PEOPLE.concat(extra).forEach(function(p){map[ORGKey(p)+':'+p.i]=p});
+  return Object.keys(map).map(function(k){return map[k]});
+}
+function orgPeople(){return allPeople().filter(function(p){return ORGKey(p)===ORG})}
+function divisionOf(p){
+  if(p.s==='Paint') return 'Paintshop';
+  if(p.s==='F2') return 'F2';
+  if(p.s==='Plastic') return 'Plastic';
+  return p.s||'';
+}
+function probationEnd(p){
+  var h=parseHire(p.h); if(!h) return null;
+  return addMonths(h,3);
+}
+function badgeOf(p){
+  var r=recOf(p);
+  if(r&&r.status==='unsuccessful') return {id:'unsuccessful', label:'Unsuccessful', cls:'b-fail'};
+  if(r&&r.status==='completed') return {id:'completed', label:'Completed', cls:'b-done'};
+  var h=parseHire(p.h);
+  if(!h) return {id:'ns', label:'Not Started', cls:'b-ns'};
+  var now=startOfDay(new Date());
+  if(h>now) return {id:'ns', label:'Not Started', cls:'b-ns'};
+  var end=probationEnd(p);
+  var left=daysBetween(now,end);
+  if(left<0) return {id:'past', label:'Past Probation', cls:'b-past', left:left};
+  if(left<=14) return {id:'soon', label:'Due Soon', cls:'b-soon', left:left};
+  return {id:'in', label:'In Probation', cls:'b-in', left:left};
+}
+function remainText(p){
+  var b=badgeOf(p);
+  if(b.id==='ns') return '—';
+  var end=probationEnd(p); if(!end) return '—';
+  var left=daysBetween(new Date(), end);
+  if(left>0) return left+' يوم';
+  if(left===0) return 'اليوم';
+  return 'متأخر '+Math.abs(left)+' يوم';
+}
+function matchesFilter(p){
+  var r=recOf(p); var st=(r&&r.status)||'pending';
+  var b=badgeOf(p);
+  if(FILTER==='all') return true;
+  if(FILTER==='pending') return st==='pending';
+  if(FILTER==='completed') return st==='completed';
+  if(FILTER==='unsuccessful') return st==='unsuccessful';
+  if(FILTER==='in') return b.id==='in'||b.id==='soon';
+  return true;
+}
+function searchOk(p){
+  var q=($('q').value||'').trim().toLowerCase();
+  if(!q) return true;
+  return String(p.n||'').toLowerCase().indexOf(q)>=0 || String(p.i).indexOf(q)>=0;
+}
+function renderKpis(){
+  var list=orgPeople();
+  var c={all:list.length,in:0,soon:0,pending:0,completed:0,unsuccessful:0,past:0};
+  list.forEach(function(p){
+    var b=badgeOf(p); var r=recOf(p); var st=(r&&r.status)||'pending';
+    if(b.id==='in') c.in++;
+    if(b.id==='soon') c.soon++;
+    if(b.id==='past') c.past++;
+    if(st==='pending') c.pending++;
+    if(st==='completed') c.completed++;
+    if(st==='unsuccessful') c.unsuccessful++;
+  });
+  $('kpis').innerHTML=
+    '<div class="kpi info"><b>'+c.in+'</b><span>In Probation</span></div>'+
+    '<div class="kpi soon"><b>'+c.soon+'</b><span>Due Soon</span></div>'+
+    '<div class="kpi"><b>'+c.pending+'</b><span>Pending</span></div>'+
+    '<div class="kpi ok"><b>'+c.completed+'</b><span>Completed</span></div>'+
+    '<div class="kpi bad"><b>'+c.unsuccessful+'</b><span>Unsuccessful</span></div>'+
+    '<div class="kpi"><b>'+c.past+'</b><span>Past Probation</span></div>';
+}
+function renderTable(){
+  var rank={soon:0,in:1,past:2,ns:3,completed:4,unsuccessful:5};
+  var rows=orgPeople().filter(matchesFilter).filter(searchOk).sort(function(a,b){
+    var ra=rank[badgeOf(a).id], rb=rank[badgeOf(b).id];
+    if(ra!==rb) return ra-rb;
+    var ea=probationEnd(a), eb=probationEnd(b);
+    if(!ea&&!eb) return String(a.n).localeCompare(String(b.n),'ar');
+    if(!ea) return 1; if(!eb) return -1;
+    return ea-eb;
+  });
+  $('cards').innerHTML=rows.map(function(p){
+    var b=badgeOf(p); var r=recOf(p); var st=(r&&r.status)||'pending';
+    var end=probationEnd(p);
+    return '<div class="pcard" data-id="'+esc(p.i)+'"><b>'+esc(p.n)+'</b>'+
+      '<div class="meta" dir="ltr">'+esc(p.i)+' · '+esc(p.j||'')+' · '+esc(divisionOf(p))+'</div>'+
+      '<div class="meta">تعيين '+esc(p.h||'—')+' · نهاية '+(end?fmtDMY(end.getFullYear()+'-'+pad(end.getMonth()+1)+'-'+pad(end.getDate())):'—')+' · '+esc(remainText(p))+'</div>'+
+      '<div style="margin-top:6px"><span class="badge '+b.cls+'">'+esc(b.label)+'</span> <span class="muted">'+esc(st)+'</span></div></div>';
+  }).join('')||'<div class="pcard">لا يوجد أفراد مطابقين في القائمة الحالية.</div>';
+  $('tbody').innerHTML=rows.map(function(p){
+    var b=badgeOf(p); var r=recOf(p); var st=(r&&r.status)||'pending';
+    var end=probationEnd(p);
+    return '<tr data-id="'+esc(p.i)+'">'+
+      '<td dir="ltr">'+esc(p.i)+'</td>'+
+      '<td>'+esc(p.n)+'</td>'+
+      '<td>'+esc(p.j||p.ja||'')+'</td>'+
+      '<td>'+esc(divisionOf(p)+(p.st?' · '+p.st:''))+'</td>'+
+      '<td dir="ltr">'+esc(p.h||'—')+'</td>'+
+      '<td dir="ltr">'+(end?fmtDMY(end.getFullYear()+'-'+pad(end.getMonth()+1)+'-'+pad(end.getDate())):'—')+'</td>'+
+      '<td>'+esc(remainText(p))+'</td>'+
+      '<td><span class="badge '+b.cls+'">'+esc(b.label)+'</span></td>'+
+      '<td>'+esc(st)+(r&&r.printed?' · printed':'')+'</td>'+
+    '</tr>';
+  }).join('')||'<tr><td colspan="9">لا يوجد أفراد مطابقين في القائمة الحالية.</td></tr>';
+  var sel=$('pickEmp');
+  sel.innerHTML='<option value="">اختيار موظف</option>'+orgPeople().slice().sort(function(a,b){return String(a.n).localeCompare(String(b.n),'ar')}).map(function(p){
+    return '<option value="'+esc(p.i)+'">'+esc(p.i)+' — '+esc(p.n)+'</option>';
+  }).join('');
+}
+function render(){
+  $('orgNote').textContent=ORG==='bmw'
+    ? 'القائمة دي خاصة بـ BMW Paintshop فقط، ومش بتختلط مع Geely.'
+    : 'القائمة دي خاصة بـ Geely (F2 & Plastic) فقط، ومش بتختلط مع BMW Paintshop.';
+  renderKpis(); renderTable();
+}
+function critRows(list){
+  return list.map(function(c){
+    return '<tr data-crit="'+c.id+'">'+
+      '<td style="width:50%"><span class="crit">'+c.title+'</span><span class="q">'+c.q+'</span></td>'+
+      '<td><div class="rate" data-rate="'+c.id+'">'+
+        [4,3,2,1].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('')+
+      '</div></td></tr>'+
+      '<tr><td colspan="2"><textarea class="just" data-note="'+c.id+'" placeholder="Justification / notes (optional)"></textarea></td></tr>';
+  }).join('');
+}
+function fillForm(p){
+  CUR=p;
+  var r=recOf(p)||blankRec(p);
+  $('fName').value=p.n||'';
+  $('fCode').value=p.i||'';
+  $('fPos').value=p.j||p.ja||'';
+  $('fDiv').value=divisionOf(p);
+  $('fLoc').value='BAMC';
+  $('fRep').value='Eng. Mohamed Abd Elrahman';
+  $('fHire').value=isoFromHire(p.h);
+  $('fEval').value=r.evalDate||todayISO();
+  $('fIntro1').value=r.intro1||'';
+  $('fIntro2').value=r.intro2||'';
+  CRIT.forEach(function(c){
+    var box=document.querySelector('.rate[data-rate="'+c.id+'"]');
+    if(box){[].forEach.call(box.querySelectorAll('button'), function(b){b.classList.toggle('on', String(b.dataset.n)===String((r.ratings||{})[c.id]||''))})}
+    var nt=document.querySelector('textarea[data-note="'+c.id+'"]');
+    if(nt) nt.value=(r.notes||{})[c.id]||'';
+  });
+  $('actA').classList.toggle('on', r.action==='a');
+  $('actA').textContent=r.action==='a'?'✓':'';
+  $('actB').classList.toggle('on', r.action==='b');
+  $('actB').textContent=r.action==='b'?'✓':'';
+  $('fLm').value=r.lmComments||'';
+  $('fEc').value=r.empComments||'';
+  var s=r.sig||{};
+  $('sigLm').value=s.lm||'Eng. Mohamed Abd Elrahman';
+  $('sigDh').value=s.dh||'Eng. Ahmed Galal';
+  $('sigEmp').value=s.emp||p.n||'';
+  $('sigHr').value=s.hr||'';
+  $('sigCeo').value=s.ceo||'';
+  $('sigLmD').value=s.lmDate||r.evalDate||todayISO();
+  $('sigDhD').value=s.dhDate||'';
+  $('sigEmpD').value=s.empDate||'';
+  $('sigHrD').value=s.hrDate||'';
+  $('sigCeoD').value=s.ceoDate||'';
+  $('formMsg').textContent=r.savedAt?('آخر حفظ: '+r.savedAt.replace('T',' ').slice(0,16)):'';
+  $('formMsg').className='stmsg';
+}
+function collectForm(){
+  var ratings={}, notes={};
+  CRIT.forEach(function(c){
+    var on=document.querySelector('.rate[data-rate="'+c.id+'"] button.on');
+    ratings[c.id]=on?on.dataset.n:'';
+    var nt=document.querySelector('textarea[data-note="'+c.id+'"]');
+    notes[c.id]=nt?nt.value:'';
+  });
+  var action=$('actA').classList.contains('on')?'a':($('actB').classList.contains('on')?'b':'');
+  var status='pending';
+  if(action==='a') status='completed';
+  if(action==='b') status='unsuccessful';
+  return {
+    status:status,
+    evalDate:$('fEval').value||todayISO(),
+    intro1:$('fIntro1').value, intro2:$('fIntro2').value,
+    ratings:ratings, notes:notes, action:action,
+    lmComments:$('fLm').value, empComments:$('fEc').value,
+    sig:{
+      lm:$('sigLm').value, dh:$('sigDh').value, emp:$('sigEmp').value, hr:$('sigHr').value, ceo:$('sigCeo').value,
+      lmDate:$('sigLmD').value, dhDate:$('sigDhD').value, empDate:$('sigEmpD').value, hrDate:$('sigHrD').value, ceoDate:$('sigCeoD').value
+    },
+    name:$('fName').value, code:$('fCode').value, pos:$('fPos').value, div:$('fDiv').value,
+    loc:$('fLoc').value, rep:$('fRep').value, hire:$('fHire').value
+  };
+}
+function persistCurrent(extra){
+  if(!CUR) return;
+  var data=collectForm();
+  var prev=recOf(CUR)||blankRec(CUR);
+  var rec=Object.assign({}, prev, data, extra||{}, {savedAt:new Date().toISOString()});
+  STORE.records[recKey(CUR)]=rec;
+  if(data.hire) CUR.h=fmtDMY(data.hire);
+  if(data.name) CUR.n=data.name;
+  if(data.pos) CUR.j=data.pos;
+  saveStore();
+  $('formMsg').textContent='اتحفظ ✓';
+  $('formMsg').className='stmsg';
+}
+function openForm(p){
+  if(!p) return;
+  if(ORGKey(p)!==ORG){alert('الموظف ده مش تابع للقائمة الحالية.'); return}
+  $('trackerView').hidden=true;
+  $('formView').hidden=false;
+  $('manualBox').hidden=true;
+  fillForm(p);
+  window.scrollTo(0,0);
+}
+function findPerson(id){
+  id=String(id||'');
+  return orgPeople().find(function(p){return String(p.i)===id})||null;
+}
+function showTracker(){
+  $('formView').hidden=true;
+  $('trackerView').hidden=false;
+  render();
+}
+function setOrg(org){
+  ORG=org;
+  $('tabBmw').classList.toggle('on', org==='bmw');
+  $('tabGeely').classList.toggle('on', org==='geely');
+  FILTER='in';
+  [].forEach.call($('filters').querySelectorAll('button'), function(b){b.classList.toggle('on', b.dataset.f==='in')});
+  render();
+}
+function exportJson(){
+  var blob=new Blob([JSON.stringify({v:1, exportedAt:new Date().toISOString(), store:STORE}, null, 2)], {type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='bamc-probation-backup.json';
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)}, 500);
+}
+function importJson(file){
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var j=JSON.parse(rd.result);
+      var st=j.store||j;
+      if(!st||typeof st!=='object') throw 0;
+      STORE.records=st.records||{};
+      STORE.manuals=Array.isArray(st.manuals)?st.manuals:[];
+      saveStore(); render();
+      alert('تم الاستيراد');
+    }catch(e){alert('ملف غير صالح')}
+  };
+  rd.readAsText(file);
+}
+async function cloudProbe(){
+  try{
+    var r=await fetch(API+'?k=prob&t='+Date.now(), {cache:'no-store'});
+    var j=await r.json();
+    if(j&&j.k==='prob'){CLOUD=true; $('syncNote').textContent='المزامنة السحابية متاحة لمفتاح prob.'; if(j.data) mergeCloud(j.data); return}
+  }catch(e){}
+  CLOUD=false;
+  $('syncNote').textContent='الحفظ محلي على الجهاز. المخزن الحالي لا يدعم مفتاح prob، لذلك المزامنة السحابية متوقفة من غير ما تأثر على الحفظ المحلي.';
+}
+function mergeCloud(data){
+  if(!data||typeof data!=='object') return;
+  var rec=data.records||{};
+  Object.keys(rec).forEach(function(k){
+    var remote=rec[k], local=STORE.records[k];
+    if(!local || String(remote.savedAt||'')>String(local.savedAt||'')) STORE.records[k]=remote;
+  });
+  if(Array.isArray(data.manuals)){
+    data.manuals.forEach(function(p){
+      if(!STORE.manuals.find(function(x){return x.i===p.i && ORGKey(x)===ORGKey(p)})) STORE.manuals.push(p);
+    });
+  }
+  try{localStorage.setItem(LSKEY, JSON.stringify(STORE))}catch(e){}
+  render();
+}
+async function cloudSave(){
+  if(!CLOUD) return;
+  try{
+    await fetch(API,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({k:'prob', op:'save', data:{records:STORE.records, manuals:STORE.manuals, at:STORE.at}})});
+  }catch(e){}
+}
+function orgFromEval(p){
+  var st=String(p.ge||p.st||p.ga||'');
+  if(p.s==='Paint') return 'bmw';
+  if(p.s==='F2' && /BMW/i.test(st) && !/Geely/i.test(st)) return 'bmw';
+  return 'geely';
+}
+async function loadRoster(){
+  var people=[];
+  try{
+    var r=await fetch('roster.json', {cache:'no-store'});
+    var j=await r.json();
+    people=j.people||j||[];
+  }catch(e){people=[]}
+  try{
+    var r2=await fetch('../wardiat/eval-people.json', {cache:'no-store'});
+    var ev=await r2.json();
+    if(Array.isArray(ev)){
+      var map={};
+      people.forEach(function(p){map[p.i]=p});
+      ev.forEach(function(p){
+        var cur=map[p.i];
+        if(cur){
+          if(p.n) cur.n=p.n;
+          if(p.j) cur.j=p.j;
+          if(p.h) cur.h=p.h;
+          if(p.s) cur.s=p.s;
+          if(p.ge||p.st) cur.st=p.ge||p.st;
+          cur.org=orgFromEval(p);
+        }else{
+          people.push({i:String(p.i), n:p.n, j:p.j, ja:p.j, st:p.ge||p.st||'', sta:p.sta||'', s:p.s, org:orgFromEval(p), h:p.h||'', g:p.g||''});
+        }
+      });
+    }
+  }catch(e){}
+  PEOPLE=people;
+}
+
+$('critPage1').innerHTML=critRows(CRIT.slice(0,5));
+$('critPage2').innerHTML=critRows(CRIT.slice(5));
+
+document.addEventListener('click', function(e){
+  var rb=e.target.closest('.rate button');
+  if(rb){
+    var box=rb.parentElement;
+    [].forEach.call(box.querySelectorAll('button'), function(b){b.classList.toggle('on', b===rb)});
+    return;
+  }
+  var act=e.target.closest('.chk');
+  if(act){
+    var on=!act.classList.contains('on');
+    $('actA').classList.remove('on'); $('actA').textContent='';
+    $('actB').classList.remove('on'); $('actB').textContent='';
+    if(on){act.classList.add('on'); act.textContent='✓'}
+    return;
+  }
+  var tr=e.target.closest('#tbody tr[data-id], .pcard[data-id]');
+  if(tr){openForm(findPerson(tr.dataset.id))}
+});
+$('tabBmw').onclick=function(){setOrg('bmw')};
+$('tabGeely').onclick=function(){setOrg('geely')};
+$('q').oninput=function(){renderTable()};
+$('filters').onclick=function(e){
+  var b=e.target.closest('button[data-f]'); if(!b) return;
+  FILTER=b.dataset.f;
+  [].forEach.call($('filters').querySelectorAll('button'), function(x){x.classList.toggle('on', x===b)});
+  renderTable();
+};
+$('btnOpen').onclick=function(){var p=findPerson($('pickEmp').value); if(p) openForm(p)};
+$('btnBack').onclick=showTracker;
+$('btnSave').onclick=function(){persistCurrent()};
+function fillPrintDates(){
+  function show(id, pid){var v=$(id).value; $(pid).textContent=v?fmtDMY(v):''}
+  show('fHire','pHire'); show('fEval','pEval');
+  show('sigLmD','pLmD'); show('sigDhD','pDhD'); show('sigEmpD','pEmpD'); show('sigHrD','pHrD'); show('sigCeoD','pCeoD');
+}
+window.addEventListener('beforeprint', fillPrintDates);
+$('btnPrint').onclick=function(){
+  persistCurrent({printed:true, printedAt:new Date().toISOString()});
+  fillPrintDates();
+  window.print();
+};
+$('btnExport').onclick=exportJson;
+$('btnImport').onclick=function(){$('fileImport').click()};
+$('fileImport').onchange=function(){if(this.files[0]) importJson(this.files[0]); this.value=''};
+$('btnNew').onclick=function(){
+  $('trackerView').hidden=true; $('formView').hidden=false; $('manualBox').hidden=false;
+  $('mSec').innerHTML=ORG==='bmw'
+    ? '<option value="Paint">Paintshop</option><option value="F2">F2 Repair – BMW</option>'
+    : '<option value="F2">F2</option><option value="Plastic">Plastic</option>';
+  window.scrollTo(0,0);
+};
+$('btnAddManual').onclick=function(){
+  var code=($('mCode').value||'').trim();
+  var name=($('mName').value||'').trim();
+  if(!code||!name){alert('اكتب الكود والاسم'); return}
+  if(allPeople().some(function(p){return String(p.i)===code})){alert('الكود موجود بالفعل'); return}
+  var sec=$('mSec').value;
+  var p={i:code, n:name, j:$('mJob').value||'', ja:$('mJob').value||'', st:sec==='F2'&&ORG==='bmw'?'F2 Repair – BMW':'', sta:'', s:sec, org:ORG, h:$('mHire').value?fmtDMY($('mHire').value):'', g:'', manual:true};
+  STORE.manuals.push(p); saveStore();
+  openForm(p);
+};
+$('fName').addEventListener('input', function(){ if(!$('sigEmp').value || $('sigEmp').dataset.auto!=='0') $('sigEmp').value=$('fName').value });
+
+loadStore();
+loadRoster().then(function(){render(); cloudProbe()});
+})();
+</script>
+</body>
+</html>
