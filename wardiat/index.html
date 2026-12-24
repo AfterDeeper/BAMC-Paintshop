@@ -863,6 +863,7 @@ function applyJan(op){
     const id=String(op.id||(op.p&&op.p.id)||'');
     if(op.t==='sl'){
       let st=String(op.st||'');const col=String(op.col||'');if(!JAN_COLS.includes(col))return;if(!st||st==='pool')st=janHomeOf(id);if(!st)return;
+      {const lv=janLiveMap().get(id);if(lv&&lv.sup&&!lv.mv)st='الإشراف'}
       touched.add(id);
       const on=op.on!==0&&op.on!==false;
       if(on){
