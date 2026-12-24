@@ -1148,7 +1148,7 @@ function derive(){
 }
 
 /* ---------- الحالة + الرسم ---------- */
-let MONTH='dec';
+let MONTH='dec';try{const _m=localStorage.getItem('sh_month');if(_m==='jan'||_m==='dec')MONTH=_m}catch(e){}
 let selectedPid='';
 let OPS=[];let AT='';
 function selChips(id){id=String(id||'');if(!id)return [];return $$('.pp[data-pid="'+id+'"],.ssv[data-pid="'+id+'"],.mgr[data-pid="'+id+'"]')}
@@ -1251,7 +1251,7 @@ async function pull(){
   return true;
 }
 pull();
-function setMonth(m){if(m!=='jan'&&m!=='dec')return;JAN_HOLD=false;MONTH=m;OPS=monthOps();AT=monthAt();render();if(ED.on)decorate();syncJanBar()}
+function setMonth(m){if(m!=='jan'&&m!=='dec')return;JAN_HOLD=false;MONTH=m;try{localStorage.setItem('sh_month',m)}catch(e){}OPS=monthOps();AT=monthAt();render();if(ED.on)decorate();syncJanBar()}
 $$('#mtabs .mtb').forEach(b=>b.onclick=()=>setMonth(b.dataset.month));
 
 /* بيانات الأفراد الجدد/المعدّلين لصفحة تنزيل Excel */
