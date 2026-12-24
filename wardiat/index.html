@@ -435,7 +435,7 @@ tr.jan-idle td{background:#F8FAFC;border:1px dashed #C9D6E4;text-align:right}
 tr.jan-idle .jan-idle-h{font-size:12px;font-weight:800;color:#6B7A90;margin:0 0 6px}
 tr.jan-idle .pp{opacity:.94}
 body.jan-on tr.jan-idle .pp{flex-wrap:wrap;align-items:flex-start}
-.e-qa{display:flex;flex-direction:column;gap:8px;margin-top:6px;width:100%;flex:1 0 100%}
+/* يناير — عمود التوزيع + شارة غير الموزّعين */body.jd-on tr.jan-idle{display:none!important}body.jan-on:not(.e-on) tr.jan-idle .pp{filter:grayscale(1);opacity:.55}body.jan-on:not(.e-on) tr.jan-idle .pp.jd-flash,body.jd-on .jdc.jd-flash{filter:none;opacity:1;box-shadow:0 0 0 3px #F59E0B,0 0 0 8px rgba(245,158,11,.3);transition:box-shadow .2s}#mx th.jdh0{background:#0E2443;color:#fff;min-width:300px;width:300px;text-align:right;border-radius:10px;padding:8px}#mx th.jdh0 small{display:block;font-weight:600;font-size:11px;opacity:.85;white-space:normal}body.jan-on.jd-on table.mx{min-width:1480px}#mx td.jdcol{background:#FFFFFF;border:2px solid #CBD5E1;border-radius:12px;padding:6px;vertical-align:top;width:300px;min-width:300px}#mx td.jdcol .e-dz{display:none!important}.jdgh{font-size:12px;font-weight:900;color:#0E2443;background:#EEF3F9;border-radius:8px;padding:3px 8px;margin:4px 0 4px}.jdc{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-items:center;padding:6px;border:2px solid #E3E9F1;border-radius:12px;background:#F8FAFC;margin-bottom:6px;cursor:default}.jdc img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #C9D6E4;background:#DDE4EC;grid-row:1/3}.jdc .jdn{display:flex;flex-direction:column;min-width:0}.jdc .jdn i{font-style:normal;font-weight:900;font-size:13px;color:#0E2443;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jdc .jdn em{font-style:normal;font-size:11px;color:#64748B;font-weight:700}.jdc .jdr{grid-column:2;display:flex;flex-direction:column;gap:4px}.jdg{display:flex;align-items:center;gap:4px}.jdg .jdh{font-size:11px;font-weight:800;color:#475569;width:64px;flex:none}.jdb{flex:1;min-height:30px;border-radius:8px;border:1.5px solid #CBD5E1;background:#fff;color:#334155;font-weight:800;font-size:12px;cursor:pointer;padding:3px 6px;font-family:inherit}.jdb.am{border-color:#B7D3EE}.jdb.pm{border-color:#B7DDD4}.jdb.am.on{background:#1F6FB8;border-color:#1F6FB8;color:#fff}.jdb.pm.on{background:#0F766E;border-color:#0F766E;color:#fff}.jdc.miss{background:#FFF7C2;border:3px solid #D97706}.jdc.miss .jdn i{color:#7C2D12}.jdc.done{border-color:#86EFAC}.jde{font-size:12px;color:#94A3B8;padding:6px}#jdbadge{position:fixed;left:14px;bottom:72px;z-index:60;background:#B42318;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:900;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;font-family:inherit;display:none;align-items:center;gap:8px}#jdbadge b{background:#fff;color:#B42318;border-radius:999px;padding:0 8px;font-size:14px}body.jan-on #jdbadge.show{display:inline-flex}#jdpop{position:fixed;left:14px;bottom:122px;z-index:61;background:#fff;border:1px solid #CBD5E1;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);width:min(340px,calc(100vw - 28px));max-height:60vh;overflow:auto;padding:10px;display:none;direction:rtl;text-align:right}#jdpop.show{display:block}#jdpop h4{margin:6px 0 4px;font-size:12px;color:#64748B;font-weight:800}#jdpop .jdp{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;cursor:pointer;font-weight:800;font-size:13px;color:#0E2443}#jdpop .jdp:hover{background:#FEF3C7}#jdpop .jdp img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#DDE4EC}#jdpop .jdp em{font-style:normal;color:#94A3B8;font-size:11px;margin-inline-start:auto}#jdpop .jdx{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:2px 0 6px;font-weight:900;color:#B42318}#jdpop .jdx button{border:0;background:#F1F5F9;border-radius:8px;padding:4px 8px;cursor:pointer;font-family:inherit;font-weight:800}#e-log{display:none!important}@media(max-width:600px){#mx th.jdh0,#mx td.jdcol{min-width:250px;width:250px}.jdg .jdh{width:56px}}.e-qa{display:flex;flex-direction:column;gap:8px;margin-top:6px;width:100%;flex:1 0 100%}
 .e-qa .e-half{border:1px solid #D5E0EC;border-radius:12px;padding:8px;background:#F8FAFC;display:flex;flex-direction:column;gap:6px}
 .e-qa .e-half>b{font-size:13px;font-weight:800;color:#0E2443}
 .e-qa .e-half>small{font-size:11.5px;font-weight:700;color:#5B6B82;margin-top:-2px}
@@ -490,7 +490,7 @@ body.jan-on table.mx thead th small{white-space:normal;line-height:1.35;font-siz
 <div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb on" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb" data-month="jan">يناير ٢٠٢٧</button></div>
 <p class="mhint" id="mhint">ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.</p>
 <div class="janweeks" id="janweeks" hidden><div class="jw r1"><b>النصف الأول (٣ – ١٤ يناير ٢٠٢٧)</b><span>نصف أول صباحي · نصف أول مسائي</span><span>الأسبوع ١: ٣ – ٧ يناير</span><span>الأسبوع ٢: ١٠ – ١٤ يناير</span><small>كل فرد ياخد صباحي أو مسائي في النصف ده، مش الاتنين مع بعض</small></div><div class="jw r2"><b>النصف الثاني (١٧ – ٢٨ يناير ٢٠٢٧)</b><span>نصف ثاني صباحي · نصف ثاني مسائي</span><span>الأسبوع ٣: ١٧ – ٢١ يناير</span><span>الأسبوع ٤: ٢٤ – ٢٨ يناير</span><small>تبديل الورديات كل أسبوعين · النصفين مستقلين</small></div></div>
-<div class="jbar" id="jbar" hidden><button type="button" id="j-save" hidden>حفظ</button><button type="button" id="j-reset" hidden>إعادة تعيين الورديات</button><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة تعيين جديد</button></div>
+<div class="jbar" id="jbar" hidden><button type="button" id="j-save" hidden>حفظ</button><button type="button" id="j-reset" hidden>إزالة جميع التعيينات</button><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة تعيين جديد</button></div>
 <div class="kp">
 <div class="k d" data-l="d" data-t="الوردية الصباحية" role="button" tabindex="0"><b>٥٥</b><em class="dw">قوة العمل المباشرة</em><span>الوردية الصباحية</span><small>٧:٠٠ ص – ٣:٣٠ م</small></div>
 <div class="k e"><div class="tw"><span data-l="n" data-t="الوردية المسائية التبديلة ١" role="button" tabindex="0"><b>٢٩</b><em class="dw">قوة العمل المباشرة</em><small>المسائية التبديلة ١</small></span><span data-l="n2" data-t="الوردية المسائية التبديلة ٢" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><small>المسائية التبديلة ٢</small></span></div><span>الوردية المسائية</span><small>١٢:٠٠ م – ٨:٣٠ م</small></div>
@@ -1231,7 +1231,7 @@ $('#j-reset')&&($('#j-reset').onclick=()=>resetJanShifts());
 $('#j-add-eve')&&($('#j-add-eve').onclick=()=>{if(!ED.on){AFTER_EDIT=()=>$('#e-add')?.click();startEdit();return}$('#e-add')?.click()});
 const hint=$('.hint');if(hint)hint.insertAdjacentHTML('afterend','<div id="e-st" class="e-st"></div>');
 document.body.insertAdjacentHTML('beforeend',
- '<div id="e-bar" class="e-bar" hidden><b>وضع التحرير</b><span id="e-who"></span><button type="button" id="e-add">＋ إضافة تعيين جديد</button><button type="button" id="e-log">السجل</button><button type="button" id="e-undo">↶ تراجع عن آخر تعديل</button><button type="button" id="e-save">حفظ</button><button type="button" id="e-reset" hidden>إعادة تعيين الورديات</button><button type="button" id="e-exit" class="x">خروج</button><span id="e-msg" class="e-msg"></span></div>'+
+ '<div id="e-bar" class="e-bar" hidden><b>وضع التحرير</b><span id="e-who"></span><button type="button" id="e-add">＋ إضافة تعيين جديد</button><button type="button" id="e-log">السجل</button><button type="button" id="e-undo">↶ تراجع عن آخر تعديل</button><button type="button" id="e-save">حفظ</button><button type="button" id="e-reset" hidden>إزالة جميع التعيينات</button><button type="button" id="e-exit" class="x">خروج</button><span id="e-msg" class="e-msg"></span></div>'+
  '<div id="e-m" class="e-m" hidden><div class="e-d" dir="rtl"><div class="e-h"><b id="e-mt"></b><button type="button" id="e-mx" aria-label="إغلاق">×</button></div><div id="e-mb" class="e-mb"></div></div></div>');
 const M=$('#e-m'),MB=$('#e-mb'),MT=$('#e-mt');
 function modal(title,html){MT.textContent=title;MB.innerHTML=html;M.hidden=false}
@@ -1261,7 +1261,7 @@ function holdJanSlot(id,st,col,on){
 function resetJanShifts(){
   if(MONTH!=='jan'||!ED.on)return;
   if(!ED.pw){startEdit();return}
-  if(!confirm('إعادة تعيين ورديات يناير ٢٠٢٧ فقط؟ سيتم مسح اختيارات الورديات لكل الأفراد في يناير ٢٠٢٧ مع الإبقاء على جميع الأسماء والمحطات وديسمبر ٢٠٢٦ كما هي.'))return;
+  if(!confirm('إزالة جميع تعيينات يناير ٢٠٢٧؟ كل الأفراد هيبقوا من غير وردية، والأسماء والمحطات وديسمبر ٢٠٢٦ زي ما هم.'))return;
   const map=janLiveMap();
   const ops=[];
   map.forEach((rec,id)=>{JAN_COLS.forEach(col=>{if(rec.cols.has(col))ops.push({t:'sl',id,st:rec.st||janHomeOf(id),col,on:0})})});
@@ -1272,7 +1272,7 @@ function resetJanShifts(){
   JAN_HOLD=false;
   render();if(ED.on)decorate();
   markJanDirty();
-  msg('اتمسحت ورديات يناير ٢٠٢٧ — كل فرد فضل في محطته. دوس حفظ');
+  msg('اتشالت كل تعيينات يناير ٢٠٢٧ — كل فرد من غير وردية. دوس حفظ');
 }
 async function postFailedOps(){const pack=SAVE.retry;if(!pack||!pack.ops||!pack.ops.length)return true;const month=pack.month;try{if(month==='jan'){saveJanLocal();if(!JAN_REMOTE)await pullJan();if(JAN_REMOTE){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||'';saveJanLocal();if(MONTH==='jan'){OPS=JAN_OPS;AT=JAN_AT;render()}}}else{persistLocal();return true}}else{const j=await post({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){DEC_OPS=j.ops;DEC_AT=j.at||'';localStorage.setItem('sh_ops',JSON.stringify({ops:DEC_OPS,at:DEC_AT}));if(MONTH!=='jan'){OPS=DEC_OPS;AT=DEC_AT;render()}}}SAVE.failed=false;SAVE.retry=null;return true}catch(e){SAVE.failed=true;if(/pw/i.test(e.message)){forget();msg('كلمة السر غلط — ادخل تاني',1);startEdit()}else msg('ما اتحفظش: '+e.message,1);return false}}
 async function flushSave(){if(!ED.on){persistLocal();return true}if(!ED.pw){startEdit();return false}if(SAVE.inflight){try{await SAVE.inflight}catch(e){}}SAVE.pending=true;msg('جاري الحفظ…');markSaveButtons('');
@@ -1626,6 +1626,83 @@ document.addEventListener('focusin',e=>{
 });
 window.addEventListener('scroll',()=>{if(PC.anchor&&$('#pcard')&&!$('#pcard').hidden)placePCard(PC.anchor)},{passive:true});
 window.addEventListener('resize',()=>{if(PC.anchor&&$('#pcard')&&!$('#pcard').hidden)placePCard(PC.anchor)});
+
+/* ===== يناير — عمود «التوزيع» في وضع التحرير، وشارة غير الموزّعين ===== */
+function jdRole(id){const p=$('.pp[data-pid="'+id+'"]');if(!p)return 'o';if(p.classList.contains('eng'))return 'e';if(p.classList.contains('spv'))return 's';return 'o'}
+function jdCols(id){const rec=janLiveMap().get(String(id));return rec?rec.cols:new Set()}
+function jdChipHTML(id,st){const cols=jdCols(id);const h1=cols.has('cd')||cols.has('ce'),h2=cols.has('cm')||cols.has('cf');const miss=!(h1&&h2);
+  const b=(c,lab)=>'<button type="button" class="jdb '+((c==='cd'||c==='cm')?'am':'pm')+(cols.has(c)?' on':'')+'" data-jd="'+c+'">'+lab+'</button>';
+  return '<div class="jdc'+(miss?' miss':' done')+'" data-pid="'+esc(id)+'" data-st="'+esc(st)+'"><img src="f/'+esc(id)+'.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div class="jdn"><i>'+esc(nameOf(id))+'</i><em>'+ar(id)+'</em></div><div class="jdr"><div class="jdg"><span class="jdh">النصف الأول</span>'+b('cd','صباحي')+b('ce','مسائي')+'</div><div class="jdg"><span class="jdh">النصف التاني</span>'+b('cm','صباحي')+b('cf','مسائي')+'</div></div></div>'}
+function jdBuild(){
+  if(MONTH!=='jan'||!ED.on){jdRemove();return}
+  const hr=$('#mx table.mx thead tr');
+  if(hr&&!hr.querySelector('th.jdh0')){const th=document.createElement('th');th.className='jdh0';th.innerHTML='التوزيع<small>لكل فرد: نصف أول ونصف تاني — صباحي (أزرق) أو مسائي (أخضر). الأصفر = لسه ناقصه نصف</small>';const sn=hr.querySelector('th.sn');if(sn)sn.after(th);else hr.prepend(th)}
+  $$('tr',tbody).forEach(tr=>{
+    if(tr.classList.contains('jan-idle'))return;
+    const th=tr.querySelector('th.sn');if(!th)return;
+    const st=(th.childNodes[0]&&th.childNodes[0].textContent||'').trim();
+    let td=tr.querySelector('td.jdcol');if(!td){td=document.createElement('td');td.className='jdcol';th.after(td)}
+    const ids=janStationPeople(st);
+    const grp=(t,arr)=>arr.length?'<div class="jdgh">'+t+' ('+ar(arr.length)+')</div>'+arr.map(i=>jdChipHTML(i,st)).join(''):'';
+    let html='';
+    if(st==='الإشراف'){const e=ids.filter(i=>jdRole(i)==='e'),v=ids.filter(i=>jdRole(i)==='s'),o=ids.filter(i=>jdRole(i)==='o');html=grp('المهندسين',e)+grp('المشرفين',v)+grp('آخرين',o)}
+    else html=ids.map(i=>jdChipHTML(i,st)).join('');
+    td.innerHTML=html||'<div class="jde">مفيش حد في المحطة</div>';
+  });
+  $$('#mx td .pp>.e-qa').forEach(x=>x.remove());
+  document.body.classList.add('jd-on');
+  jdBadge();
+}
+function jdRemove(){document.body.classList.remove('jd-on');$$('#mx th.jdh0,#mx td.jdcol').forEach(x=>x.remove());jdBadge()}
+function jdRefresh(id){id=String(id);$$('.jdc[data-pid="'+id+'"]',tbody).forEach(c=>{const n=el(jdChipHTML(id,c.dataset.st));c.replaceWith(n)});jdBadge()}
+tbody.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.jdb');if(!b||!ED.on||MONTH!=='jan')return;
+  e.preventDefault();e.stopPropagation();
+  const c=b.closest('.jdc');if(!c)return;const id=c.dataset.pid,st=c.dataset.st;
+  if(!ED.pw){startEdit();return}
+  const col=b.dataset.jd,on=!b.classList.contains('on');
+  holdJanSlot(id,st,col,on);
+  jdPlace(id);jdRefresh(id);selectWorker(id);
+},true);
+function jdPlace(id){id=String(id);const rec=janLiveMap().get(id);if(!rec)return;const st=rec.st||janHomeOf(id);
+  $$('td[data-col] .pp[data-pid="'+id+'"]',tbody).forEach(pp=>{const td=pp.closest('td');if(!JAN_COLS.includes(td.dataset.col))return;if(!rec.cols.has(td.dataset.col)||td.dataset.st!==st)pp.remove()});
+  JAN_COLS.forEach(c=>{if(rec.cols.has(c))placeJanSlot(id,st,c)});
+  $$('td[data-col]',tbody).forEach(td=>{if(!JAN_COLS.includes(td.dataset.col))return;const has=chips(td).length;const none=td.querySelector(':scope>.none');if(has&&none)none.remove();if(!has&&!none){const dz=td.querySelector(':scope>.e-dz');const n=el('<div class="none">لا يوجد</div>');if(dz)dz.before(n);else td.appendChild(n)}});
+  $$('td[data-col] .pp[data-pid="'+id+'"]',tbody).forEach(pp=>{if(!pp.querySelector(':scope>.edc')){pp.draggable=true;pp.insertAdjacentHTML('beforeend','<button type="button" class="edc" title="تعديل">✎</button>')}});
+  deriveJanHold()}
+/* شارة غير الموزّعين */
+function jdUnassigned(){const out=[];if(MONTH!=='jan')return out;const map=janLiveMap();map.forEach((rec,id)=>{if(rec.cols.size)return;if(jdRole(id)==='e')return;const st=rec.st||janHomeOf(id);if(!st||st==='pool')return;out.push({id,st})});return out}
+function jdBadge(){
+  let bd=$('#jdbadge'),pop=$('#jdpop');
+  if(!bd){bd=document.createElement('button');bd.type='button';bd.id='jdbadge';bd.innerHTML='غير موزّعين <b>٠</b>';document.body.appendChild(bd);pop=document.createElement('div');pop.id='jdpop';document.body.appendChild(pop);
+    bd.addEventListener('click',()=>{pop.classList.toggle('show');if(pop.classList.contains('show'))jdPop()});
+    pop.addEventListener('click',e=>{if(e.target.closest('.jdx button')){pop.classList.remove('show');return}const r=e.target.closest('.jdp');if(!r)return;jdGo(r.dataset.pid)});
+  }
+  const list=jdUnassigned();bd.querySelector('b').textContent=ar(list.length);
+  const show=MONTH==='jan'&&list.length>0&&!$('#tab-ps').hidden;bd.classList.toggle('show',show);if(!show)pop.classList.remove('show');
+  if(pop.classList.contains('show'))jdPop();
+}
+function jdPop(){const pop=$('#jdpop');if(!pop)return;const list=jdUnassigned();const by={};list.forEach(x=>{(by[x.st]=by[x.st]||[]).push(x.id)});
+  let h='<div class="jdx"><span>من غير وردية — '+ar(list.length)+'</span><button type="button">إغلاق ✕</button></div>';
+  Object.keys(by).forEach(st=>{h+='<h4>'+esc(st)+' ('+ar(by[st].length)+')</h4>'+by[st].map(id=>'<div class="jdp" data-pid="'+esc(id)+'"><img src="f/'+esc(id)+'.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+esc(nameOf(id))+'</span><em>'+ar(id)+'</em></div>').join('')});
+  if(!list.length)h+='<div class="jde">الكل متوزّع ✓</div>';
+  pop.innerHTML=h}
+function jdGo(id){id=String(id);let t=null;
+  if(document.body.classList.contains('jd-on'))t=$('.jdc[data-pid="'+id+'"]',tbody);
+  if(!t)t=$('tr.jan-idle .pp[data-pid="'+id+'"]',tbody)||$('#mx .pp[data-pid="'+id+'"]');
+  if(!t){msg('مش لاقي مكانه');return}
+  $('#jdpop').classList.remove('show');
+  t.scrollIntoView({behavior:'smooth',block:'center'});
+  $$('.jd-flash').forEach(x=>x.classList.remove('jd-flash'));t.classList.add('jd-flash');setTimeout(()=>t.classList.remove('jd-flash'),3000);
+  selectWorker(id)}
+/* ربط بالدورة الحالية */
+{const _decorate=decorate;decorate=function(){_decorate();jdBuild()};
+ const _render=render;render=function(){_render();if(ED.on&&MONTH==='jan')jdBuild();else jdRemove();jdBadge()};
+ const _derive=deriveJanHold;deriveJanHold=function(){_derive();if(document.body.classList.contains('jd-on'))jdBadge()};
+ const _stop=stopEdit;stopEdit=function(){_stop();jdRemove()};
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tbt[data-tab],#mtabs .mtb');if(t)setTimeout(jdBadge,80)});
+ setTimeout(jdBadge,400);}
+
 })();
 </script><div id="thf" hidden dir="rtl"></div><div id="thf2" hidden dir="rtl"></div>
 <script>function mkFrozen(bid,wsel){var box=document.getElementById(bid),wrap=document.querySelector(wsel),tbl=wrap&&wrap.querySelector("table.mx");if(!box||!tbl)return;var clone=null,head=tbl.tHead;function zz(){return (bid==="thf2"&&window.__tjZoom)||1}
