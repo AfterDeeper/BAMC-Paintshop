@@ -1742,7 +1742,7 @@ function jdGo(id){id=String(id);let t=null;
 /* ربط بالدورة الحالية */
 {const _decorate=decorate;decorate=function(){_decorate();jdBuild()};
  const _render=render;render=function(){_render();if(ED.on&&MONTH==='jan')jdBuild();else jdRemove();jdBadge()};
- const _derive=deriveJanHold;deriveJanHold=function(){_derive();if(document.body.classList.contains('jd-on'))jdBadge()};
+ const _derive=deriveJanHold;deriveJanHold=function(){_derive();try{sortCells()}catch(e){}if(document.body.classList.contains('jd-on'))jdBadge()};
  const _stop=stopEdit;stopEdit=function(){_stop();jdRemove()};
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tbt[data-tab],#mtabs .mtb');if(t)setTimeout(jdBadge,80)});
  setTimeout(jdBadge,400);}
