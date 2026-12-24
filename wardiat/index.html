@@ -400,8 +400,26 @@ body.e-on{padding-bottom:70px}
 #poolq{width:100%;margin:0 0 8px;padding:12px;border:1px solid #C9D6E4;border-radius:12px;font-family:inherit;font-size:16px}
 #poolg .pp{flex-wrap:wrap}
 #poolg .pp>div:not(.e-qa){flex:1;min-width:0}
-.e-qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;width:100%;flex:1 0 100%}
+.e-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;width:100%;flex:1 0 100%}
 .e-qa button{border:0;border-radius:999px;padding:10px 6px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background:#1F6FB8;color:#fff;min-height:40px}
+.e-qa button.m2{background:#1F6FB8}
+.e-qa button.e2{background:#0F766E}
+.e-qa button.on{box-shadow:0 0 0 3px #0E2443 inset}
+table.mx td.cm{background:#E8F1FC;border-color:#9BB6E0}
+table.mx th.hd6{background:#3B6FB6}
+body.jan-on .k.sp{display:none}
+.janweeks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.janweeks[hidden]{display:none!important}
+.janweeks .jw{border-radius:14px;padding:10px 12px;color:#fff}
+.janweeks .jw.r1{background:#1F6FB8}
+.janweeks .jw.r2{background:#0F766E}
+.janweeks .jw b{display:block;font-size:16px;font-weight:800;margin-bottom:4px}
+.janweeks .jw span{display:block;font-size:14px;font-weight:700;line-height:1.45}
+.janweeks .jw small{display:block;margin-top:4px;font-size:12px;font-weight:700;opacity:.9}
+body.jan-on table.mx{min-width:1180px}
+body.jan-on table.mx thead th small{white-space:normal;line-height:1.35;font-size:11.5px}
+@media(max-width:700px){.janweeks{grid-template-columns:1fr}.janweeks .jw b{font-size:15px}.janweeks .jw span{font-size:13.5px}}
+@media(max-width:600px){.e-qa button{font-size:12px;padding:10px 4px;min-height:42px}}
 .a-hits{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;margin-top:4px}
 .a-hit{display:flex;align-items:center;gap:8px;width:100%;text-align:right;border:1px solid #D5E0EC;background:#F8FAFC;border-radius:12px;padding:10px;font-family:inherit;cursor:pointer}
 .a-hit.on{border-color:#1F6FB8;background:#E8F2FC}
@@ -418,9 +436,10 @@ body.e-on{padding-bottom:70px}
 <div class="tabs" role="tablist"><button type="button" class="tbt on" data-tab="ps">الدهان <small>(٩٤)</small></button><button type="button" class="tbt" data-tab="f2">F2 <small>(١٩)</small></button><button type="button" class="tbt" data-tab="pl">البلاستيك <small>(٢٥)</small></button><button type="button" class="tbt" data-tab="all">الكل <small>(١٤٣)</small></button><button type="button" class="tbt" data-tab="sk">المهارات والخبرات</button><button type="button" class="tbt" data-tab="tj">تجهيز الورديات</button><button type="button" class="tbt tbwl" data-tab="wl">قائمة الانتظار <small id="wlnt">(١٢)</small></button><button type="button" class="tbt" data-tab="ev">التقييم الشهري 🔒</button></div>
 <div class="w"><div id="tab-ps">
 <div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb on" data-month="jan">يناير ٢٠٢٧</button></div>
-<p class="mhint" id="mhint">يناير ٢٠٢٧ توزيعة جديدة فاضية. الأفراد في «غير موزّعين» وجاهزين يتوزعوا. ديسمبر ٢٠٢٦ محفوظ زي ما هو.</p>
-<div class="jbar" id="jbar"><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة للمسائية</button><button type="button" id="j-pool">غير موزّعين</button></div>
-<div class="sec" id="pool"><div class="st"><i class="nb" style="background:#0F766E"><span>٠</span></i><h2>غير موزّعين</h2><small>من التحرير: دوس مسائية ١ أو مسائية ٢ أو صباحية على الاسم. سهرة الدعم بتتضاف بعد الصباحية.</small></div><input id="poolq" type="search" placeholder="دور على الاسم أو الكود" enterkeyhint="search"><div class="poolg" id="poolg" data-st="pool" data-col="u"></div></div>
+<p class="mhint" id="mhint">يناير ٢٠٢٧: كل فرد له صباحية ١ ومسائية ١ وصباحية ٢ ومسائية ٢. التبديلتين مستقلتين. تبديل الورديات كل أسبوعين. ديسمبر ٢٠٢٦ محفوظ زي ما هو.</p>
+<div class="janweeks" id="janweeks"><div class="jw r1"><b>التبديلة ١ (٣ – ١٤ يناير ٢٠٢٧)</b><span>الأسبوع ١: ٣ – ٧ يناير</span><span>الأسبوع ٢: ١٠ – ١٤ يناير</span><small>من ٣ يناير إلى ٧ يناير أول أسبوع، وهكذا — كل أسبوع بتاريخه</small></div><div class="jw r2"><b>التبديلة ٢ (١٧ – ٢٨ يناير ٢٠٢٧)</b><span>الأسبوع ٣: ١٧ – ٢١ يناير</span><span>الأسبوع ٤: ٢٤ – ٢٨ يناير</span><small>تبديل الورديات كل أسبوعين</small></div></div>
+<div class="jbar" id="jbar"><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة فرد</button><button type="button" id="j-pool">غير موزّعين</button></div>
+<div class="sec" id="pool"><div class="st"><i class="nb" style="background:#0F766E"><span>٠</span></i><h2>غير موزّعين</h2><small>من التحرير: لكل فرد أربع خانات مستقلة — صباحية ١، مسائية ١، صباحية ٢، مسائية ٢. اختيار خانة في تبديلة مش بيمسح التبديلة التانية.</small></div><input id="poolq" type="search" placeholder="دور على الاسم أو الكود" enterkeyhint="search"><div class="poolg" id="poolg" data-st="pool" data-col="u"></div></div>
 <div class="kp">
 <div class="k d" data-l="d" data-t="الوردية الصباحية" role="button" tabindex="0"><b>٥٥</b><em class="dw">قوة العمل المباشرة</em><span>الوردية الصباحية</span><small>٧:٠٠ ص – ٣:٣٠ م</small></div>
 <div class="k e"><div class="tw"><span data-l="n" data-t="الوردية المسائية التبديلة ١" role="button" tabindex="0"><b>٣٠</b><em class="dw">قوة العمل المباشرة</em><small>المسائية التبديلة ١</small></span><span data-l="n2" data-t="الوردية المسائية التبديلة ٢" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><small>المسائية التبديلة ٢</small></span></div><span>الوردية المسائية</span><small>١٢:٠٠ م – ٨:٣٠ م</small></div>
@@ -560,7 +579,11 @@ const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const DET=window.__DET||(window.__DET={});
 const COLS=['cd','ce','c1','cf','c2'];
+const JAN_COLS=['cd','ce','cm','cf'];
 const COLN={cd:'الصباحية',ce:'المسائية التبديلة ١',c1:'سهرة الدعم التبديلة ١',cf:'المسائية التبديلة ٢',c2:'سهرة الدعم التبديلة ٢'};
+const JAN_COLN={cd:'صباحية ١',ce:'مسائية ١',cm:'صباحية ٢',cf:'مسائية ٢'};
+const JAN_ROT={cd:1,ce:1,cm:2,cf:2};
+const JAN_PAIR={cd:'ce',ce:'cd',cm:'cf',cf:'cm'};
 const SVN={d:'الإشراف – الصباحية',n:'الإشراف – المسائية',w1:'الإشراف – سهرة الدعم التبديلة ١',w2:'الإشراف – سهرة الدعم التبديلة ٢'};
 const BADGE={w1:'سهرة الدعم<br>التبديلة ١',w2:'سهرة الدعم<br>التبديلة ٢'};
 const SUP=k=>k==='c1'||k==='c2'||k==='w1'||k==='w2';
@@ -577,13 +600,13 @@ function tagCells(){
     if(th){st=th.childNodes[0].textContent.trim();const sm=th.querySelector(':scope>small');en_=sm?sm.textContent.trim():'';sub='';}
     const sh=tr.querySelector('td.subh');
     if(sh){sub=sh.childNodes[0].textContent.trim();const sm=sh.querySelector('small');en_=sm?sm.textContent.trim():'';}
-    COLS.forEach(c=>{const td=tr.querySelector('td.'+c);if(!td)return;td.dataset.st=sub||st;td.dataset.en=en_;td.dataset.col=c;
+    COLS.concat(['cm']).forEach(c=>{const td=tr.querySelector('td.'+c);if(!td)return;td.dataset.st=sub||st;td.dataset.en=en_;td.dataset.col=c;
       const b=td.querySelector('.mh b');if(b&&!td.dataset.m){const m=/من ([٠-٩]+)/.exec(b.textContent);td.dataset.m=m?en(m[1]):''}});
   });
   const cols=$$(':scope>div',svb);const map=['d','n','w'];cols.forEach((c,i)=>c.dataset.sv=map[i]||'');
 }
 tagCells();
-const BASE={grid:tbody.innerHTML,sv:svb.innerHTML,det:JSON.parse(JSON.stringify(DET)),all:($('#tab-all .allg')||{}).innerHTML||'',allN:(($('[data-tab="all"] small')||{}).textContent||''),tcN:(($('#tab-all .acf [data-c="tc"] b')||{}).textContent||'')};
+const BASE={grid:tbody.innerHTML,sv:svb.innerHTML,head:($('#mx table.mx thead')||{}).innerHTML||'',kp:(($('#tab-ps .kp')||{}).innerHTML||''),blg:(($('#blg')||{}).innerHTML||''),det:JSON.parse(JSON.stringify(DET)),all:($('#tab-all .allg')||{}).innerHTML||'',allN:(($('[data-tab="all"] small')||{}).textContent||''),tcN:(($('#tab-all .acf [data-c="tc"] b')||{}).textContent||'')};
 const stations=()=>{const o=[];$$('td.cd',tbody).forEach(td=>{if(!o.find(x=>x[0]===td.dataset.st))o.push([td.dataset.st,td.dataset.en])});return o};
 
 /* ---------- أدوات الخلايا ---------- */
@@ -592,7 +615,8 @@ function keyOf(el){if(!el)return '';if(el.id==='poolg'||el.dataset.col==='u')ret
 const isSv=key=>String(key||'').startsWith('sv|');
 const isPool=key=>String(key||'').startsWith('pool|');
 const colOf=key=>key.split('|')[1];
-function keyName(key){if(isPool(key))return 'غير موزّعين';if(isSv(key))return SVN[colOf(key)]||'الإشراف';const [st,c]=key.split('|');return st+' – '+(COLN[c]||c)}
+function colLabel(c){return (MONTH==='jan'?(JAN_COLN[c]||COLN[c]):COLN[c])||c}
+function keyName(key){if(isPool(key))return 'غير موزّعين';if(isSv(key))return SVN[colOf(key)]||'الإشراف';const [st,c]=key.split('|');return st+' – '+colLabel(c)}
 function chips(cell){return cell?$$(':scope>.pp[data-pid]',cell):[]}
 function chipIn(cell,id,wk){return chips(cell).find(p=>p.dataset.pid===id&&(!wk||p.querySelector('i>u.'+wk)))||null}
 function counted(cell){return chips(cell).filter(p=>!p.classList.contains('xn'))}
@@ -603,9 +627,45 @@ function gridChips(id){return $$('.pp[data-pid="'+id+'"]',tbody).concat($$('.pp[
 function paintChips(id){return $$('#tab-ps .pp[data-pid="'+id+'"]')}
 function assignedIds(){const ids=new Set();$$('.pp[data-pid]',tbody).forEach(p=>ids.add(p.dataset.pid));$$('.pp[data-pid]',svb).forEach(p=>ids.add(p.dataset.pid));return ids}
 function chipFromSsv(ssv){const id=ssv.dataset.pid;const src=$('.pp[data-pid="'+id+'"]');if(src)return clean(src);const nm=(ssv.querySelector('b')||{}).textContent||id;const em=ssv.querySelector('em');const code=em?em.textContent.trim():ar(id);return el('<div class="pp'+(ssv.classList.contains('spv')?' spv':'')+(ssv.classList.contains('tlb')?' tlb':'')+'" data-pid="'+esc(id)+'" role="button" tabindex="0"><img src="f/'+esc(id)+'.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><i>'+esc(nm)+'</i><em>'+esc(code)+' | —</em></div></div>')}
-function collectPeople(){const seen=new Map();const rank=p=>{const c=p.parentElement||{};const k=c.dataset.col||c.dataset.sv||'';if(k==='cd'||k==='d')return 0;if(k==='ce'||k==='cf'||k==='n')return 1;if(p.classList.contains('svr'))return 3;if(k==='c1'||k==='c2'||k==='w')return 4;return 2};const consider=p=>{const id=p.dataset.pid;if(!id)return;const prev=seen.get(id);if(!prev||rank(p)<rank(prev))seen.set(id,p)};$$('.pp[data-pid]',tbody).forEach(consider);$$('.pp[data-pid]',svb).forEach(consider);$$('th.sn .ssv[data-pid]',tbody).forEach(ssv=>{if(!seen.has(ssv.dataset.pid))seen.set(ssv.dataset.pid,chipFromSsv(ssv))});return [...seen.entries()].sort((a,b)=>(+a[0])-(+b[0])).map(([id,p])=>{const c=clean(p);c.classList.remove('svr','xn','sickp','nw');$$('u.w1,u.w2,u.nc',c).forEach(u=>u.remove());const host=p.closest&&p.closest('td');return {id,html:c.outerHTML,st:(host&&host.dataset.st)||''}})}
+function collectPeople(){const seen=new Map();const rank=p=>{const c=p.parentElement||{};const k=c.dataset.col||c.dataset.sv||'';if(k==='cd'||k==='cm'||k==='d')return 0;if(k==='ce'||k==='cf'||k==='n')return 1;if(p.classList.contains('svr'))return 3;if(k==='c1'||k==='c2'||k==='w')return 4;return 2};const consider=p=>{const id=p.dataset.pid;if(!id)return;const prev=seen.get(id);if(!prev||rank(p)<rank(prev))seen.set(id,p)};$$('.pp[data-pid]',tbody).forEach(consider);$$('.pp[data-pid]',svb).forEach(consider);$$('th.sn .ssv[data-pid]',tbody).forEach(ssv=>{if(!seen.has(ssv.dataset.pid))seen.set(ssv.dataset.pid,chipFromSsv(ssv))});return [...seen.entries()].sort((a,b)=>(+a[0])-(+b[0])).map(([id,p])=>{const c=clean(p);c.classList.remove('svr','xn','sickp','nw');$$('u.w1,u.w2,u.nc',c).forEach(u=>u.remove());const host=p.closest&&p.closest('td');return {id,html:c.outerHTML,st:(host&&host.dataset.st)||''}})}
 function emptyLayout(){$$('th.sn .ssv',tbody).forEach(x=>x.remove());$$('td .pp',tbody).forEach(x=>x.remove());$$(':scope>div .pp',svb).forEach(x=>x.remove());tagCells();$$('td',tbody).forEach(td=>{if(!td.dataset.col)return;if(td.querySelector(':scope>.nt'))return;fixEmpty(td)});$$(':scope>div',svb).forEach(c=>{if(!chips(c).length&&!c.querySelector(':scope>.none'))c.insertAdjacentHTML('beforeend','<div class="none">لا يوجد</div>')})}
-function buildJan(){JAN.people=collectPeople();const g=tbody.innerHTML,s=svb.innerHTML;emptyLayout();JAN.grid=tbody.innerHTML;JAN.sv=svb.innerHTML;tbody.innerHTML=g;svb.innerHTML=s;tagCells()}
+const JAN_BASE=[
+['رش اللون','252',['cd','cm']],['رش اللون','1141',['cd','cm']],['رش اللون','3449',['cd','cm']],['رش اللون','3510',['cd','cm']],['رش اللون','3124',['cd','cm']],['رش اللون','3509',['cd','cm']],['رش اللون','3596',['cd','cm']],
+['رش اللون','3236',['ce','cm']],['رش اللون','569',['ce','cm']],
+['رش اللون','524',['cd','cf']],['رش اللون','1159',['cd','cf']],
+['رش اللون','3503',['ce','cf']],['رش اللون','3474',['ce','cf']],
+['رش البرايمر','529',['cd','cm']],['رش البرايمر','3069',['cd','cm']],['رش البرايمر','3390',['cd','cm']],['رش البرايمر','3573',['cd','cm']],
+['رش البرايمر','3432',['ce','cm']],
+['رش البرايمر','3557',['cd','cf']],
+['رش البرايمر','3392',['ce','cf']],['رش البرايمر','3067',['ce','cf']],
+['السمكرة','3406',['cd','cm']],['السمكرة','3123',['ce','cm']],['السمكرة','3543',['cd','cf']],
+['السبوت ريبير','238',['cd','cm']],
+['السبوت ريبير','568',['ce','cm']],['السبوت ريبير','3547',['ce','cm']],['السبوت ريبير','514',['ce','cm']],
+['السبوت ريبير','3534',['cd','cf']],['السبوت ريبير','3506',['cd','cf']],['السبوت ريبير','3422',['cd','cf']],
+['الريبير','1113',['cd','cm']],['الريبير','3517',['cd','cm']],['الريبير','3535',['cd','cm']],['الريبير','3533',['cd','cm']],['الريبير','3589',['cd','cm']],['الريبير','3421',['cd','cm']],
+['الريبير','2847',['ce','cm']],['الريبير','3237',['ce','cm']],['الريبير','3098',['ce','cm']],['الريبير','3486',['ce','cm']],
+['الريبير','528',['cd','cf']],['الريبير','3590',['cd','cf']],['الريبير','3235',['cd','cf']],['الريبير','3502',['cd','cf']],
+['الريبير','3423',['ce','cf']],
+['صنفرة البرايمر','533',['cd','cm']],['صنفرة البرايمر','3084',['cd','cm']],['صنفرة البرايمر','2856',['cd','cm']],['صنفرة البرايمر','242',['cd','cm']],
+['صنفرة البرايمر','3504',['ce','cm']],
+['صنفرة البرايمر','10186',['cd','cf']],
+['صنفرة البرايمر','3536',['ce','cf']],
+['صنفرة الإلبو','3238',['cd','cm']],
+['صنفرة الإلبو','3488',['ce','cm']],['صنفرة الإلبو','3600',['ce','cm']],
+['صنفرة الإلبو','3487',['cd','cf']],['صنفرة الإلبو','3473',['cd','cf']],
+['الميكسنج','3393',['cf']],
+['السيلر','846',['cf']],['السيلر','3093',['cf']],['السيلر','3102',['cf']],['السيلر','3208',['cf']],['السيلر','3431',['cf']],['السيلر','3500',['cf']],['السيلر','3518',['cf']],['السيلر','3519',['cf']],['السيلر','3530',['cf']]
+];
+function janHeadHTML(){return '<tr><th class="sn">المحطة</th><th class="hd1">صباحية ١<small>التبديلة ١ (٣ – ١٤ يناير ٢٠٢٧)<br>الأسبوع ١: ٣ – ٧ يناير<br>الأسبوع ٢: ١٠ – ١٤ يناير</small></th><th class="hd2">مسائية ١<small>التبديلة ١ (٣ – ١٤ يناير ٢٠٢٧)<br>الأسبوع ١: ٣ – ٧ يناير<br>الأسبوع ٢: ١٠ – ١٤ يناير</small></th><th class="hd6">صباحية ٢<small>التبديلة ٢ (١٧ – ٢٨ يناير ٢٠٢٧)<br>الأسبوع ٣: ١٧ – ٢١ يناير<br>الأسبوع ٤: ٢٤ – ٢٨ يناير</small></th><th class="hd5">مسائية ٢<small>التبديلة ٢ (١٧ – ٢٨ يناير ٢٠٢٧)<br>الأسبوع ٣: ١٧ – ٢١ يناير<br>الأسبوع ٤: ٢٤ – ٢٨ يناير</small></th></tr>'}
+function janEmptyCell(col){return '<td class="'+col+'"><div class="mh"><b class="o1">٠</b></div><div class="none">لا يوجد</div></td>'}
+function janGridHTML(){return stations().map(([st,en])=>'<tr><th class="sn">'+esc(st)+(en?'<small>'+esc(en)+'</small>':'')+'<div class="sct"><span class="cdy">صباحية ١ (٠)</span><span class="cev">مسائية ١ (٠)</span><span class="cdy">صباحية ٢ (٠)</span><span class="cev2">مسائية ٢ (٠)</span></div></th>'+JAN_COLS.map(janEmptyCell).join('')+'</tr>').join('')}
+function janChip(id){const rec=JAN.people.find(x=>x.id===String(id));if(rec)return el(rec.html);const added=JAN.added.find(x=>String(x.id)===String(id));if(added)return el(chipHTML(added));return el('<div class="pp" data-pid="'+esc(id)+'" role="button" tabindex="0"><img src="f/'+esc(id)+'.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><i>'+esc(nameOf(id))+'</i><em>'+ar(id)+' | —</em></div></div>')}
+function janSlots(id){return baseChips(id).map(p=>p.parentElement&&p.parentElement.dataset.col).filter(c=>JAN_COLS.includes(c))}
+function janHas(id,col){return janSlots(id).includes(col)}
+function janShiftText(id){const cols=janSlots(id);if(!cols.length)return 'غير موزع على الورديات حاليًا';const names=JAN_COLS.filter(c=>cols.includes(c)).map(c=>JAN_COLN[c]);if(cols.includes('ce')&&cols.includes('cf')&&cols.length===2)return 'المسائية التبديلتين · '+names.join(' + ');return names.join(' + ')}
+function placeJanSlot(id,st,col){const cell=cellOf(st+'|'+col);if(!cell)return;if(chipIn(cell,String(id)))return;insertChip(cell,janChip(id));poolChips(id).forEach(x=>x.remove())}
+function applyJanBaseline(){JAN_BASE.forEach(([st,id,cols])=>cols.forEach(col=>placeJanSlot(id,st,col)))}
+function buildJan(){JAN.people=collectPeople();const g=tbody.innerHTML,s=svb.innerHTML;const head=$('#mx table.mx thead');if(head)head.innerHTML=janHeadHTML();tbody.innerHTML=janGridHTML();$$(':scope>div .pp',svb).forEach(x=>x.remove());$$(':scope>div',svb).forEach(c=>{if(!chips(c).length&&!c.querySelector(':scope>.none'))c.insertAdjacentHTML('beforeend','<div class="none">لا يوجد</div>')});tagCells();applyJanBaseline();JAN.grid=tbody.innerHTML;JAN.sv=svb.innerHTML;if(head)head.innerHTML=BASE.head;tbody.innerHTML=g;svb.innerHTML=s;tagCells()}
 function fillPool(){const box=poolBox();if(!box)return;const assigned=assignedIds();const extra=[];JAN.added.forEach(p=>{if(!JAN.people.find(x=>x.id===String(p.id)))extra.push({id:String(p.id),html:chipHTML(p)})});box.innerHTML=JAN.people.concat(extra).filter(p=>!assigned.has(p.id)).map(p=>p.html).join('');const n=$('#pool .st i span');if(n)n.textContent=ar(box.querySelectorAll('.pp[data-pid]').length);const pool=$('#pool');if(pool)pool.hidden=MONTH!=='jan'}
 function backToPool(id){if(MONTH!=='jan')return;if(assignedIds().has(String(id)))return;if(poolChips(id).length)return;const rec=JAN.people.find(x=>x.id===String(id));const added=JAN.added.find(x=>String(x.id)===String(id));const html=rec?rec.html:added?chipHTML(added):'';if(!html)return;const box=poolBox();if(box)box.insertAdjacentHTML('beforeend',html)}
 function nameOf(id){const d=DET[id];if(d&&d.n)return d.n;const p=$('.pp[data-pid="'+id+'"] i');return p?p.childNodes[0].textContent.trim():id}
@@ -626,7 +686,7 @@ function fixEmpty(cell){
 }
 function setBadge(chip,wk){const i=chip.querySelector(':scope>div>i');if(!i)return;$$(':scope>u.w1,:scope>u.w2',i).forEach(u=>u.remove());if(wk)i.insertAdjacentHTML('beforeend','<u class="'+wk+'">'+BADGE[wk]+'</u>')}
 function badgeOf(id){for(const p of gridChips(id)){const u=p.querySelector('i>u.w1,i>u.w2');if(u)return u.classList.contains('w2')?'w2':'w1'}return ''}
-function baseChips(id){return gridChips(id).filter(p=>{const c=p.parentElement;const k=c.dataset.col||c.dataset.sv;return k==='cd'||k==='ce'||k==='cf'||k==='d'||k==='n'})}
+function baseChips(id){return gridChips(id).filter(p=>{const c=p.parentElement;const k=c.dataset.col||c.dataset.sv;return k==='cd'||k==='ce'||k==='cf'||k==='cm'||k==='d'||k==='n'})}
 function supChips(id){return gridChips(id).filter(p=>{const c=p.parentElement;const k=c.dataset.col||c.dataset.sv;return k==='c1'||k==='c2'||k==='w'})}
 function removeSupport(id){supChips(id).forEach(p=>{const c=p.parentElement;p.remove();fixEmpty(c)});baseChips(id).forEach(p=>setBadge(p,''))}
 function skillsHTML(sk){return (sk||[]).map(([n,c])=>'<u class="sk" style="background:'+esc(c||'#374151')+'">'+esc(n)+'</u>').join('')}
@@ -636,7 +696,72 @@ function el(h){const t=document.createElement('template');t.innerHTML=h.trim();r
 
 /* ---------- تطبيق عملية واحدة ---------- */
 const touched=new Set();
+function applyJan(op){
+  try{
+    const id=String(op.id||(op.p&&op.p.id)||'');
+    if(op.t==='sl'){
+      const st=String(op.st||''),col=String(op.col||'');if(!JAN_COLS.includes(col)||!st)return;
+      touched.add(id);
+      const on=op.on!==0&&op.on!==false;
+      if(on){
+        const other=JAN_PAIR[col];
+        $$('#mx td.'+other+' .pp[data-pid="'+id+'"]').forEach(p=>{const c=p.parentElement;p.remove();fixEmpty(c)});
+        $$('#mx td.'+col+' .pp[data-pid="'+id+'"]').forEach(p=>{if((p.parentElement.dataset.st||'')!==st){const c=p.parentElement;p.remove();fixEmpty(c)}});
+        placeJanSlot(id,st,col);
+      }else{
+        $$('#mx td.'+col+' .pp[data-pid="'+id+'"]').forEach(p=>{const c=p.parentElement;p.remove();fixEmpty(c)});
+        if(!assignedIds().has(id))backToPool(id);
+      }
+      return;
+    }
+    if(op.t==='mv'){
+      const to=cellOf(op.to);if(!to)return;
+      touched.add(id);
+      if(isPool(op.to)){
+        gridChips(id).forEach(p=>{const c=p.parentElement;p.remove();if(c&&c.dataset)fixEmpty(c)});
+        backToPool(id);return;
+      }
+      const tk=colOf(op.to),st=String(op.to).split('|')[0];
+      if(JAN_COLS.includes(tk)){applyJan({t:'sl',id,st,col:tk,on:1});return}
+      return;
+    }
+    if(op.t==='rm'){
+      touched.add(id);
+      if(op.from==='*'){gridChips(id).forEach(p=>{const c=p.parentElement;p.remove();if(c&&c.dataset)fixEmpty(c)});backToPool(id);return}
+      const from=cellOf(op.from);if(!from)return;
+      const chip=isPool(op.from)?poolChips(id)[0]:chipIn(from,id);if(!chip)return;
+      chip.remove();fixEmpty(from);
+      if(!assignedIds().has(id))backToPool(id);
+      return;
+    }
+    if(op.t==='add'){
+      const p=op.p||{};if(!p.id||!p.n)return;const to=cellOf(op.to);if(!to)return;
+      touched.add(id);
+      if(!DET[id])DET[id]={n:p.n,r:[['الكود',ar(p.id)],['القسم','الدهان'],['المحطة',''],['الوظيفة',p.job||''],['تاريخ التعيين',p.hd?ar(p.hd):''],['الوردية',''],['المواصلات',p.tr||''],['المدير المباشر','م. محمد عبد الرحمن سيف الدين']],c:'',nw:1};
+      if(!JAN.added.find(x=>String(x.id)===String(p.id)))JAN.added.push(p);
+      const col=colOf(op.to),st=String(op.to).split('|')[0];
+      if(JAN_COLS.includes(col))applyJan({t:'sl',id:String(p.id),st,col,on:1});
+      else if(!assignedIds().has(String(p.id)))insertChip(to,el(chipHTML(p)));
+      poolChips(id).forEach(x=>x.remove());
+      return;
+    }
+    if(op.t==='sk'){
+      touched.add(id);
+      paintChips(id).forEach(p=>{let s=p.querySelector(':scope>div>.sks');const lv=s?$$('.sk.lv',s).map(x=>x.outerHTML).join(''):'';const h=lv+skillsHTML(op.sk);
+        if(!h){if(s)s.remove();return}
+        if(!s){s=el('<span class="sks"></span>');p.querySelector(':scope>div').appendChild(s)}s.innerHTML=h});
+      return;
+    }
+    if(op.t==='tr'){
+      touched.add(id);
+      paintChips(id).forEach(p=>{const em=p.querySelector(':scope>div>em');if(em){const code=em.textContent.split('|')[0].trim();em.textContent=code+' | '+(op.tr||'—')}});
+      const d=DET[id];if(d){const r=d.r.find(x=>x[0]==='المواصلات');if(r)r[1]=op.tr||'';else d.r.push(['المواصلات',op.tr||''])}
+      return;
+    }
+  }catch(e){console.warn('jan op skipped',op,e)}
+}
 function apply(op){
+  if(MONTH==='jan'){applyJan(op);return}
   try{
     const id=String(op.id||(op.p&&op.p.id)||'');
     if(op.t==='mv'){
@@ -729,7 +854,49 @@ function lineOf(p){const em=p.querySelector(':scope>div>em');const t=em?em.textC
 // ترتيب ثابت داخل كل خلية: المهندس ← المشرف ← Team Leader ← الباقي، وداخل كل مستوى بالكود تصاعديًا
 function rankOf(p){if(p.classList.contains('eng'))return 0;if(p.classList.contains('spv')||p.classList.contains('svr')||[...p.querySelectorAll('.sk.lv')].some(u=>/Supervisor/i.test(u.textContent)))return 1;if([...p.querySelectorAll('.sk.lv')].some(u=>/Team Leader/i.test(u.textContent)))return 2;return 3}
 function sortCells(){const cells=$$('td[data-col]',tbody).concat($$(':scope>div',svb));cells.forEach(cell=>{const ps=chips(cell);if(ps.length<2)return;const sorted=ps.slice().sort((a,b)=>rankOf(a)-rankOf(b)||(+a.dataset.pid)-(+b.dataset.pid));if(sorted.every((p,i)=>p===ps[i]))return;const ref=document.createComment('');ps[0].before(ref);sorted.forEach(p=>ref.before(p));ref.remove()})}
+function uniqueAssigned(){const ids=new Set();$$('.pp[data-pid]',tbody).forEach(p=>{if(!p.classList.contains('xn'))ids.add(p.dataset.pid)});$$('.pp[data-pid]',svb).forEach(p=>ids.add(p.dataset.pid));return ids}
+function deriveJan(){
+  sortCells();
+  $$('td',tbody).forEach(td=>{const c=td.dataset.col;if(!c)return;const n=counted(td).length;let b=td.querySelector(':scope>.mh b');if(!b)return;b.textContent=ar(n);b.className=n?'ok':'bad'});
+  $$('tr',tbody).forEach(tr=>{const th=tr.querySelector('th.sn');if(!th)return;const cnt=c=>{const td=tr.querySelector('td.'+c);return td?counted(td).length:0};
+    const spans=th.querySelectorAll('.sct span');
+    if(spans[0])spans[0].textContent='صباحية ١ ('+ar(cnt('cd'))+')';
+    if(spans[1])spans[1].textContent='مسائية ١ ('+ar(cnt('ce'))+')';
+    if(spans[2])spans[2].textContent='صباحية ٢ ('+ar(cnt('cm'))+')';
+    if(spans[3])spans[3].textContent='مسائية ٢ ('+ar(cnt('cf'))+')'});
+  const d=gcount('cd'),n=gcount('ce'),m2=gcount('cm'),n2=gcount('cf');
+  const hd=(sel,txt)=>{const th=$(sel);if(th)th.childNodes[0].textContent=txt};
+  hd('#mx th.hd1','صباحية ١ ('+ar(d)+')');hd('#mx th.hd2','مسائية ١ ('+ar(n)+')');hd('#mx th.hd6','صباحية ٢ ('+ar(m2)+')');hd('#mx th.hd5','مسائية ٢ ('+ar(n2)+')');
+  const uniq=uniqueAssigned();
+  const setK=(sel,val)=>{const b=$(sel);if(b)b.textContent=ar(val)};
+  setK('.kp [data-l="d"]>b',d);setK('.kp [data-l="n"]>b',n);setK('.kp [data-l="m2"]>b',m2);setK('.kp [data-l="n2"]>b',n2);setK('.kp [data-l="u"]>b',uniq.size);
+  setTpl('L-d',listHTML(groupsFor(['cd'])));setTpl('L-n',listHTML(groupsFor(['ce'])));setTpl('L-n2',listHTML(groupsFor(['cf'])));
+  setTpl('L-m2',listHTML(groupsFor(['cm'])));setTpl('L-w1',listHTML(groupsFor(['ce'])));setTpl('L-w2',listHTML(groupsFor(['cf'])));
+  const uniqGroups=groupsFor(['cd','ce','cm','cf']);setTpl('L-u',listHTML(uniqGroups));
+  setTpl('L-a1',listHTML(groupsFor(['ce'])));setTpl('L-a2',listHTML(groupsFor(['cf'])));
+  const ids=new Set([...uniq]);$$('.pp[data-pid]',poolBox()||document.createElement('div')).forEach(p=>ids.add(p.dataset.pid));
+  setText('[data-tab="ps"] small','('+ar(ids.size)+')');
+  const TR={d:[],n:[],w1:[],n2:[],w2:[],m2:[]};
+  const push=(k,p)=>{if(!TR[k].find(x=>x.dataset.pid===p.dataset.pid))TR[k].push(p)};
+  groupsFor(['cd']).forEach(([,ps])=>ps.filter(p=>!p.classList.contains('xn')).forEach(p=>push('d',p)));
+  $$('td.ce',tbody).forEach(td=>counted(td).forEach(p=>push('n',p)));
+  $$('td.cm',tbody).forEach(td=>counted(td).forEach(p=>push('m2',p)));
+  $$('td.cf',tbody).forEach(td=>counted(td).forEach(p=>push('n2',p)));
+  const byLine=k=>{const m={};(TR[k]||[]).forEach(p=>{const l=lineOf(p)||'—';(m[l]=m[l]||[]).push(p)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ar'))};
+  const TL={};['d','n','n2','m2'].forEach(k=>TL[k]=byLine(k));
+  const TN={d:'td',n:'tn',n2:'tn2'};
+  Object.keys(TN).forEach(k=>{const b=$('.trc[data-l="'+TN[k]+'"] b');if(b)b.innerHTML=ar(TR[k].length)+' <em>فرد في</em> '+ar(TL[k].length)+' <em>محطة</em>'});
+  const allIds=new Set();
+  JAN.people.forEach(p=>allIds.add(p.id));JAN.added.forEach(p=>allIds.add(String(p.id)));
+  allIds.forEach(id=>{const d=DET[id];if(!d)return;const set=(k,v)=>{const r=d.r.find(x=>x[0]===k);if(r)r[1]=v;else d.r.splice(Math.min(2,d.r.length),0,[k,v])};
+    const base=baseChips(id).find(p=>p.parentElement.dataset.col)||null;
+    if(base){const td=base.parentElement;set('المحطة',esc(td.dataset.st)+(td.dataset.en?' <small dir="ltr">'+esc(td.dataset.en)+'</small>':''));set('الوردية',janShiftText(id))}
+    else set('الوردية','غير موزع على الورديات حاليًا')});
+  if(window.__bal)try{window.__bal()}catch(e){}
+  if(window.__nw)try{window.__nw()}catch(e){}
+}
 function derive(){
+  if(MONTH==='jan'){deriveJan();return}
   sortCells();
   // رؤوس الخلايا
   $$('td',tbody).forEach(td=>{const c=td.dataset.col;if(!c)return;const n=counted(td).length;let b=td.querySelector(':scope>.mh b');
@@ -800,11 +967,21 @@ const JAN={grid:'',sv:'',people:[],added:[]};
 function monthOps(){return MONTH==='jan'?JAN_OPS:DEC_OPS}
 function monthAt(){return MONTH==='jan'?JAN_AT:DEC_AT}
 function setMonthOps(ops,at){if(MONTH==='jan'){JAN_OPS=ops;JAN_AT=at||''}else{DEC_OPS=ops;DEC_AT=at||''}OPS=monthOps();AT=monthAt()}
-function paintMonthChrome(){$$('#mtabs .mtb').forEach(b=>b.classList.toggle('on',b.dataset.month===MONTH));const h=$('#mhint');if(h)h.textContent=MONTH==='jan'?'يناير ٢٠٢٧ توزيعة جديدة. وزّع الأفراد من «غير موزّعين» أو أضف فرد جديد للمسائية. ديسمبر ٢٠٢٦ محفوظ زي ما هو.':'ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.';const pool=$('#pool');if(pool)pool.hidden=MONTH!=='jan'}
+function openShiftList(el){const t=document.getElementById('L-'+el.dataset.l);if(!t)return;const ov=$('#ov');if(!ov)return;const mb=ov.querySelector('.mb'),h=ov.querySelector('h3');h.textContent=el.dataset.t||'';mb.innerHTML='';mb.append(t.content.cloneNode(true));ov.hidden=false;document.body.style.overflow='hidden'}
+function bindShiftLists(){$$('#tab-ps .kp [data-l]').forEach(el=>{if(el.dataset.bound==='1')return;el.dataset.bound='1';el.addEventListener('click',ev=>{ev.stopPropagation();openShiftList(el)});el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openShiftList(el)}})})}
+function paintMonthChrome(){$$('#mtabs .mtb').forEach(b=>b.classList.toggle('on',b.dataset.month===MONTH));const h=$('#mhint');if(h)h.textContent=MONTH==='jan'?'يناير ٢٠٢٧: كل فرد له صباحية ١ ومسائية ١ وصباحية ٢ ومسائية ٢. التبديلتين مستقلتين. تبديل الورديات كل أسبوعين. ديسمبر ٢٠٢٦ محفوظ زي ما هو.':'ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.';const pool=$('#pool');if(pool)pool.hidden=MONTH!=='jan';document.body.classList.toggle('jan-on',MONTH==='jan');
+  const thead=$('#mx table.mx thead');if(thead)thead.innerHTML=MONTH==='jan'?janHeadHTML():BASE.head;
+  const kp=$('#tab-ps .kp');if(kp){if(MONTH==='jan')kp.innerHTML='<div class="k d" data-l="d" data-t="صباحية ١" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>صباحية ١</span><small>التبديلة ١ · ٣ – ١٤ يناير ٢٠٢٧</small></div><div class="k e" data-l="n" data-t="مسائية ١" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>مسائية ١</span><small>التبديلة ١ · ٣ – ١٤ يناير ٢٠٢٧</small></div><div class="k d" data-l="m2" data-t="صباحية ٢" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>صباحية ٢</span><small>التبديلة ٢ · ١٧ – ٢٨ يناير ٢٠٢٧</small></div><div class="k e" data-l="n2" data-t="مسائية ٢" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>مسائية ٢</span><small>التبديلة ٢ · ١٧ – ٢٨ يناير ٢٠٢٧</small></div><div class="k t" data-l="u" data-t="إجمالي الأفراد" role="button" tabindex="0"><b>٠</b><span>إجمالي الأفراد</span><small>كل فرد مرة واحدة · تبديل الورديات كل أسبوعين</small></div>';else kp.innerHTML=BASE.kp}
+  const blg=$('#blg');if(blg)blg.innerHTML=MONTH==='jan'?'<span class="g0">صباحية ١ · ٣ – ١٤ يناير</span><span class="g1">مسائية ١ · ٣ – ١٤ يناير</span><span class="g2">التبديلة ٢ · ١٧ – ٢٨ يناير</span>':BASE.blg;
+  const jw=$('#janweeks');if(jw)jw.hidden=MONTH!=='jan';
+  bindShiftLists()}
 function render(){
   touched.clear();
   OPS=monthOps();AT=monthAt();
   tbody.innerHTML=BASE.grid;svb.innerHTML=BASE.sv;
+  const thead=$('#mx table.mx thead');if(thead)thead.innerHTML=BASE.head;
+  const kp=$('#tab-ps .kp');if(kp)kp.innerHTML=BASE.kp;
+  const blg=$('#blg');if(blg)blg.innerHTML=BASE.blg;
   Object.keys(DET).forEach(k=>delete DET[k]);Object.assign(DET,JSON.parse(JSON.stringify(BASE.det)));
   const allg=$('#tab-all .allg');if(allg)allg.innerHTML=BASE.all;
   tagCells();
@@ -830,10 +1007,11 @@ function render(){
     const pool=$('#pool');if(pool)pool.hidden=true;const box=poolBox();if(box)box.innerHTML='';
   }
   paintMonthChrome();
+  if(MONTH==='jan')tagCells();
   syncJanBar();
   derive();
   if(ED.on)decorate();
-  const st=$('#e-st');if(st){st.textContent=OPS.length?((MONTH==='jan'?'يناير':'ديسمبر')+' · التوزيع محدّث · آخر تعديل '+fmt(AT||OPS[OPS.length-1].at)):(MONTH==='jan'?'يناير ٢٠٢٧ · لسه مفيش توزيع':'');}
+  const st=$('#e-st');if(st){st.textContent=OPS.length?((MONTH==='jan'?'يناير':'ديسمبر')+' · التوزيع محدّث · آخر تعديل '+fmt(AT||OPS[OPS.length-1].at)):(MONTH==='jan'?'يناير ٢٠٢٧ · التوزيعة الأساسية':'');}
 }
 function fmt(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';try{return ar(d.toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))}catch(e){return ar(d.toISOString().slice(0,16).replace('T',' '))}}
 try{const c=JSON.parse(localStorage.getItem('sh_ops')||'null');if(c&&Array.isArray(c.ops)){DEC_OPS=c.ops;DEC_AT=c.at||''}}catch(e){}
@@ -929,6 +1107,7 @@ $('#e-undo').onclick=async()=>{const cur=monthOps();if(!cur.length){msg('مفي�
   }catch(e){msg('ما اتعملش تراجع: '+e.message,1)}};
 
 function describe(op){const n=op.t==='add'?(op.p&&op.p.n)||'':nameOf(String(op.id));
+  if(op.t==='sl')return (op.on===0||op.on===false?'إلغاء ':'توزيع ')+n+' · «'+(op.st||'')+' – '+colLabel(op.col)+'»';
   if(op.t==='mv')return 'نقل '+n+' من «'+keyName(op.from)+'» إلى «'+keyName(op.to)+'»';
   if(op.t==='rm')return op.from==='*'?'إزالة '+n+' من كل الورديات':'إزالة '+n+' من «'+keyName(op.from)+'»';
   if(op.t==='add')return 'إضافة '+n+' ('+ar(op.p.id)+') إلى «'+keyName(op.to)+'»';
@@ -946,11 +1125,11 @@ function decorate(){
   $$(':scope>div',svb).forEach(c=>{if(c.querySelector(':scope>.e-dz'))return;if(c.dataset.sv==='w')c.insertAdjacentHTML('beforeend','<div class="e-dz edc" data-wk="w1">أفلت هنا · التبديلة ١</div><div class="e-dz edc" data-wk="w2">أفلت هنا · التبديلة ٢</div>');else c.insertAdjacentHTML('beforeend','<div class="e-dz edc">أفلت هنا</div>')});
   const pool=$('#pool');if(pool&&MONTH==='jan'&&!pool.querySelector(':scope>.e-dz'))pool.insertAdjacentHTML('beforeend','<div class="e-dz edc">أفلت هنا لإرجاع الفرد لغير الموزّعين</div>');
   if(MONTH==='jan'){
-    $$('#poolg .pp[data-pid]').forEach(p=>{if(p.querySelector(':scope>.e-qa'))return;p.insertAdjacentHTML('beforeend','<div class="e-qa"><button type="button" class="eve" data-qa="ce">مسائية ١</button><button type="button" class="eve" data-qa="cf">مسائية ٢</button><button type="button" data-qa="cd">صباحية</button></div>')});
-    $$('#mx td.cd .pp[data-pid]').forEach(p=>{if(p.querySelector(':scope>.e-qa'))return;p.insertAdjacentHTML('beforeend','<div class="e-qa" style="grid-template-columns:1fr 1fr"><button type="button" class="sup" data-qa="c1">سهرة ١</button><button type="button" class="sup" data-qa="c2">سهرة ٢</button></div>')});
+    const qaHTML=id=>{const on=c=>janHas(id,c)?' on':'';return '<div class="e-qa"><button type="button" class="'+on('cd').trim()+'" data-qa="cd">صباحية ١</button><button type="button" class="eve'+on('ce')+'" data-qa="ce">مسائية ١</button><button type="button" class="m2'+on('cm')+'" data-qa="cm">صباحية ٢</button><button type="button" class="e2'+on('cf')+'" data-qa="cf">مسائية ٢</button></div>'};
+    $$('#poolg .pp[data-pid],#mx td .pp[data-pid]').forEach(p=>{if(p.querySelector(':scope>.e-qa'))return;p.insertAdjacentHTML('beforeend',qaHTML(p.dataset.pid))});
   }
 }
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.e-qa [data-qa]');if(!b||!ED.on||MONTH!=='jan')return;e.preventDefault();e.stopPropagation();const p=b.closest('.pp');if(!p)return;const id=p.dataset.pid;const qa=b.dataset.qa;const cell=p.parentElement;if(cell&&cell.id==='poolg'){const st=(JAN.people.find(x=>x.id===id)||{}).st||(stations()[0]&&stations()[0][0]);if(!st){msg('اختار المحطة من ✎',1);return}doMove(id,'pool|u',st+'|'+qa);return}if(qa==='c1'||qa==='c2'){const st=cell&&cell.dataset.st;if(!st)return;doMove(id,st+'|cd',st+'|'+qa)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.e-qa [data-qa]');if(!b||!ED.on||MONTH!=='jan')return;e.preventDefault();e.stopPropagation();const p=b.closest('.pp');if(!p)return;const id=p.dataset.pid;const qa=b.dataset.qa;if(!JAN_COLS.includes(qa))return;const cell=p.parentElement;const home=(JAN.people.find(x=>x.id===id)||{}).st;const st=(cell&&cell.dataset.st)||home||(baseChips(id)[0]&&baseChips(id)[0].parentElement.dataset.st)||(stations()[0]&&stations()[0][0]);if(!st){msg('اختار المحطة من ✎',1);return}send({t:'sl',id,st,col:qa,on:janHas(id,qa)?0:1})},true);
 let DRAG=null;
 document.addEventListener('dragstart',e=>{if(!ED.on)return;const p=e.target.closest&&e.target.closest('.pp[data-pid]');if(!p||!(tbody.contains(p)||svb.contains(p)||(poolBox()&&poolBox().contains(p))))return;const cell=p.parentElement;const wk=cell.dataset.sv==='w'?(p.querySelector('i>u.w2')?'w2':'w1'):'';DRAG={id:p.dataset.pid,from:cell.id==='poolg'||cell.dataset.col==='u'?'pool|u':cell.dataset.sv?'sv|'+(cell.dataset.sv==='w'?wk:cell.dataset.sv):keyOf(cell)};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',DRAG.id)}catch(x){}p.classList.add('e-drag')});
 document.addEventListener('dragend',e=>{$$('.e-drag').forEach(x=>x.classList.remove('e-drag'));$$('.e-over').forEach(x=>x.classList.remove('e-over'));DRAG=null});
@@ -959,6 +1138,12 @@ document.addEventListener('dragover',e=>{if(!ED.on||!DRAG)return;const t=targetO
 document.addEventListener('drop',e=>{if(!ED.on||!DRAG)return;const t=targetOf(e);if(!t)return;e.preventDefault();const d=DRAG;DRAG=null;$$('.e-over').forEach(x=>x.classList.remove('e-over'));doMove(d.id,d.from,t)});
 function doMove(id,from,to){
   if(from===to){return}
+  if(MONTH==='jan'){
+    if(isPool(to)){send({t:'mv',id,from,to});return}
+    const tk=colOf(to),st=String(to).split('|')[0];
+    if(JAN_COLS.includes(tk)){send({t:'sl',id,st,col:tk,on:1});return}
+    send({t:'mv',id,from,to});return;
+  }
   const fk=colOf(from),tk=colOf(to);
   if(isPool(to)){send({t:'mv',id,from,to});return}
   if(isPool(from)&&SUP(tk)){msg('سهرة الدعم بتتضاف بعد ما الفرد يبقى في الصباحية',1);return}
@@ -976,7 +1161,7 @@ function stationOptions(sel){return stations().map(([st])=>'<option'+(st===sel?'
 function chipMenu(id,from){
   const n=nameOf(id);const [st0]=from.split('|');
   modal(n+' · '+ar(id),
-   '<div class="e-sec"><b>نقل إلى</b><div class="e-row"><select id="e-mv-st">'+(MONTH==='jan'?'<option value="pool">غير موزّعين</option>':'')+'<option value="sv">الإشراف</option>'+stationOptions(isSv(from)||isPool(from)?'':st0)+'</select><select id="e-mv-c">'+Object.keys(COLN).map(c=>'<option value="'+c+'">'+COLN[c]+'</option>').join('')+'</select><button type="button" id="e-mv-ok" class="p">نقل</button></div><small>من الموبايل استخدم ✎: انقل للمسائية التبديلة ١ أو ٢، أو حط الفرد في الصباحية وبعدين انقله لسهرة الدعم.</small></div>'+
+   (MONTH==='jan'?'<div class="e-sec"><b>خانات يناير</b><div class="e-qa" id="e-jan-qa"><button type="button" data-qa="cd">صباحية ١</button><button type="button" class="eve" data-qa="ce">مسائية ١</button><button type="button" class="m2" data-qa="cm">صباحية ٢</button><button type="button" class="e2" data-qa="cf">مسائية ٢</button></div><div class="e-row"><select id="e-mv-st"><option value="pool">غير موزّعين</option>'+stationOptions(isPool(from)?'':st0)+'</select></div><small>كل خانة مستقلة: صباحية ١ أو مسائية ١ للتبديلة ١، وصباحية ٢ أو مسائية ٢ للتبديلة ٢. اختيار خانة مش بيمسح التبديلة التانية.</small></div>':'<div class="e-sec"><b>نقل إلى</b><div class="e-row"><select id="e-mv-st"><option value="sv">الإشراف</option>'+stationOptions(isSv(from)||isPool(from)?'':st0)+'</select><select id="e-mv-c">'+Object.keys(COLN).map(c=>'<option value="'+c+'">'+COLN[c]+'</option>').join('')+'</select><button type="button" id="e-mv-ok" class="p">نقل</button></div><small>من الموبايل استخدم ✎: انقل للمسائية التبديلة ١ أو ٢، أو حط الفرد في الصباحية وبعدين انقله لسهرة الدعم.</small></div>')+
    '<div class="e-sec"><b>المهارات</b><div id="e-sk" class="e-sk"></div><div class="e-row"><input id="e-sk-n" placeholder="مهارة جديدة"><select id="e-sk-c">'+PAL.map(c=>'<option value="'+c+'" style="background:'+c+';color:#fff">'+c+'</option>').join('')+'</select><button type="button" id="e-sk-add">إضافة</button><button type="button" id="e-sk-ok" class="p">حفظ المهارات</button></div></div>'+
    '<div class="e-sec"><b>المواصلات</b><div class="e-row"><input id="e-tr" list="e-trl" value="'+esc(lineOf(gridChips(id)[0]||$('.pp[data-pid="'+id+'"]')||el('<div><div><em>|</em></div></div>')))+'"><datalist id="e-trl">'+lineBank().map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist><button type="button" id="e-tr-ok" class="p">حفظ</button></div></div>'+
    '<div class="e-sec e-dng"><button type="button" id="e-rm1">إزالة من «'+esc(keyName(from))+'»</button><button type="button" id="e-rmall">إزالة من كل الورديات</button></div>');
@@ -987,36 +1172,30 @@ function chipMenu(id,from){
   $('#e-sk-add').onclick=()=>{const v=$('#e-sk-n').value.trim();if(!v)return;bank.set(v,$('#e-sk-c').value);cur.set(v,$('#e-sk-c').value);$('#e-sk-n').value='';drawSk()};
   $('#e-sk-ok').onclick=()=>{const sk=$$('#e-sk input:checked').map(i=>[i.value,i.dataset.c]);closeM();send({t:'sk',id,sk})};
   $('#e-tr-ok').onclick=()=>{const tr=$('#e-tr').value.trim();closeM();send({t:'tr',id,tr})};
-  const mvSel=$('#e-mv-st'),mvC=$('#e-mv-c');const syncC=()=>{if(mvSel.value==='pool'){mvC.innerHTML='<option value="u">غير موزّعين</option>';return}if(mvSel.value==='sv'){mvC.innerHTML=Object.keys(SVN).map(k=>'<option value="'+k+'">'+SVN[k].replace('الإشراف – ','')+'</option>').join('')}else{mvC.innerHTML=Object.keys(COLN).map(c=>'<option value="'+c+'">'+COLN[c]+'</option>').join('')}};mvSel.onchange=syncC;syncC();
-  if(isPool(from)){mvSel.value=stations()[0]?stations()[0][0]:'sv';syncC();mvC.value='ce'}
-  else if(!isSv(from)){mvC.value=colOf(from)}else{mvC.value=colOf(from)}
-  $('#e-mv-ok').onclick=()=>{const to=mvSel.value==='pool'?'pool|u':(mvSel.value==='sv'?'sv':mvSel.value)+'|'+mvC.value;closeM();doMove(id,from,to)};
+  if(MONTH==='jan'){
+    const mvSel=$('#e-mv-st');if(isPool(from)&&stations()[0])mvSel.value=(JAN.people.find(x=>x.id===String(id))||{}).st||stations()[0][0];
+    $$('#e-jan-qa [data-qa]').forEach(b=>{if(janHas(id,b.dataset.qa))b.classList.add('on');b.onclick=()=>{const st=mvSel.value==='pool'?'':mvSel.value;if(mvSel.value==='pool'){closeM();send({t:'mv',id,from,to:'pool|u'});return}if(!st){return}closeM();send({t:'sl',id,st,col:b.dataset.qa,on:janHas(id,b.dataset.qa)?0:1})}});
+  }else{
+    const mvSel=$('#e-mv-st'),mvC=$('#e-mv-c');const syncC=()=>{if(mvSel.value==='pool'){mvC.innerHTML='<option value="u">غير موزّعين</option>';return}if(mvSel.value==='sv'){mvC.innerHTML=Object.keys(SVN).map(k=>'<option value="'+k+'">'+SVN[k].replace('الإشراف – ','')+'</option>').join('')}else{mvC.innerHTML=Object.keys(COLN).map(c=>'<option value="'+c+'">'+COLN[c]+'</option>').join('')}};mvSel.onchange=syncC;syncC();
+    if(isPool(from)){mvSel.value=stations()[0]?stations()[0][0]:'sv';syncC();mvC.value='ce'}
+    else if(!isSv(from)){mvC.value=colOf(from)}else{mvC.value=colOf(from)}
+    $('#e-mv-ok').onclick=()=>{const to=mvSel.value==='pool'?'pool|u':(mvSel.value==='sv'?'sv':mvSel.value)+'|'+mvC.value;closeM();doMove(id,from,to)};
+  }
   $('#e-rm1').onclick=()=>{if(!confirm('إزالة '+n+' من «'+keyName(from)+'»؟'))return;closeM();send({t:'rm',id,from})};
   $('#e-rmall').onclick=()=>{if(!confirm('إزالة '+n+' من كل الورديات والإشراف؟ (بيفضل في تاب «الكل»)'))return;closeM();send({t:'rm',id,from:'*'})};
 }
 function normSearch(s){return en(String(s||'')).replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim()}
 function paintSearchIndex(){const out=[],seen=new Set();const add=(id,n,st)=>{id=String(id||'');if(!id||seen.has(id))return;seen.add(id);out.push({id,n:n||nameOf(id),st:st||''})};JAN.people.forEach(p=>add(p.id,nameOf(p.id),p.st));JAN.added.forEach(p=>add(p.id,p.n,''));return out}
-function janPlaceOf(id){if(poolChips(id).length||(JAN.people.find(x=>x.id===String(id))&&!assignedIds().has(String(id))))return 'غير موزّع';const td=$$('#mx td .pp[data-pid="'+id+'"]').map(p=>p.closest('td')).find(Boolean);if(td)return (td.dataset.st||'')+' – '+(COLN[td.dataset.col]||'');const sv=$$('#sv .pp[data-pid="'+id+'"]')[0];if(sv)return 'الإشراف';return 'غير موزّع'}
+function janPlaceOf(id){if(poolChips(id).length||(JAN.people.find(x=>x.id===String(id))&&!assignedIds().has(String(id))))return 'غير موزّع';const slots=janSlots(id);if(slots.length){const td=$$('#mx td .pp[data-pid="'+id+'"]').map(p=>p.closest('td')).find(Boolean);return ((td&&td.dataset.st)||'')+' – '+janShiftText(id)}const sv=$$('#sv .pp[data-pid="'+id+'"]')[0];if(sv)return 'الإشراف';return 'غير موزّع'}
 function janFromOf(id){if(poolChips(id).length)return 'pool|u';const base=baseChips(id).find(p=>p.closest('#mx td'));if(base)return keyOf(base.closest('td'));const sv=$$('#sv .svb .pp[data-pid="'+id+'"]')[0];if(sv){const cell=sv.parentElement;const wk=cell.dataset.sv==='w'?(sv.querySelector('i>u.w2')?'w2':'w1'):cell.dataset.sv;return 'sv|'+wk}if(JAN.people.find(x=>x.id===String(id))&&!assignedIds().has(String(id)))return 'pool|u';return ''}
 async function assignJanPerson(id,st,col){
   const from=janFromOf(id);if(!from){msg('الشخص مش موجود في أفراد الدهان',1);return}
-  if(col==='c1'||col==='c2'){
-    const morning=$('#mx td.cd .pp[data-pid="'+id+'"]')||$('#sv .svb>div[data-sv="d"] .pp[data-pid="'+id+'"]');
-    if(!morning){
-      if(assignedIds().has(String(id))&&from!=='pool|u'){msg('سهرة الدعم بتتضاف للي في الصباحية — انقله للصباحية الأول',1);return}
-      await send({t:'mv',id,from,to:st+'|cd'});
-    }
-    const src=$('#mx td.cd .pp[data-pid="'+id+'"]')?st+'|cd':($('#sv .svb>div[data-sv="d"] .pp[data-pid="'+id+'"]')?'sv|d':'');
-    if(!src){msg('ما اتحطش في الصباحية، فسهرة الدعم ما اتضافتش',1);return}
-    await send({t:'mv',id,from:src,to:src==='sv|d'?'sv|'+(col==='c1'?'w1':'w2'):st+'|'+col});
-    return;
-  }
-  if(from==='pool|u'){await send({t:'mv',id,from,to:st+'|'+col});return}
-  doMove(id,from,st+'|'+col);
+  if(!JAN_COLS.includes(col)){msg('اختار صباحية ١ أو مسائية ١ أو صباحية ٢ أو مسائية ٢',1);return}
+  await send({t:'sl',id,st,col,on:1});
 }
 $('#e-add').onclick=()=>{
   const jan=MONTH==='jan';
-  modal(jan?'إضافة فرد — يناير':'إضافة فرد جديد','<div class="e-sec">'+(jan?'<label>الاسم أو الكود<input id="a-n" autocomplete="off" placeholder="اكتب الاسم أو الكود"></label><div id="a-hits" class="a-hits"></div><div id="a-pick" class="a-hitnote">اكتب جزء من الاسم أو الكود، وهيظهر أفراد الدهان المطابقين.</div>':'')+'<div class="e-row"><label>الكود<input id="a-id" dir="ltr" inputmode="numeric"></label>'+(jan?'':'<label>الاسم<input id="a-n"></label>')+'</div><div class="e-row"><label>المواصلات<input id="a-tr" list="e-trl"></label><datalist id="e-trl">'+lineBank().map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist><label>تاريخ التعيين <small>يوم/شهر/سنة</small><input id="a-hd" dir="ltr" placeholder="17/12/2026"></label><label>الوظيفة <small>(اختياري)</small><input id="a-job" dir="ltr"></label></div><div class="e-row"><label>المحطة<select id="a-st">'+stationOptions('')+'</select></label><label>الوردية<select id="a-c"><option value="cd">الصباحية</option><option value="ce"'+(jan?' selected':'')+'>المسائية التبديلة ١</option><option value="cf">المسائية التبديلة ٢</option>'+(jan?'<option value="c1">سهرة الدعم التبديلة ١</option><option value="c2">سهرة الدعم التبديلة ٢</option>':'')+'</select></label></div><b>المهارات</b><div id="e-sk" class="e-sk"></div><div class="e-row"><input id="e-sk-n" placeholder="مهارة جديدة"><select id="e-sk-c">'+PAL.map(c=>'<option value="'+c+'" style="background:'+c+';color:#fff">'+c+'</option>').join('')+'</select><button type="button" id="e-sk-add">إضافة</button></div><div class="e-err" id="e-err"></div><div class="e-act"><button type="button" id="a-ok" class="p">'+(jan?'إضافة / توزيع':'إضافة')+'</button><button type="button" id="a-cn">إلغاء</button></div><small>'+(jan?'اختار فرد من نتيجة البحث، وبعدين حدّد المسائية أو سهرة الدعم. لو الاسم جديد كمّل باقي البيانات.':'الصورة: لو فيه صورة باسم الكود (f/الكود.jpg) هتظهر لوحدها بعد رفعها.')+'</small></div>');
+  modal(jan?'إضافة فرد — يناير':'إضافة فرد جديد','<div class="e-sec">'+(jan?'<label>الاسم أو الكود<input id="a-n" autocomplete="off" placeholder="اكتب الاسم أو الكود"></label><div id="a-hits" class="a-hits"></div><div id="a-pick" class="a-hitnote">اكتب جزء من الاسم أو الكود، وهيظهر أفراد الدهان المطابقين.</div>':'')+'<div class="e-row"><label>الكود<input id="a-id" dir="ltr" inputmode="numeric"></label>'+(jan?'':'<label>الاسم<input id="a-n"></label>')+'</div><div class="e-row"><label>المواصلات<input id="a-tr" list="e-trl"></label><datalist id="e-trl">'+lineBank().map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist><label>تاريخ التعيين <small>يوم/شهر/سنة</small><input id="a-hd" dir="ltr" placeholder="17/12/2026"></label><label>الوظيفة <small>(اختياري)</small><input id="a-job" dir="ltr"></label></div><div class="e-row"><label>المحطة<select id="a-st">'+stationOptions('')+'</select></label><label>الوردية<select id="a-c">'+(jan?'<option value="cd">صباحية ١</option><option value="ce" selected>مسائية ١</option><option value="cm">صباحية ٢</option><option value="cf">مسائية ٢</option>':'<option value="cd">الصباحية</option><option value="ce">المسائية التبديلة ١</option><option value="cf">المسائية التبديلة ٢</option>')+'</select></label></div><b>المهارات</b><div id="e-sk" class="e-sk"></div><div class="e-row"><input id="e-sk-n" placeholder="مهارة جديدة"><select id="e-sk-c">'+PAL.map(c=>'<option value="'+c+'" style="background:'+c+';color:#fff">'+c+'</option>').join('')+'</select><button type="button" id="e-sk-add">إضافة</button></div><div class="e-err" id="e-err"></div><div class="e-act"><button type="button" id="a-ok" class="p">'+(jan?'إضافة / توزيع':'إضافة')+'</button><button type="button" id="a-cn">إلغاء</button></div><small>'+(jan?'اختار فرد من نتيجة البحث، وبعدين حدّد صباحية ١ أو مسائية ١ أو صباحية ٢ أو مسائية ٢. اختيار خانة مش بيمسح التبديلة التانية. لو الاسم جديد كمّل باقي البيانات.':'الصورة: لو فيه صورة باسم الكود (f/الكود.jpg) هتظهر لوحدها بعد رفعها.')+'</small></div>');
   let picked='';
   const drawHits=()=>{
     if(!jan)return;
@@ -1044,7 +1223,7 @@ $('#e-add').onclick=()=>{
     if(!n){er.textContent='اكتب الاسم';return}
     if((MONTH!=='jan'&&(DET[id]||$('.pp[data-pid="'+id+'"]')))||(MONTH==='jan'&&(JAN.added.find(x=>String(x.id)===id)||assignedIds().has(id)||JAN.people.find(x=>x.id===id)))){er.textContent='الكود '+ar(id)+' موجود بالفعل ('+nameOf(id)+')';return}
     if(hd&&!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(hd)){er.textContent='التاريخ بالشكل يوم/شهر/سنة';return}
-    if(jan&&(col==='c1'||col==='c2')){er.textContent='سهرة الدعم بتتضاف لفرد موجود في الصباحية';return}
+    if(jan&&!JAN_COLS.includes(col)){er.textContent='اختار صباحية ١ أو مسائية ١ أو صباحية ٢ أو مسائية ٢';return}
     const sk=$$('#e-sk input:checked').map(i=>[i.value,i.dataset.c]);closeM();send({t:'add',p:{id,n,tr,hd,job,sk},to})};
 };
 })();
@@ -1053,7 +1232,7 @@ $('#e-add').onclick=()=>{
 function build(){box.innerHTML="";clone=document.createElement("table");clone.className=tbl.className;var cg=tbl.querySelector("colgroup");if(cg)clone.appendChild(cg.cloneNode(true));clone.appendChild(head.cloneNode(true));box.appendChild(clone);if(!cg){var src=head.querySelectorAll("th"),dst=clone.querySelectorAll("th");src.forEach(function(th,i){dst[i].style.width=th.getBoundingClientRect().width+"px";dst[i].style.minWidth=dst[i].style.width})}clone.style.width=(tbl.getBoundingClientRect().width/zz())+"px";clone.style.minWidth=clone.style.width;clone.style.tableLayout="fixed";clone.style.zoom=zz()!==1?zz():""}
 function upd(){if(wrap.offsetParent===null){box.hidden=true;return}var nav=document.querySelector("nav"),top=0;if(nav){var nr=nav.getBoundingClientRect();if(nr.bottom>0&&nr.top<120)top=nr.bottom}var hr=head.getBoundingClientRect(),tr=tbl.getBoundingClientRect();var show=hr.top<top&&tr.bottom>top+hr.height+40;if(!show){box.hidden=true;return}if(!clone||Math.abs(parseFloat(clone.style.width)-tr.width/zz())>1)build();var wr=wrap.getBoundingClientRect();box.style.top=top+"px";box.style.left=wr.left+"px";box.style.width=wr.width+"px";box.style.height=hr.height+"px";box.hidden=false;box.scrollLeft=wrap.scrollLeft}
 window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",function(){clone=null;upd()});wrap.addEventListener("scroll",function(){if(!box.hidden)box.scrollLeft=wrap.scrollLeft},{passive:true});document.addEventListener("click",function(){setTimeout(function(){clone=null;upd()},80)});new MutationObserver(function(){clone=null}).observe(head,{subtree:true,childList:true,characterData:true});upd()}function fitTj(){var host=document.getElementById('tjhost');var T=host&&host.querySelector('table.tjt');if(!T)return;T.style.zoom='';var w=host.clientWidth,tw=T.offsetWidth;if(!w||!tw)return;var one=T.classList.contains('only1')||T.classList.contains('only2');var z=one?Math.min(w/tw,1):Math.min(w/tw,1.6);if(w<700)z=Math.max(z,0.72);if(Math.abs(z-1)>0.005){T.style.zoom=z;window.__tjZoom=z}else{window.__tjZoom=1}}window.__fitTj=fitTj;fitTj();(function(){var sw=document.getElementById('tjsw'),T=document.querySelector('table.tjt');if(!sw||!T)return;var cols=T.querySelectorAll('colgroup col'),W=[].map.call(cols,function(c){return c.style.width});function setMode(m){T.classList.remove('only1','only2');if(m)T.classList.add('only'+m);cols.forEach(function(c,i){if(c.classList.contains('tjncol'))return;var hide=m===1?i>=8:(m===2?(i>=1&&i<=7):false);c.style.width=hide?'0px':W[i];c.style.display=hide?'none':''});[].slice.call(sw.querySelectorAll('button')).forEach(function(b){b.classList.toggle('on',+b.dataset.sw===m)});try{localStorage.setItem('sh_tjsw',m)}catch(e){}if(window.__fitTj)setTimeout(window.__fitTj,0);if(window.__tjSumRender)window.__tjSumRender()}sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setMode(+b.dataset.sw)});var m=0;try{m=+(localStorage.getItem('sh_tjsw')||0)}catch(e){}if(m)setMode(m);window.__tjSw=setMode})();window.addEventListener('load',function(){setTimeout(fitTj,0);setTimeout(fitTj,500)});window.addEventListener('resize',fitTj);document.addEventListener('click',function(){setTimeout(fitTj,60)});mkFrozen("thf","#mx .mxw");mkFrozen("thf2","#tjhost .mxw");</script>
-<template id="L-plen"></template><template id="L-plsv"></template><template id="L-pldw"></template><template id="L-plqg"></template>
+<template id="L-m2"></template><template id="L-u"></template><template id="L-plen"></template><template id="L-plsv"></template><template id="L-pldw"></template><template id="L-plqg"></template>
 <script>(function(){var T=document.getElementById('tab-pl');if(!T)return;var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})};
 function cl(p){var c=p.cloneNode(true);return c.outerHTML}
 function grp(title,ps){return ps.length?'<div class="lg2"><h4>'+title+' <span>'+ar(ps.length)+'</span></h4>'+ps.map(cl).join('')+'</div>':''}
