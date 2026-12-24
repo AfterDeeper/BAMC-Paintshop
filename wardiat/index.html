@@ -1715,7 +1715,7 @@ function jdPlace(id){id=String(id);const rec=janLiveMap().get(id);if(!rec)return
   $$('td[data-col] .pp[data-pid="'+id+'"]',tbody).forEach(pp=>{compactJanChip(pp);if(!pp.querySelector(':scope>.edc')){pp.draggable=true;pp.insertAdjacentHTML('beforeend','<button type="button" class="edc" title="تعديل">✎</button>')}});
   deriveJanHold()}
 /* شارة غير الموزّعين */
-function jdUnassigned(){const out=[];if(MONTH!=='jan')return out;const map=janLiveMap();map.forEach((rec,id)=>{if(rec.cols.size)return;if(jdRole(id)==='e')return;const st=rec.st||janHomeOf(id);if(!st||st==='pool')return;out.push({id,st})});return out}
+function jdUnassigned(){const out=[];if(MONTH!=='jan')return out;const map=janLiveMap();map.forEach((rec,id)=>{if(rec.cols.size)return;const st=rec.st||janHomeOf(id);if(!st||st==='pool')return;out.push({id,st})});return out}
 function jdBadge(){
   let bd=$('#jdbadge'),pop=$('#jdpop');
   if(!bd){bd=document.createElement('button');bd.type='button';bd.id='jdbadge';bd.innerHTML='غير موزّعين <b>٠</b>';document.body.appendChild(bd);pop=document.createElement('div');pop.id='jdpop';document.body.appendChild(pop);
