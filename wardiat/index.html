@@ -600,24 +600,25 @@ const AR='٠١٢٣٤٥٦٧٨٩',en=t=>String(t||'').replace(/[٠-٩]/g,d=>AR.ind
 const strip=t=>String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const rec=id=>{const d=(window.__DET&&window.__DET[id])||{};const o={};(d.r||[]).forEach(([k,v])=>o[k]=strip(v));o.n=d.n||'';return o};
 const say=t=>{document.getElementById('xlm').textContent=t};
+const isJan=()=>document.body.classList.contains('jan-on'),JT={d:'يناير ٢٠٢٧ – نصف أول صباحي',n:'يناير ٢٠٢٧ – المسائية (النصفين)',w1:'يناير ٢٠٢٧ – نصف ثاني صباحي'};
 const HEAD=['م','الكود','الاسم','المحطة','المهارات','الوظيفة','تاريخ التعيين','المواصلات','الدور','الوظيفة (HR)','الدرجة','رصيد الإجازات'];const VB=t=>{const m=/متبقي ([٠-٩٫.]+)/.exec(t||'');return m?Number(en(m[1]).replace('٫','.')):''};
 const LISTS={d:['L-d','الوردية الصباحية ٧:٠٠ ص – ٣:٣٠ م'],n:['L-n','الوردية المسائية ١٢:٠٠ م – ٨:٣٠ م'],n2:['L-n2',''],w1:['L-w1','سهرة الدعم التبديلة ١ ٣:٣٠ – ٨:٣٠ م'],w2:['L-w2','سهرة الدعم التبديلة ٢ ٣:٣٠ – ٨:٣٠ م']};
 function groups(tid){const t=document.getElementById(tid);if(!t)return [];const out=[];t.content.querySelectorAll('.lg2').forEach(g=>{const h=g.querySelector('h4');const st=h?h.childNodes[0].textContent.trim():'';const ids=[];const ex={};g.querySelectorAll('.pp[data-pid]').forEach(pp=>{const id=pp.dataset.pid;ids.push(id);const sk=[...pp.querySelectorAll('.sk:not(.lv)')].map(x=>x.textContent.trim()).join(' / ');const note=[...pp.querySelectorAll('.nc,.tg,.lv')].map(x=>x.textContent.trim()).filter(x=>/^(مشرف المحطة|مسؤول الخط|مشرف الخط|مشرف|قائد فريق|Team Leader|Supervisor)$/.test(x)).join(' / ');if(sk||note)ex[id]=[sk,note]});out.push({st,ids,ex})});return out}
 const inc=()=>{const c=document.getElementById('xin');return !c||c.checked};
-function supIds(){const o={d:[],n:[],w1:[],w2:[]};document.querySelectorAll('#sv .svb>div').forEach(col=>{const h=(col.querySelector('h3')||{}).textContent||'';col.querySelectorAll('.pp[data-pid]').forEach(pp=>{const id=pp.dataset.pid;let k=null;if(h.includes('الصباحية'))k='d';else if(h.includes('المسائية'))k='n';else if(h.includes('سهرة'))k=pp.querySelector('u.w2')?'w2':pp.querySelector('u.w1')?'w1':null;if(k&&!o[k].includes(id))o[k].push(id)})});return o}
+function supIds(){const o={d:[],n:[],w1:[],w2:[]};if(isJan())return o;document.querySelectorAll('#sv .svb>div').forEach(col=>{const h=(col.querySelector('h3')||{}).textContent||'';col.querySelectorAll('.pp[data-pid]').forEach(pp=>{const id=pp.dataset.pid;let k=null;if(h.includes('الصباحية'))k='d';else if(h.includes('المسائية'))k='n';else if(h.includes('سهرة'))k=pp.querySelector('u.w2')?'w2':pp.querySelector('u.w1')?'w1':null;if(k&&!o[k].includes(id))o[k].push(id)})});return o}
 function sheetGroups(key){let gs=groups(LISTS[key][0]);if(!inc())return gs.filter(g=>g.st!=='Q. Gate');if(key==='n2')return gs;const have=new Set([].concat(...gs.map(g=>g.ids)).concat(key==='n'?[].concat(...groups(LISTS.n2[0]).map(g=>g.ids)):[]));const ids=supIds()[key].filter(id=>!have.has(id));return ids.length?[{st:'الإشراف',ids,ex:{},sup:1}].concat(gs):gs}
 function rows(key,week){return sheetGroups(key).flatMap(g=>g.ids.map(id=>{const r=rec(id);const e=g.ex[id]||['',''];const row=[0];if(week!==undefined)row.push(g.sup?'':week);row.push(/^\d+$/.test(id)?Number(id):'',r.n,g.st,e[0],r['الوظيفة']||'',en(r['تاريخ التعيين']||''),r['المواصلات']||'',e[1],r['الوظيفة (HR)']||'',r['الدرجة']||'',VB(r['رصيد الإجازات ١٦/١٢/٢٠٢٦']));return row}))}
-function table(key){let head=HEAD.slice(),data;if(key==='n'){head=['م','التبديلة'].concat(HEAD.slice(1));data=rows('n','التبديلة ١').concat(rows('n2','التبديلة ٢'))}else data=rows(key);data.forEach((r,i)=>r[0]=i+1);return {title:LISTS[key][1],head,rows:data}}
+function table(key){let head=HEAD.slice(),data;if(key==='n'){head=['م',isJan()?'النصف':'التبديلة'].concat(HEAD.slice(1));data=rows('n',isJan()?'النصف الأول':'التبديلة ١').concat(rows('n2',isJan()?'النصف الثاني':'التبديلة ٢'))}else data=rows(key);data.forEach((r,i)=>r[0]=i+1);return {title:(isJan()&&JT[key])||LISTS[key][1],head,rows:data}}
 const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function toText(tbs){return tbs.map(t=>[t.title,t.head.join('\t')].concat(t.rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))).join('\n')).join('\n\n')}
 function toHTML(tbs){return '<html dir="rtl"><body>'+tbs.map(t=>'<p dir="rtl"><b>'+esc(t.title)+'</b></p><table dir="rtl" border="1" style="border-collapse:collapse;font-family:Arial"><thead><tr>'+t.head.map(h=>'<th style="background:#1F4E79;color:#fff;font-weight:bold;padding:4px 8px">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map((r,i)=>'<tr'+(i%2?' style="background:#EEF4FB"':'')+'>'+r.map(v=>'<td style="padding:3px 8px">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('<br>')+'</body></html>'}
 async function copyTabs(keys){const tbs=keys.map(table);const txt=toText(tbs),html=toHTML(tbs);try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])}else if(navigator.clipboard){await navigator.clipboard.writeText(txt)}else throw 0;const n=tbs.reduce((a,t)=>a+t.rows.length,0);say('اتنسخ الجدول ('+n+' صف) — الصقه في Excel')}catch(e){say('ما قدرتش أنسخ — جرّب تاني أو استخدم «تنزيل Excel»')}}
 document.getElementById('cpx').onclick=()=>{const m=document.getElementById('cpm');m.hidden=!m.hidden};
-document.querySelectorAll('#cpm [data-cp]').forEach(b=>b.onclick=()=>{const k=b.dataset.cp;copyTabs(k==='all'?['d','n','w1','w2']:[k]);document.getElementById('cpm').hidden=true});
+document.querySelectorAll('#cpm [data-cp]').forEach(b=>b.onclick=()=>{const k=b.dataset.cp;copyTabs(k==='all'?(isJan()?['d','n','w1']:['d','n','w1','w2']):[k]);document.getElementById('cpm').hidden=true});
 /* تنزيل Excel: الرابط لازم يبقى قصير — بنبعت المحطات والأكواد بس، والباقي موجود في صفحة التنزيل */
 const b64u=t=>t.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const u2b=u=>{let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return b64u(btoa(b))};
 async function zpay(obj){const u=new TextEncoder().encode(JSON.stringify(obj));if(typeof CompressionStream==='undefined')return 'u'+u2b(u);try{const cs=new CompressionStream('deflate-raw');const w=cs.writable.getWriter();w.write(u);w.close();const buf=new Uint8Array(await new Response(cs.readable).arrayBuffer());return 'z'+u2b(buf)}catch(e){return 'u'+u2b(u)}}
-function payload(){const o={v:1};['d','n','n2','w1','w2'].forEach(k=>{o[k]=groups(LISTS[k][0]).map(g=>[g.st,g.ids.map(i=>+i||i)])});const su=supIds();o.sup={};Object.keys(su).forEach(k=>o.sup[k]=su[k].map(i=>+i||i));o.inc=inc()?1:0;if(window.__edNP)o.np=window.__edNP();return o}
+function payload(){const o={v:1};['d','n','n2','w1','w2'].forEach(k=>{o[k]=groups(LISTS[k][0]).map(g=>[g.st,g.ids.map(i=>+i||i)])});const su=supIds();o.sup={};Object.keys(su).forEach(k=>o.sup[k]=su[k].map(i=>+i||i));if(isJan()){o.w1=[];o.w2=[]}o.inc=inc()?1:0;if(window.__edNP)o.np=window.__edNP();return o}
 document.getElementById('gsx').onclick=async()=>{const B=document.getElementById('gsx');B.disabled=true;say('جاري فتح صفحة التنزيل…');try{const z=await zpay(payload());const a=document.createElement('a');a.href=GSX+'#s='+z;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();say('اتفتحت صفحة التنزيل في تاب جديد — الملف بينزل لوحده')}catch(e){say('حصلت مشكلة')}finally{B.disabled=false}};
 })();</script>
 <script>window.__bal=()=>{
@@ -689,6 +690,13 @@ body.jan-on .jdc.fxd .fxt{background:#1F6FB8}
 body.jan-on .jdc.fxe .fxt{background:#15803D}
 #fxleg{display:none;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;font-weight:800;color:#334155;margin:4px 6px 8px}
 body.jan-on #fxleg{display:flex}
+/* يناير بدون سهرة الدعم */
+body.jan-on .bar.s1,body.jan-on .bar.s2,body.jan-on .bar.e2,body.jan-on .tl>.brk[style*="top:112px"],body.jan-on .tl>.brk[style*="top:80px"],body.jan-on .tl>.brk[style*="top:148px"],body.jan-on .brl span:has(>i.bs),body.jan-on .trc[data-l="tw2"],body.jan-on #trn th.t4,body.jan-on #trn table.tt td:nth-child(6),body.jan-on #trn [data-tr="w2"],body.jan-on #cpm [data-cp="w2"]{display:none!important}
+#svj{display:none}body.jan-on #sv .svb{display:none}body.jan-on #svj{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#svj>div{background:var(--dC);border:2px solid var(--dL);border-radius:12px;padding:8px 10px;counter-reset:pn}#svj>div.pm{background:var(--eC);border-color:var(--eL)}#svj>div.nx{grid-column:1/-1;background:#FFFBEB;border-color:#FCD34D}
+#svj h3{margin:0 0 4px;font-size:15px}#svj h3 small{font-size:12px;color:#5B6B82}#svj .none{color:#94A3B8;font-weight:700;padding:6px}
+@media(max-width:900px){body.jan-on #svj{grid-template-columns:1fr 1fr}}
+body.jan-on .trc[data-l="tw1"],body.jan-on #trn th.t3{background:var(--dB)!important;color:var(--dT)!important}
 #fxleg i{display:inline-block;width:22px;height:13px;border-radius:5px;margin-inline-end:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #9CA3AF}
 th.jdh0{background:#0E2443!important;color:#fff!important}
 </style>
@@ -762,6 +770,9 @@ function ssvStationOf(id){const ssv=$$('th.sn .ssv[data-pid="'+id+'"]',tbody)[0]
 function collectPeople(){const seen=new Map();const rank=p=>{const c=p.parentElement||{};const k=c.dataset.col||c.dataset.sv||'';if(k==='cd'||k==='cm'||k==='d')return 0;if(k==='ce'||k==='cf'||k==='n')return 1;if(p.classList.contains('svr'))return 3;if(k==='c1'||k==='c2'||k==='w')return 4;return 2};const consider=p=>{const id=p.dataset.pid;if(!id)return;const prev=seen.get(id);if(!prev||rank(p)<rank(prev))seen.set(id,p)};$$('.pp[data-pid]',tbody).forEach(consider);$$('.pp[data-pid]',svb).forEach(consider);$$('th.sn .ssv[data-pid]',tbody).forEach(ssv=>{if(!seen.has(ssv.dataset.pid))seen.set(ssv.dataset.pid,chipFromSsv(ssv))});return [...seen.entries()].sort((a,b)=>(+a[0])-(+b[0])).map(([id,p])=>{const c=clean(p);c.classList.remove('svr','xn','sickp','nw');$$('u.w1,u.w2,u.nc',c).forEach(u=>u.remove());const host=p.closest&&p.closest('td');let st=(host&&host.dataset.st)||'';if(!st)st='الإشراف';return {id,html:c.outerHTML,st}})}
 function emptyLayout(){$$('th.sn .ssv',tbody).forEach(x=>x.remove());$$('td .pp',tbody).forEach(x=>x.remove());$$(':scope>div .pp',svb).forEach(x=>x.remove());tagCells();$$('td',tbody).forEach(td=>{if(!td.dataset.col)return;if(td.querySelector(':scope>.nt'))return;fixEmpty(td)});$$(':scope>div',svb).forEach(c=>{if(!chips(c).length&&!c.querySelector(':scope>.none'))c.insertAdjacentHTML('beforeend','<div class="none">لا يوجد</div>')})}
 const JAN_BASE=[
+['الإشراف','3484',['cd','cm']],['الإشراف','507',['cd','cf']],['الإشراف','3409',['cd','cf']],['Q. Gate','382',['cd','cm']],['Q. Gate','511',['cd','cm']],
+['الواكس','3506',['cd','cf']],['الواكس','514',['ce','cm']],
+['الغسيل','367',['cd','cm']],['الغسيل','3505',['cd','cm']],
 ['معمل PT/ED','823',['cd','cm']],['معمل PT/ED','3073',['cd','cm']],
 ['رش اللون','252',['cd','cm']],['رش اللون','1141',['cd','cm']],['رش اللون','3449',['cd','cm']],['رش اللون','3510',['cd','cm']],['رش اللون','3124',['cd','cm']],['رش اللون','3509',['cd','cf']],['رش اللون','3596',['cd','cm']],
 ['رش اللون','3236',['ce','cm']],['رش اللون','569',['ce','cm']],
@@ -773,8 +784,8 @@ const JAN_BASE=[
 ['رش البرايمر','3392',['ce','cf']],['رش البرايمر','3067',['ce','cf']],
 ['السمكرة','3406',['cd','cm']],['السمكرة','3123',['ce','cm']],['السمكرة','3543',['cd','cf']],
 ['السبوت ريبير','238',['cd','cm']],
-['السبوت ريبير','568',['ce','cm']],['السبوت ريبير','3547',['ce','cm']],['السبوت ريبير','514',['ce','cm']],
-['السبوت ريبير','3534',['cd','cf']],['السبوت ريبير','3506',['cd','cf']],['السبوت ريبير','3422',['cd','cf']],
+['السبوت ريبير','568',['ce','cm']],['السبوت ريبير','3547',['ce','cm']],
+['السبوت ريبير','3534',['cd','cf']],['السبوت ريبير','3422',['cd','cf']],
 ['الريبير','1113',['cd','cm']],['الريبير','3517',['cd','cm']],['الريبير','3535',['cd','cm']],['الريبير','3533',['cd','cm']],['الريبير','3589',['cd','cm']],['الريبير','3421',['cd','cm']],
 ['الريبير','2847',['ce','cm']],['الريبير','3237',['ce','cm']],['الريبير','3098',['ce','cm']],['الريبير','3486',['ce','cm']],
 ['الريبير','528',['cd','cf']],['الريبير','3590',['cd','cf']],['الريبير','3235',['cd','cf']],['الريبير','3502',['cd','cf']],
@@ -791,7 +802,7 @@ const JAN_BASE=[
 ];
 function janHeadHTML(){return '<tr><th class="sn">المحطة</th><th class="hd1">نصف أول صباحي<small>النصف الأول (٣ – ١٤ يناير ٢٠٢٧)<br>الأسبوع ١: ٣ – ٧ يناير<br>الأسبوع ٢: ١٠ – ١٤ يناير</small></th><th class="hd2">نصف أول مسائي<small>النصف الأول (٣ – ١٤ يناير ٢٠٢٧)<br>الأسبوع ١: ٣ – ٧ يناير<br>الأسبوع ٢: ١٠ – ١٤ يناير</small></th><th class="hd6">نصف ثاني صباحي<small>النصف الثاني (١٧ – ٢٨ يناير ٢٠٢٧)<br>الأسبوع ٣: ١٧ – ٢١ يناير<br>الأسبوع ٤: ٢٤ – ٢٨ يناير</small></th><th class="hd5">نصف ثاني مسائي<small>النصف الثاني (١٧ – ٢٨ يناير ٢٠٢٧)<br>الأسبوع ٣: ١٧ – ٢١ يناير<br>الأسبوع ٤: ٢٤ – ٢٨ يناير</small></th></tr>'}
 function janEmptyCell(col){return '<td class="'+col+'"><div class="mh"><b class="o1">٠</b></div><div class="none">لا يوجد</div></td>'}
-function janStations(){const o=stations().slice();if(!o.find(x=>x[0]==='الإشراف'))o.push(['الإشراف','Supervision']);return o}
+function janStations(){const o=stations().slice();const i=o.findIndex(x=>x[0]==='الإشراف');const sp=i<0?['الإشراف','Supervision']:o.splice(i,1)[0];o.unshift(sp);return o}
 function janGridHTML(){return janStations().map(([st,en])=>'<tr><th class="sn">'+esc(st)+(en?'<small>'+esc(en)+'</small>':'')+'<div class="sct"><span class="cdy">نصف أول صباحي (٠)</span><span class="cev">نصف أول مسائي (٠)</span><span class="cdy">نصف ثاني صباحي (٠)</span><span class="cev2">نصف ثاني مسائي (٠)</span></div></th>'+JAN_COLS.map(janEmptyCell).join('')+'</tr>').join('')}
 /* ليسوا ضمن الدهان في يناير – يظهرون في قسمهم فقط (٣١٠ أسامة محمد: F2) – إلا إذا أُضيفوا صراحة */
 const JAN_OUT=['310'];
@@ -875,7 +886,7 @@ function placeJanIdle(force){
 }
 function fillPool(){placeJanIdle()}
 function backToPool(id){if(MONTH!=='jan')return}
-function buildJan(){JAN.people=collectPeople().filter(p=>!JAN_OUT.includes(String(p.id)));const g=tbody.innerHTML,s=svb.innerHTML;const head=$('#mx table.mx thead');if(head)head.innerHTML=janHeadHTML();tbody.innerHTML=janGridHTML();tagCells();applyJanBaseline();placeJanIdle(true);JAN.grid=tbody.innerHTML;JAN.sv=s;if(head)head.innerHTML=BASE.head;tbody.innerHTML=g;svb.innerHTML=s;tagCells()}
+function buildJan(){JAN.people=collectPeople().filter(p=>!JAN_OUT.includes(String(p.id)));const g=tbody.innerHTML,s=svb.innerHTML;const head=$('#mx table.mx thead');if(head)head.innerHTML=janHeadHTML();tbody.innerHTML=janGridHTML();tagCells();applyJanBaseline();placeJanIdle(true);JAN.grid=tbody.innerHTML;{const t=el('<div>'+s+'</div>');[...t.children].slice(2).forEach(x=>x.remove());JAN.sv=t.innerHTML}if(head)head.innerHTML=BASE.head;tbody.innerHTML=g;svb.innerHTML=s;tagCells()}
 function nameOf(id){const d=DET[id];if(d&&d.n)return d.n;const all=$('#tab-all .pp[data-pid="'+id+'"] i');if(all)return all.childNodes[0].textContent.trim();const p=$('.pp[data-pid="'+id+'"] i');return p?p.childNodes[0].textContent.trim():id}
 function shortName2(fullName){const raw=String(fullName||'').replace(/\s+/g,' ').trim();if(!raw)return '';const parts=raw.split(' ');let i=0,prefix='';if(parts[0]==='م.'||parts[0]==='م'){prefix=parts[0]==='م'?'م.':parts[0];i=1}const compound=new Set(['عبد','أبو','ابو','أبي','ام','أم']);const take=[];while(i<parts.length&&take.length<2){const w=parts[i];if(compound.has(w)&&i+1<parts.length){take.push(w+' '+parts[i+1]);i+=2}else{take.push(w);i+=1}}const body=take.join(' ');return prefix?(prefix+' '+body):body}
 function janTransport(id){id=String(id);const ops=JAN_OPS||[];for(let n=ops.length-1;n>=0;n--){const o=ops[n];if(o&&o.t==='tr'&&String(o.id)===id){const t=String(o.tr||'').trim();return t&&t!=='—'?t:''}}const d=DET[id];const r=d&&(d.r||[]).find(x=>x[0]==='المواصلات');const t=r?String(r[1]).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim():'';if(t&&t!=='—')return t;const all=$('#tab-all .pp[data-pid="'+id+'"] em');if(all){const v=String(all.textContent.split('|')[1]||'').trim();if(v&&v!=='—')return v}return ''}
@@ -1111,7 +1122,7 @@ function deriveJan(){
   const allJan=new Set();JAN.people.forEach(p=>allJan.add(p.id));JAN.added.forEach(p=>allJan.add(String(p.id)));
   setK('.kp [data-l="d"]>b',d);setK('.kp [data-l="n"]>b',n);setK('.kp [data-l="m2"]>b',m2);setK('.kp [data-l="n2"]>b',n2);setK('.kp [data-l="u"]>b',allJan.size||uniq.size);
   setTpl('L-d',listHTML(groupsFor(['cd'])));setTpl('L-n',listHTML(groupsFor(['ce'])));setTpl('L-n2',listHTML(groupsFor(['cf'])));
-  setTpl('L-m2',listHTML(groupsFor(['cm'])));setTpl('L-w1',listHTML(groupsFor(['ce'])));setTpl('L-w2',listHTML(groupsFor(['cf'])));
+  setTpl('L-m2',listHTML(groupsFor(['cm'])));setTpl('L-w1',listHTML(groupsFor(['cm'])));setTpl('L-w2','');
   const uniqGroups=groupsFor(['cd','ce','cm','cf']);setTpl('L-u',listHTML(uniqGroups));
   setTpl('L-a1',listHTML(groupsFor(['ce'])));setTpl('L-a2',listHTML(groupsFor(['cf'])));
   const ids=new Set([...uniq]);$$('#mx .pp[data-pid]').forEach(p=>ids.add(p.dataset.pid));$$('#sv .pp[data-pid]').forEach(p=>ids.add(p.dataset.pid));
@@ -1124,7 +1135,18 @@ function deriveJan(){
   $$('td.cf',tbody).forEach(td=>counted(td).forEach(p=>push('n2',p)));
   const byLine=k=>{const m={};(TR[k]||[]).forEach(p=>{const l=lineOf(p)||'—';(m[l]=m[l]||[]).push(p)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ar'))};
   const TL={};['d','n','n2','m2'].forEach(k=>TL[k]=byLine(k));
-  const TN={d:'td',n:'tn',n2:'tn2'};
+  TL.w1=TL.m2;TR.w1=TR.m2;
+  const TN={d:'td',n:'tn',w1:'tw1',n2:'tn2'};
+  Object.keys(TN).forEach(k=>{const tb=$$('#trn [data-tr]').find(x=>x.dataset.tr===k);if(tb){const sm=tb.querySelector('small');if(sm)sm.textContent='('+ar(TR[k].length)+' فرد | '+ar(TL[k].length)+' منطقة)'}
+    const html=TL[k].map(([l,ps])=>'<div class="lg2"><h4>'+esc(l)+' <span>'+ar(ps.length)+'</span></h4>'+ps.map(p=>clean(p).outerHTML).join('')+'</div>').join('');
+    const pane=$('#tr-'+k+' .tg2');if(pane)pane.innerHTML=html;setTpl('L-'+TN[k],html)});
+  {const tt=$('#trn table.tt tbody');if(tt){const ks=['d','n','w1','n2'],tot={};ks.forEach(k=>TL[k].forEach(([l,ps])=>tot[l]=(tot[l]||0)+ps.length));
+    const all=Object.keys(tot).filter(l=>l!=='—').sort((a,b)=>tot[b]-tot[a]||a.localeCompare(b,'ar'));const cnt=(k,l)=>{const g=TL[k].find(x=>x[0]===l);return g?g[1].length:0};
+    const cell=v=>v?'<td>'+ar(v)+'</td>':'<td class="z">–</td>';
+    tt.innerHTML=all.map(l=>'<tr><td class="an">'+esc(l)+'</td>'+ks.map(k=>cell(cnt(k,l))).join('')+'<td></td></tr>').join('')+'<tr class="sum"><td class="an">الإجمالي ('+ar(all.length)+' محطة)</td>'+ks.map(k=>'<td>'+ar(TR[k].length)+'</td>').join('')+'<td></td></tr>'}}
+  {const two=(a,b)=>a===b?ar(a):ar(a)+' / '+ar(b);const bar=(cls,txt)=>{const e=$('.tl .bar.'+cls);if(!e)return;const t=[...e.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(t)t.textContent=txt};
+    bar('d','الصباحية ('+two(d,m2)+')');bar('e','المسائية ('+two(n,n2)+')');
+    const tots=$$('.tl .tots b');if(tots.length===3){tots[0].innerHTML=two(d,m2)+' <em class="fw">فرد</em><i>(الصباحية فقط)</i>';tots[1].innerHTML=two(d+n,m2+n2)+' <em class="fw">فرد</em><i>(الصباحية + المسائية)</i>';tots[2].innerHTML=two(n,n2)+' <em class="fw">فرد</em><i>(المسائية فقط)</i>'}}
   Object.keys(TN).forEach(k=>{const b=$('.trc[data-l="'+TN[k]+'"] b');if(b)b.innerHTML=ar(TR[k].length)+' <em>فرد في</em> '+ar(TL[k].length)+' <em>محطة</em>'});
   const allIds=new Set();
   JAN.people.forEach(p=>allIds.add(p.id));JAN.added.forEach(p=>allIds.add(String(p.id)));
@@ -1230,8 +1252,24 @@ function monthOps(){return MONTH==='jan'?JAN_OPS:DEC_OPS}
 function monthAt(){return MONTH==='jan'?JAN_AT:DEC_AT}
 function setMonthOps(ops,at){if(MONTH==='jan'){JAN_OPS=ops;JAN_AT=at||''}else{DEC_OPS=ops;DEC_AT=at||''}OPS=monthOps();AT=monthAt()}
 function openShiftList(el){const t=document.getElementById('L-'+el.dataset.l);if(!t)return;const ov=$('#ov');if(!ov)return;const mb=ov.querySelector('.mb'),h=ov.querySelector('h3');h.textContent=el.dataset.t||'';mb.innerHTML='';mb.append(t.content.cloneNode(true));ov.hidden=false;document.body.style.overflow='hidden'}
+/* يناير بدون سهرة دعم: خانة w1 بتتعرض «نصف ثاني صباحي»، وخانة w2 مخفية؛ ديسمبر بيرجع لنصوصه الأصلية */
+let DECTT=null;
+function janSkin(){const J=MONTH==='jan';if(!J){const v=$('#svj');if(v)v.remove()}
+  {const tt=$('#trn table.tt tbody');if(tt){const ps=$$('#trn .tp .tg2');if(J&&DECTT===null)DECTT=[tt.innerHTML,ps.map(p=>p.innerHTML)];else if(!J&&DECTT!==null){tt.innerHTML=DECTT[0];ps.forEach((p,i)=>p.innerHTML=DECTT[1][i]);DECTT=null}}}
+  const sw=(e,h)=>{if(!e)return;if(e.dataset.decH===undefined)e.dataset.decH=e.innerHTML;const v=J?h:e.dataset.decH;if(e.innerHTML!==v)e.innerHTML=v};
+  const N={d:'نصف أول صباحي',n:'نصف أول مسائي',w1:'نصف ثاني صباحي',n2:'نصف ثاني مسائي'},T={d:'٣:٣٠ م',n:'٨:٣٠ م',w1:'٣:٣٠ م',n2:'٨:٣٠ م'},H={d:'t1',n:'t2',w1:'t3',n2:'t5'};
+  Object.keys(N).forEach(k=>{
+    const c=$('.trc[data-l="t'+k+'"]');if(c){sw(c.querySelector(':scope>span'),N[k]);sw(c.querySelector(':scope>small'),'محطات الوصول | الانصراف '+T[k]);if(!c.dataset.decT)c.dataset.decT=c.dataset.t;c.dataset.t=J?'مواصلات '+N[k]+' – الانصراف '+T[k]:c.dataset.decT}
+    sw($('#trn table.tt th.'+H[k]),N[k]+'<small>الانصراف '+T[k]+'</small>');
+    sw($$('#trn [data-tr]').find(x=>x.dataset.tr===k),N[k]+' <small></small>');
+    sw($('#tr-'+k+'>.lg'),'الانصراف الساعة '+T[k])});
+  if(J){const w=$$('#trn [data-tr]').find(x=>x.dataset.tr==='w2');if(w&&w.classList.contains('on')){const d=$$('#trn [data-tr]').find(x=>x.dataset.tr==='d');if(d)d.click()}}
+  sw($('.hd .ht>p'),'الوردية الصباحية، والوردية المسائية');
+  sw($('#gsx small'),'(الصباحية / المسائية)');
+  sw($('#cpm [data-cp="d"]'),N.d);sw($('#cpm [data-cp="n"]'),'المسائية (النصفين)');sw($('#cpm [data-cp="w1"]'),N.w1);
+}
 function bindShiftLists(){$$('#tab-ps .kp [data-l]').forEach(el=>{if(el.dataset.bound==='1')return;el.dataset.bound='1';el.addEventListener('click',ev=>{ev.stopPropagation();openShiftList(el)});el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openShiftList(el)}})})}
-function paintMonthChrome(){$$('#mtabs .mtb').forEach(b=>b.classList.toggle('on',b.dataset.month===MONTH));const h=$('#mhint');if(h)h.textContent=MONTH==='jan'?'يناير ٢٠٢٧: كل فرد في محطته. لكل فرد نصف أول (٣–١٤ يناير) ونصف ثاني (١٧–٢٨ يناير). في كل نصف صباحي أو مسائي، مش الاتنين. النصفين مستقلين. ديسمبر ٢٠٢٦ محفوظ زي ما هو.':'ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.';document.body.classList.toggle('jan-on',MONTH==='jan');document.body.classList.toggle('jan-edit',MONTH==='jan'&&ED.on);
+function paintMonthChrome(){$$('#mtabs .mtb').forEach(b=>b.classList.toggle('on',b.dataset.month===MONTH));const h=$('#mhint');if(h)h.textContent=MONTH==='jan'?'يناير ٢٠٢٧: كل فرد في محطته. لكل فرد نصف أول (٣–١٤ يناير) ونصف ثاني (١٧–٢٨ يناير). في كل نصف صباحي أو مسائي، مش الاتنين. النصفين مستقلين. ديسمبر ٢٠٢٦ محفوظ زي ما هو.':'ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.';document.body.classList.toggle('jan-on',MONTH==='jan');janSkin();document.body.classList.toggle('jan-edit',MONTH==='jan'&&ED.on);
   const thead=$('#mx table.mx thead');if(thead)thead.innerHTML=MONTH==='jan'?janHeadHTML():BASE.head;
   const kp=$('#tab-ps .kp');if(kp){if(MONTH==='jan')kp.innerHTML='<div class="k d" data-l="d" data-t="نصف أول صباحي" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>نصف أول صباحي</span><small>النصف الأول · ٣ – ١٤ يناير ٢٠٢٧</small></div><div class="k e" data-l="n" data-t="نصف أول مسائي" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>نصف أول مسائي</span><small>النصف الأول · ٣ – ١٤ يناير ٢٠٢٧</small></div><div class="k d" data-l="m2" data-t="نصف ثاني صباحي" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>نصف ثاني صباحي</span><small>النصف الثاني · ١٧ – ٢٨ يناير ٢٠٢٧</small></div><div class="k e" data-l="n2" data-t="نصف ثاني مسائي" role="button" tabindex="0"><b>٠</b><em class="dw">قوة العمل المباشرة</em><span>نصف ثاني مسائي</span><small>النصف الثاني · ١٧ – ٢٨ يناير ٢٠٢٧</small></div><div class="k t" data-l="u" data-t="إجمالي الأفراد" role="button" tabindex="0"><b>٠</b><span>إجمالي الأفراد</span><small>كل فرد مرة واحدة · تبديل الورديات كل أسبوعين</small></div>';else kp.innerHTML=BASE.kp}
   const blg=$('#blg');if(blg)blg.innerHTML=MONTH==='jan'?'<span class="g0">نصف أول صباحي · ٣ – ١٤ يناير</span><span class="g1">نصف أول مسائي · ٣ – ١٤ يناير</span><span class="g2">النصف الثاني · ١٧ – ٢٨ يناير</span>':BASE.blg;
@@ -1750,7 +1788,14 @@ function histGo(day){
 function jdRole(id){const p=$('.pp[data-pid="'+id+'"]');if(!p)return 'o';if(p.classList.contains('eng'))return 'e';if(p.classList.contains('spv'))return 's';return 'o'}
 /* الثابت: نفس الوردية في النصين */
 function fxOf(cols){return cols.has('cd')&&cols.has('cm')?'fxd':cols.has('ce')&&cols.has('cf')?'fxe':''}
-function fxMark(){if(MONTH!=='jan')return;const map=janLiveMap();$$('td[data-col] .pp[data-pid]',tbody).forEach(p=>{const rec=map.get(p.dataset.pid);const f=rec?fxOf(rec.cols):'';p.classList.toggle('fxd',f==='fxd');p.classList.toggle('fxe',f==='fxe')});
+/* سكشن الإشراف في يناير: من توزيع يناير نفسه، بالنصين */
+function svJan(map){let b=$('#svj');if(!b){b=document.createElement('div');b.id='svj';svb.after(b)}
+  const ids=[...new Set($$('.pp[data-pid]',svb).map(p=>p.dataset.pid))];map.forEach((r,id)=>{if(r.st==='الإشراف'&&!ids.includes(id))ids.push(id)});
+  const one=id=>{const r=JAN.people.find(x=>x.id===id);return r?el(r.html):janChip(id)};const L=ids.map(id=>({id,p:one(id)})).sort((a,c)=>rankOf(a.p)-rankOf(c.p)||(+a.id)-(+c.id));
+  const box=(t,cls,fn)=>{const x=L.filter(fn);return '<div class="'+cls+'"><h3>'+t+' <small>('+ar(x.length)+')</small></h3>'+(x.length?x.map(o=>o.p.outerHTML).join(''):'<div class="none">لا يوجد</div>')+'</div>'};
+  const has=c=>o=>{const r=map.get(o.id);return !!(r&&r.cols.has(c))};const no=L.filter(o=>{const r=map.get(o.id);return !r||!r.cols.size});
+  b.innerHTML=box('نصف أول صباحي','am',has('cd'))+box('نصف أول مسائي','pm',has('ce'))+box('نصف ثاني صباحي','am',has('cm'))+box('نصف ثاني مسائي','pm',has('cf'))+(no.length?'<div class="nx"><h3>بدون وردية <small>('+ar(no.length)+')</small></h3>'+no.map(o=>o.p.outerHTML).join('')+'</div>':'')}
+function fxMark(){if(MONTH!=='jan')return;const map=janLiveMap();try{svJan(map)}catch(e){}$$('td[data-col] .pp[data-pid]',tbody).forEach(p=>{const rec=map.get(p.dataset.pid);const f=rec?fxOf(rec.cols):'';p.classList.toggle('fxd',f==='fxd');p.classList.toggle('fxe',f==='fxe')});
   if(!$('#fxleg')){const w=$('#mx .mxw');if(w)w.before(el('<div id="fxleg"><span><i style="background:#F3F4F6"></i>صباحي</span><span><i style="background:#4B5563"></i>مسائي</span><span><i style="background:#1F6FB8"></i>ثابت صباحي في النصين</span><span><i style="background:#15803D"></i>ثابت مسائي في النصين</span></div>'))}}
 function jdCols(id){const rec=janLiveMap().get(String(id));return rec?rec.cols:new Set()}
 function jdChipHTML(id,st){const cols=jdCols(id);const h1=cols.has('cd')||cols.has('ce'),h2=cols.has('cm')||cols.has('cf');const miss=!(h1&&h2);
