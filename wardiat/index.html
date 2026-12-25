@@ -706,6 +706,7 @@ body.jan-on .bar.s1,body.jan-on .bar.s2,body.jan-on .bar.e2,body.jan-on .tl>.brk
 body.jan-on .trc[data-l="tw1"],body.jan-on #trn th.t3{background:var(--dB)!important}
 #fxleg i{display:inline-block;width:22px;height:13px;border-radius:5px;margin-inline-end:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #9CA3AF}
 th.jdh0{background:#0E2443!important;color:#fff!important}
+body.jan-on:not(.jd-on) #mx tr:has(>td[data-st="الإشراف"]){display:none}
 </style>
 <script>/* ورديات الدهان – طبقة التعديلات المشتركة + وضع التحرير بكلمة سر */
 (()=>{
@@ -1067,7 +1068,7 @@ function apply(op){
 
 /* ---------- إعادة حساب كل الأرقام والقوائم من الجدول ---------- */
 function setText(sel,txt){const e=$(sel);if(e)e.textContent=txt}
-function gcount(c){let n=0;$$('td.'+c,tbody).forEach(td=>{n+=counted(td).length});return n}
+function gcount(c){let n=0;$$('td.'+c,tbody).forEach(td=>{if(MONTH==='jan'&&(td.dataset.st||'')==='الإشراف')return;n+=counted(td).length});return n}
 // مشرف المحطة (صندوق .ssv في رأس الصف) يظهر في قائمة الصباحية كـ svr (غير محسوب) لو مش في إشراف المسائية
 function ssvOf(st){const td=$$('td.cd',tbody).find(x=>x.dataset.st===st);if(!td)return null;let tr=td.parentElement,th=tr.querySelector('th.sn');while(!th&&tr.previousElementSibling){tr=tr.previousElementSibling;th=tr.querySelector('th.sn')}
   const em=th&&th.querySelector('.ssv em');if(!em)return null;const id=en(em.textContent.split('|')[0].trim());if(!/^\d+$/.test(id))return null;
@@ -1101,7 +1102,7 @@ function deriveJanHold(){
     if(spans[1])spans[1].textContent='نصف أول مسائي ('+ar(cellN(st,'ce'))+')';
     if(spans[2])spans[2].textContent='نصف ثاني صباحي ('+ar(cellN(st,'cm'))+')';
     if(spans[3])spans[3].textContent='نصف ثاني مسائي ('+ar(cellN(st,'cf'))+')'});
-  const cnt=c=>{let n=0;map.forEach(rec=>{if(rec.cols.has(c))n++});return n};
+  const cnt=c=>{let n=0;map.forEach(rec=>{if((rec.st||'')==='الإشراف')return;if(rec.cols.has(c))n++});return n};
   const d=cnt('cd'),n=cnt('ce'),m2=cnt('cm'),n2=cnt('cf');
   const hd=(sel,txt)=>{const th=$(sel);if(th)th.childNodes[0].textContent=txt};
   hd('#mx th.hd1','نصف أول صباحي ('+ar(d)+')');hd('#mx th.hd2','نصف أول مسائي ('+ar(n)+')');hd('#mx th.hd6','نصف ثاني صباحي ('+ar(m2)+')');hd('#mx th.hd5','نصف ثاني مسائي ('+ar(n2)+')');
