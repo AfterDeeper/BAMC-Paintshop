@@ -770,7 +770,7 @@ function ssvStationOf(id){const ssv=$$('th.sn .ssv[data-pid="'+id+'"]',tbody)[0]
 function collectPeople(){const seen=new Map();const rank=p=>{const c=p.parentElement||{};const k=c.dataset.col||c.dataset.sv||'';if(k==='cd'||k==='cm'||k==='d')return 0;if(k==='ce'||k==='cf'||k==='n')return 1;if(p.classList.contains('svr'))return 3;if(k==='c1'||k==='c2'||k==='w')return 4;return 2};const consider=p=>{const id=p.dataset.pid;if(!id)return;const prev=seen.get(id);if(!prev||rank(p)<rank(prev))seen.set(id,p)};$$('.pp[data-pid]',tbody).forEach(consider);$$('.pp[data-pid]',svb).forEach(consider);$$('th.sn .ssv[data-pid]',tbody).forEach(ssv=>{if(!seen.has(ssv.dataset.pid))seen.set(ssv.dataset.pid,chipFromSsv(ssv))});return [...seen.entries()].sort((a,b)=>(+a[0])-(+b[0])).map(([id,p])=>{const c=clean(p);c.classList.remove('svr','xn','sickp','nw');$$('u.w1,u.w2,u.nc',c).forEach(u=>u.remove());const host=p.closest&&p.closest('td');let st=(host&&host.dataset.st)||'';if(!st)st='الإشراف';return {id,html:c.outerHTML,st}})}
 function emptyLayout(){$$('th.sn .ssv',tbody).forEach(x=>x.remove());$$('td .pp',tbody).forEach(x=>x.remove());$$(':scope>div .pp',svb).forEach(x=>x.remove());tagCells();$$('td',tbody).forEach(td=>{if(!td.dataset.col)return;if(td.querySelector(':scope>.nt'))return;fixEmpty(td)});$$(':scope>div',svb).forEach(c=>{if(!chips(c).length&&!c.querySelector(':scope>.none'))c.insertAdjacentHTML('beforeend','<div class="none">لا يوجد</div>')})}
 const JAN_BASE=[
-['الإشراف','3484',['cd','cm']],['الإشراف','507',['cd','cf']],['الإشراف','3409',['cd','cf']],['Q. Gate','382',['cd','cm']],['Q. Gate','511',['cd','cm']],
+['الإشراف','244',['cd','cm']],['الإشراف','3484',['cd','cm']],['الإشراف','507',['cd','cf']],['الإشراف','3409',['cd','cf']],['Q. Gate','382',['cd','cm']],['Q. Gate','511',['cd','cm']],
 ['الواكس','3506',['cd','cf']],['الواكس','514',['ce','cm']],
 ['الغسيل','367',['cd','cm']],['الغسيل','3505',['cd','cm']],
 ['معمل PT/ED','823',['cd','cm']],['معمل PT/ED','3073',['cd','cm']],
@@ -890,7 +890,9 @@ function buildJan(){JAN.people=collectPeople().filter(p=>!JAN_OUT.includes(Strin
 function nameOf(id){const d=DET[id];if(d&&d.n)return d.n;const all=$('#tab-all .pp[data-pid="'+id+'"] i');if(all)return all.childNodes[0].textContent.trim();const p=$('.pp[data-pid="'+id+'"] i');return p?p.childNodes[0].textContent.trim():id}
 function shortName2(fullName){const raw=String(fullName||'').replace(/\s+/g,' ').trim();if(!raw)return '';const parts=raw.split(' ');let i=0,prefix='';if(parts[0]==='م.'||parts[0]==='م'){prefix=parts[0]==='م'?'م.':parts[0];i=1}const compound=new Set(['عبد','أبو','ابو','أبي','ام','أم']);const take=[];while(i<parts.length&&take.length<2){const w=parts[i];if(compound.has(w)&&i+1<parts.length){take.push(w+' '+parts[i+1]);i+=2}else{take.push(w);i+=1}}const body=take.join(' ');return prefix?(prefix+' '+body):body}
 function janTransport(id){id=String(id);const ops=JAN_OPS||[];for(let n=ops.length-1;n>=0;n--){const o=ops[n];if(o&&o.t==='tr'&&String(o.id)===id){const t=String(o.tr||'').trim();return t&&t!=='—'?t:''}}const d=DET[id];const r=d&&(d.r||[]).find(x=>x[0]==='المواصلات');const t=r?String(r[1]).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim():'';if(t&&t!=='—')return t;const all=$('#tab-all .pp[data-pid="'+id+'"] em');if(all){const v=String(all.textContent.split('|')[1]||'').trim();if(v&&v!=='—')return v}return ''}
-function chipRank(p){if(!p)return 3;if(p.dataset.rk!==undefined&&p.dataset.rk!=='')return +p.dataset.rk;if(p.classList.contains('eng'))return 0;if(p.classList.contains('spv')||p.classList.contains('svr')||[...p.querySelectorAll('.sk.lv')].some(u=>/Supervisor/i.test(u.textContent)))return 1;if([...p.querySelectorAll('.sk.lv')].some(u=>/Team Leader/i.test(u.textContent)))return 2;return 3}
+/* رئيس القسم قبل المهندسين */
+const HEADS=['3484'];
+function chipRank(p){if(!p)return 3;if(HEADS.includes(String(p.dataset.pid)))return -1;if(p.dataset.rk!==undefined&&p.dataset.rk!=='')return +p.dataset.rk;if(p.classList.contains('eng'))return 0;if(p.classList.contains('spv')||p.classList.contains('svr')||[...p.querySelectorAll('.sk.lv')].some(u=>/Supervisor/i.test(u.textContent)))return 1;if([...p.querySelectorAll('.sk.lv')].some(u=>/Team Leader/i.test(u.textContent)))return 2;return 3}
 function compactJanChip(p){if(!p||!p.dataset||!p.dataset.pid)return p;const id=p.dataset.pid;if(p.dataset.rk===undefined||p.dataset.rk==='')p.dataset.rk=String(chipRank(p));const box=p.querySelector(':scope>div');const i=box&&box.querySelector(':scope>i');const em=box&&box.querySelector(':scope>em');const sk=box&&box.querySelector(':scope>.sks');if(sk)sk.remove();if(i){const badges=[...i.querySelectorAll(':scope>u')].map(u=>u.outerHTML).join('');i.innerHTML=esc(shortName2(nameOf(id)))+badges}if(em)em.textContent=String(id);return p}
 function compactJanGrid(){$$('#mx td[data-col] .pp[data-pid],#mx tr.jan-idle .pp[data-pid]').forEach(compactJanChip)}
 function insertChip(cell,chip){
@@ -1813,7 +1815,7 @@ function jdBuild(){
     const ids=janStationPeople(st);
     const grp=(t,arr)=>arr.length?'<div class="jdgh">'+t+' ('+ar(arr.length)+')</div>'+arr.map(i=>jdChipHTML(i,st)).join(''):'';
     let html='';
-    if(st==='الإشراف'){const e=ids.filter(i=>jdRole(i)==='e'),v=ids.filter(i=>jdRole(i)==='s'),o=ids.filter(i=>jdRole(i)==='o');html=grp('المهندسين',e)+grp('المشرفين',v)+grp('آخرين',o)}
+    if(st==='الإشراف'){const e=ids.filter(i=>jdRole(i)==='e').sort((a,b)=>HEADS.includes(b)-HEADS.includes(a)),v=ids.filter(i=>jdRole(i)==='s'),o=ids.filter(i=>jdRole(i)==='o');html=grp('المهندسين',e)+grp('المشرفين',v)+grp('آخرين',o)}
     else html=ids.map(i=>jdChipHTML(i,st)).join('');
     td.innerHTML=html||'<div class="jde">مفيش حد في المحطة</div>';
   });
