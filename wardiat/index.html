@@ -696,6 +696,7 @@ body.jan-on .hd1,body.jan-on table.mx th.hd1,body.jan-on table.mx th.hd6,body.ja
 body.jan-on table.mx thead th small,body.jan-on #trn th small,body.jan-on .trc small,body.jan-on .trc em{color:inherit!important;opacity:1}
 body.jan-on table.mx thead th.hd1 small,body.jan-on table.mx thead th.hd6 small{font-weight:800}
 #svj>div.am h3,#svj>div.am h3 small{color:#0078FF}#svj>div.pm h3{background:var(--eB);color:#FFFF00;border-radius:8px;padding:4px 10px;border-bottom:0}#svj>div.pm h3 small{color:#FFFF00}
+.mirw{display:inline-block;vertical-align:top}.mirn{display:block;font-size:9.5px;font-weight:700;color:#64748B;line-height:1.3;text-align:center}
 /* يناير بدون سهرة الدعم */
 body.jan-on .bar.s1,body.jan-on .bar.s2,body.jan-on .bar.e2,body.jan-on .tl>.brk[style*="top:112px"],body.jan-on .tl>.brk[style*="top:80px"],body.jan-on .tl>.brk[style*="top:148px"],body.jan-on .brl span:has(>i.bs),body.jan-on .trc[data-l="tw2"],body.jan-on #trn th.t4,body.jan-on #trn table.tt td:nth-child(6),body.jan-on #trn [data-tr="w2"],body.jan-on #cpm [data-cp="w2"]{display:none!important}
 #svj{display:none}body.jan-on #sv .svb{display:none}body.jan-on #svj{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -813,6 +814,9 @@ function janGridHTML(){return janStations().map(([st,en])=>'<tr><th class="sn">'
 /* ليسوا ضمن الدهان في يناير – يظهرون في قسمهم فقط (٣١٠ أسامة محمد: F2) – إلا إذا أُضيفوا صراحة */
 const JAN_OUT=['310'];
 function janOut(id){id=String(id);return JAN_OUT.includes(id)&&!(JAN_OPS||[]).some(o=>o&&o.t==='add'&&o.p&&String(o.p.id)===id)}
+/* توزيع يناير اللي اتحدد يوم ٢٥/١٢/٢٠٢٦ لكل محطة ما عدا رش البرايمر: أي تعديل محفوظ أقدم منه ما يغطّيش عليه، وأي تعديل أحدث بيمشي عادي */
+const JAN_SAID='2026-12-25T13:36:00Z';
+function janStale(op,id){if(!op||!op.at||!['sl','mv','rm'].includes(op.t)||document.body.classList.contains('hist-on'))return false;const b=JAN_BASE.find(x=>x[1]===String(id));if(!b||b[0]==='رش البرايمر')return false;const t=Date.parse(op.at);return !isNaN(t)&&t<Date.parse(JAN_SAID)}
 function janHomeOf(id){id=String(id);const base=JAN_BASE.find(x=>x[1]===id);if(base&&base[0])return base[0];const rec=JAN.people.find(x=>x.id===id);if(rec&&rec.st&&rec.st!=='pool')return rec.st;const added=JAN.added.find(x=>String(x.id)===id);if(added&&added.st&&added.st!=='pool')return added.st;return 'الإشراف'}
 function janPeopleIds(){const ids=[];JAN.people.forEach(p=>ids.push(String(p.id)));JAN.added.forEach(p=>{const id=String(p.id);if(id&&!ids.includes(id))ids.push(id)});return ids}
 function janChip(id){const rec=JAN.people.find(x=>x.id===String(id));if(rec)return compactJanChip(el(rec.html));const added=JAN.added.find(x=>String(x.id)===String(id));if(added)return compactJanChip(el(chipHTML(added)));return compactJanChip(el('<div class="pp" data-pid="'+esc(id)+'" role="button" tabindex="0"><img src="f/'+esc(id)+'.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><i>'+esc(nameOf(id))+'</i><em>'+String(id)+' | —</em></div></div>'))}
@@ -823,7 +827,7 @@ function janLiveMap(){
   janPeopleIds().forEach(id=>ensure(id));
   JAN_BASE.forEach(([st,id,cols])=>{const rec=ensure(id);if(!rec.st||rec.st==='الإشراف')rec.st=janHomeOf(id)||st;(cols||[]).forEach(c=>{if(JAN_COLS.includes(c))rec.cols.add(c)})});
   (JAN_OPS||[]).forEach(op=>{
-    const id=String(op.id||(op.p&&op.p.id)||'');if(!id||janOut(id))return;
+    const id=String(op.id||(op.p&&op.p.id)||'');if(!id||janOut(id)||janStale(op,id))return;
     if(op.t==='add'&&op.p){
       const rec=ensure(id);const to=String(op.to||'');const st=to.split('|')[0];const col=to.split('|')[1];
       if(st&&st!=='pool')rec.st=st;
@@ -930,7 +934,7 @@ function el(h){const t=document.createElement('template');t.innerHTML=h.trim();r
 const touched=new Set();
 function applyJan(op){
   try{
-    const id=String(op.id||(op.p&&op.p.id)||'');if(janOut(id))return;
+    const id=String(op.id||(op.p&&op.p.id)||'');if(janOut(id)||janStale(op,id))return;
     if(op.t==='sl'){
       let st=String(op.st||'');const col=String(op.col||'');if(!JAN_COLS.includes(col))return;if(!st||st==='pool')st=janHomeOf(id);if(!st)return;
       {const lv=janLiveMap().get(id);if(lv&&lv.sup&&!lv.mv)st='الإشراف'}
@@ -1803,7 +1807,12 @@ function svJan(map){let b=$('#svj');if(!b){b=document.createElement('div');b.id=
   const box=(t,cls,fn)=>{const x=L.filter(fn);return '<div class="'+cls+'"><h3>'+t+' <small>('+ar(x.length)+')</small></h3>'+(x.length?x.map(o=>o.p.outerHTML).join(''):'<div class="none">لا يوجد</div>')+'</div>'};
   const has=c=>o=>{const r=map.get(o.id);return !!(r&&r.cols.has(c))};const no=L.filter(o=>{const r=map.get(o.id);return !r||!r.cols.size});
   b.innerHTML=box('نصف أول صباحي','am',has('cd'))+box('نصف أول مسائي','pm',has('ce'))+box('نصف ثاني صباحي','am',has('cm'))+box('نصف ثاني مسائي','pm',has('cf'))+(no.length?'<div class="nx"><h3>بدون وردية <small>('+ar(no.length)+')</small></h3>'+no.map(o=>o.p.outerHTML).join('')+'</div>':'')}
-function fxMark(){if(MONTH!=='jan')return;const map=janLiveMap();try{svJan(map)}catch(e){}$$('td[data-col] .pp[data-pid]',tbody).forEach(p=>{const rec=map.get(p.dataset.pid);const f=rec?fxOf(rec.cols):'';p.classList.toggle('fxd',f==='fxd');p.classList.toggle('fxe',f==='fxe')});
+/* مشرفين محسوبين في محطة تانية لكن لازم يظهروا في الإشراف كمان – عرض بس، من غير عدّ مرتين */
+const JAN_ALSO_SUP=['252'];
+function supMirror(map){$$('#mx .mirw').forEach(x=>x.remove());JAN_ALSO_SUP.forEach(id=>{const rec=map.get(id);if(!rec||rec.st==='الإشراف')return;rec.cols.forEach(c=>{const cell=cellOf('الإشراف|'+c);if(!cell)return;const p=janChip(id);const rk=chipRank(p);const f=fxOf(rec.cols);p.removeAttribute('data-pid');p.removeAttribute('tabindex');if(f)p.classList.add(f);const em=p.querySelector('em');if(em)em.insertAdjacentHTML('afterend','<span class="mirn">محسوب في '+esc(rec.st)+'</span>');
+  const w=document.createElement('div');w.className='mirw';w.dataset.mir=id;w.appendChild(p);const nx=chips(cell).find(q=>rankOf(q)>rk||(rankOf(q)===rk&&+q.dataset.pid>+id));const dz=cell.querySelector(':scope>.e-dz');const none=cell.querySelector(':scope>.none');if(none)none.remove();if(nx)nx.before(w);else if(dz)dz.before(w);else cell.appendChild(w)})})}
+document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.mirw');if(!w)return;const t=$('#svj .pp[data-pid="'+w.dataset.mir+'"]')||$('#mx td .pp[data-pid="'+w.dataset.mir+'"]');if(t){e.stopPropagation();t.click()}});
+function fxMark(){if(MONTH!=='jan')return;const map=janLiveMap();try{supMirror(map)}catch(e){}try{svJan(map)}catch(e){}$$('td[data-col] .pp[data-pid]',tbody).forEach(p=>{const rec=map.get(p.dataset.pid);const f=rec?fxOf(rec.cols):'';p.classList.toggle('fxd',f==='fxd');p.classList.toggle('fxe',f==='fxe')});
   if(!$('#fxleg')){const w=$('#mx .mxw');if(w)w.before(el('<div id="fxleg"><span><i style="background:#F3F4F6"></i>صباحي</span><span><i style="background:#4B5563"></i>مسائي</span><span><i style="background:#1F6FB8"></i>ثابت صباحي في النصين</span><span><i style="background:#15803D"></i>ثابت مسائي في النصين</span></div>'))}}
 function jdCols(id){const rec=janLiveMap().get(String(id));return rec?rec.cols:new Set()}
 function jdChipHTML(id,st){const cols=jdCols(id);const h1=cols.has('cd')||cols.has('ce'),h2=cols.has('cm')||cols.has('cf');const miss=!(h1&&h2);
