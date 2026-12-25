@@ -646,49 +646,51 @@ Object.keys(DET).forEach(id=>{const r=(DET[id].r||[]).find(x=>x[0]==='تاريخ
 const mark=root=>root.querySelectorAll('.pp[data-pid]').forEach(pp=>{if(NW[pp.dataset.pid]&&!pp.classList.contains('eng'))pp.classList.add('nw')});
 mark(document);document.querySelectorAll('template').forEach(t=>mark(t.content));
 };window.__nw();</script><style id="shift-gray">
-/* ألوان الورديات: الصباحي رمادي فاتح جدًا، المسائي رمادي أغمق. سهرة الدعم ١ برتقالي عشان ما تتلخبطش مع الرمادي */
-:root{--dB:#E5E7EB;--dT:#1F2937;--dL:#C9CED6;--dC:#F8F9FA;--eB:#4B5563;--eL:#8B94A3;--eC:#CDD2DA;--sB:#C2703D;--sC:#FDF0E4;--sL:#EBBE98}
-.hd1,table.mx th.hd1,table.mx th.hd6,.cdy,th.t1{background:var(--dB)!important;color:var(--dT)!important}
-table.mx th.hd1,table.mx th.hd6{box-shadow:inset 0 0 0 1.5px var(--dL)}
-.cdy{box-shadow:inset 0 0 0 1px var(--dL)}
-.hd2,.hd5,table.mx th.hd2,table.mx th.hd5,.cev,.cev2,th.t2,th.t5{background:var(--eB)!important;color:#fff!important}
-table.mx td.cd,table.mx td.cm,.d .cd{background:var(--dC);border-color:var(--dL)}
-table.mx td.ce,table.mx td.cf,.e .cd{background:var(--eC);border-color:var(--eL)}
-.k.d{border-color:var(--dL)}.k.d b{color:var(--dT)}
-.k.e{border-color:var(--eB)}.k.e b,.k.e .tw small,.k.e .tw span:first-child small{color:var(--eB)}
-.bar.d{background:var(--dB);color:var(--dT);box-shadow:inset 0 0 0 1.5px var(--dL)}.bar.e,.bar.e2{background:var(--eB);color:#fff}
-.brl i.bd,.qd{background:var(--dB);box-shadow:inset 0 0 0 1px #9CA3AF}.brl i.be,.qe{background:var(--eB)}
-.trc.qd{background:var(--dB);color:var(--dT)}.trc.qe,.trc.qf{background:var(--eB)}
-.hd3,.cw1,th.t3{background:var(--sB)!important;color:#fff!important}
-table.mx td.c1{background:var(--sC);border-color:var(--sL)}
-.k.s{border-color:var(--sB)}.k.s b{color:var(--sB)}
-.bar.s1,.brl i.bs,.q1,.trc.q1,u.w1,.e-qa button.sup{background:var(--sB)}
-#mx td.c1 .mh b.o1{background:var(--sB)}
-#pcard .psh b.am{color:var(--dT);background:#F3F4F6;border-color:#9CA3AF}
-#pcard .psh b.pm{color:#fff;background:var(--eB);border-color:var(--eB)}
-.e-qa button.eve{background:var(--eB)}
-.e-qa label.am,.jdb.am{border-color:var(--dL)}.e-qa label.pm,.jdb.pm{border-color:var(--eL)}
-.e-qa label.am.on,.e-qa label.am:has(input:checked){background:var(--dB);border-color:#6B7280;color:var(--dT)}
-.e-qa label.pm.on,.e-qa label.pm:has(input:checked){background:var(--eB);border-color:var(--eB);color:#fff}
-.e-qa input,.e-qa label.pm input{accent-color:#374151}
-.jdb.am.on{background:var(--dB);border:2px solid #6B7280;color:var(--dT)}.jdb.pm.on{background:var(--eB);border:2px solid var(--eB);color:#fff}
-.jdb.on::before{content:"✓ "}
-.jdc.done{border-color:#D1D5DB}
-.janweeks .jw{box-shadow:inset 0 0 0 1.5px var(--dL)}.janweeks .jw.r1,.janweeks .jw.r2{background:#F3F4F6;color:var(--dT)}
+/* ألوان يناير بس: الصباحي رمادي فاتح جدًا، المسائي رمادي أغمق؛ أزرق = ثابت صباحي، أخضر = ثابت مسائي. ديسمبر بألوانه الأصلية */
+:root{--dB:#E5E7EB;--dT:#1F2937;--dL:#C9CED6;--dC:#F8F9FA;--eB:#4B5563;--eL:#8B94A3;--eC:#CDD2DA}
+body.jan-on .hd1,body.jan-on table.mx th.hd1,body.jan-on table.mx th.hd6,body.jan-on .cdy,body.jan-on th.t1{background:var(--dB)!important;color:var(--dT)!important}
+body.jan-on table.mx th.hd1,body.jan-on table.mx th.hd6{box-shadow:inset 0 0 0 1.5px var(--dL)}
+body.jan-on .cdy{box-shadow:inset 0 0 0 1px var(--dL)}
+body.jan-on .hd2,body.jan-on .hd5,body.jan-on table.mx th.hd2,body.jan-on table.mx th.hd5,body.jan-on .cev,body.jan-on .cev2,body.jan-on th.t2,body.jan-on th.t5{background:var(--eB)!important;color:#fff!important}
+body.jan-on table.mx td.cd,body.jan-on table.mx td.cm{background:var(--dC);border-color:var(--dL)}
+body.jan-on table.mx td.ce,body.jan-on table.mx td.cf{background:var(--eC);border-color:var(--eL)}
+body.jan-on .k.d{border-color:var(--dL)}
+body.jan-on .k.d b{color:var(--dT)}
+body.jan-on .k.e{border-color:var(--eB)}
+body.jan-on .k.e b,body.jan-on .k.e .tw small,body.jan-on .k.e .tw span:first-child small{color:var(--eB)}
+body.jan-on .bar.d{background:var(--dB);color:var(--dT);box-shadow:inset 0 0 0 1.5px var(--dL)}
+body.jan-on .bar.e,body.jan-on .bar.e2{background:var(--eB);color:#fff}
+body.jan-on .brl i.bd,body.jan-on .qd{background:var(--dB);box-shadow:inset 0 0 0 1px #9CA3AF}
+body.jan-on .brl i.be,body.jan-on .qe{background:var(--eB)}
+body.jan-on .trc.qd{background:var(--dB);color:var(--dT)}
+body.jan-on .trc.qe,body.jan-on .trc.qf{background:var(--eB)}
+body.jan-on #pcard .psh b.am{color:var(--dT);background:#F3F4F6;border-color:#9CA3AF}
+body.jan-on #pcard .psh b.pm{color:#fff;background:var(--eB);border-color:var(--eB)}
+body.jan-on .e-qa button.eve{background:var(--eB)}
+body.jan-on .e-qa label.am,body.jan-on .jdb.am{border-color:var(--dL)}
+body.jan-on .e-qa label.pm,body.jan-on .jdb.pm{border-color:var(--eL)}
+body.jan-on .e-qa label.am.on,body.jan-on .e-qa label.am:has(input:checked){background:var(--dB);border-color:#6B7280;color:var(--dT)}
+body.jan-on .e-qa label.pm.on,body.jan-on .e-qa label.pm:has(input:checked){background:var(--eB);border-color:var(--eB);color:#fff}
+body.jan-on .e-qa input,body.jan-on .e-qa label.pm input{accent-color:#374151}
+body.jan-on .jdb.am.on{background:var(--dB);border:2px solid #6B7280;color:var(--dT)}
+body.jan-on .jdb.pm.on{background:var(--eB);border:2px solid var(--eB);color:#fff}
+body.jan-on .jdb.on::before{content:"✓ "}
+body.jan-on .jdc.done{border-color:#D1D5DB}
+body.jan-on .janweeks .jw{box-shadow:inset 0 0 0 1.5px var(--dL)}
+body.jan-on .janweeks .jw.r1,body.jan-on .janweeks .jw.r2{background:#F3F4F6;color:var(--dT)}
 body.jan-on #mx td[data-col]>.mh b.ok{background:#1E3A5F}
-/* الثابت في النصين: أزرق = ثابت صباحي، أخضر = ثابت مسائي */
-body.jan-on #mx td[data-col] .pp.fxd,.jdc.fxd{border:2px solid #1F6FB8!important}
-body.jan-on #mx td[data-col] .pp.fxe,.jdc.fxe{border:2px solid #15803D!important}
+body.jan-on #mx td[data-col] .pp.fxd,body.jan-on .jdc.fxd{border:2px solid #1F6FB8!important}
+body.jan-on #mx td[data-col] .pp.fxe,body.jan-on .jdc.fxe{border:2px solid #15803D!important}
 body.jan-on #mx td[data-col] .pp.fxd::after,body.jan-on #mx td[data-col] .pp.fxe::after{display:block;font-size:10px;font-weight:800;line-height:1.5;color:#fff;border-radius:999px;padding:0 7px;white-space:nowrap}
 body.jan-on #mx td[data-col] .pp.fxd::after{content:"ثابت صباحي";background:#1F6FB8}
 body.jan-on #mx td[data-col] .pp.fxe::after{content:"ثابت مسائي";background:#15803D}
-.jdc .fxt{align-self:flex-start;font-size:10.5px;font-weight:800;color:#fff;border-radius:999px;padding:1px 8px;margin-top:2px}
-.jdc.fxd .fxt{background:#1F6FB8}.jdc.fxe .fxt{background:#15803D}
+body.jan-on .jdc .fxt{align-self:flex-start;font-size:10.5px;font-weight:800;color:#fff;border-radius:999px;padding:1px 8px;margin-top:2px}
+body.jan-on .jdc.fxd .fxt{background:#1F6FB8}
+body.jan-on .jdc.fxe .fxt{background:#15803D}
 #fxleg{display:none;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;font-weight:800;color:#334155;margin:4px 6px 8px}
 body.jan-on #fxleg{display:flex}
 #fxleg i{display:inline-block;width:22px;height:13px;border-radius:5px;margin-inline-end:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #9CA3AF}
 th.jdh0{background:#0E2443!important;color:#fff!important}
-.spr.r1{background:var(--sC);border-right-color:var(--sB);color:#9A4F22}
 </style>
 <script>/* ورديات الدهان – طبقة التعديلات المشتركة + وضع التحرير بكلمة سر */
 (()=>{
