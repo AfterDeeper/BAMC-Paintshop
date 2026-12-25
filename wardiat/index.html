@@ -762,9 +762,10 @@ function ssvStationOf(id){const ssv=$$('th.sn .ssv[data-pid="'+id+'"]',tbody)[0]
 function collectPeople(){const seen=new Map();const rank=p=>{const c=p.parentElement||{};const k=c.dataset.col||c.dataset.sv||'';if(k==='cd'||k==='cm'||k==='d')return 0;if(k==='ce'||k==='cf'||k==='n')return 1;if(p.classList.contains('svr'))return 3;if(k==='c1'||k==='c2'||k==='w')return 4;return 2};const consider=p=>{const id=p.dataset.pid;if(!id)return;const prev=seen.get(id);if(!prev||rank(p)<rank(prev))seen.set(id,p)};$$('.pp[data-pid]',tbody).forEach(consider);$$('.pp[data-pid]',svb).forEach(consider);$$('th.sn .ssv[data-pid]',tbody).forEach(ssv=>{if(!seen.has(ssv.dataset.pid))seen.set(ssv.dataset.pid,chipFromSsv(ssv))});return [...seen.entries()].sort((a,b)=>(+a[0])-(+b[0])).map(([id,p])=>{const c=clean(p);c.classList.remove('svr','xn','sickp','nw');$$('u.w1,u.w2,u.nc',c).forEach(u=>u.remove());const host=p.closest&&p.closest('td');let st=(host&&host.dataset.st)||'';if(!st)st='الإشراف';return {id,html:c.outerHTML,st}})}
 function emptyLayout(){$$('th.sn .ssv',tbody).forEach(x=>x.remove());$$('td .pp',tbody).forEach(x=>x.remove());$$(':scope>div .pp',svb).forEach(x=>x.remove());tagCells();$$('td',tbody).forEach(td=>{if(!td.dataset.col)return;if(td.querySelector(':scope>.nt'))return;fixEmpty(td)});$$(':scope>div',svb).forEach(c=>{if(!chips(c).length&&!c.querySelector(':scope>.none'))c.insertAdjacentHTML('beforeend','<div class="none">لا يوجد</div>')})}
 const JAN_BASE=[
-['رش اللون','252',['cd','cm']],['رش اللون','1141',['cd','cm']],['رش اللون','3449',['cd','cm']],['رش اللون','3510',['cd','cm']],['رش اللون','3124',['cd','cm']],['رش اللون','3509',['cd','cm']],['رش اللون','3596',['cd','cm']],
+['معمل PT/ED','823',['cd','cm']],['معمل PT/ED','3073',['cd','cm']],
+['رش اللون','252',['cd','cm']],['رش اللون','1141',['cd','cm']],['رش اللون','3449',['cd','cm']],['رش اللون','3510',['cd','cm']],['رش اللون','3124',['cd','cm']],['رش اللون','3509',['cd','cf']],['رش اللون','3596',['cd','cm']],
 ['رش اللون','3236',['ce','cm']],['رش اللون','569',['ce','cm']],
-['رش اللون','524',['cd','cf']],['رش اللون','1159',['cd','cf']],
+['رش اللون','524',['cd','cf']],['رش اللون','1159',['cd','cm']],
 ['رش اللون','3503',['ce','cf']],['رش اللون','3474',['ce','cf']],
 ['رش البرايمر','529',['cd','cm']],['رش البرايمر','3069',['cd','cm']],['رش البرايمر','3390',['cd','cm']],['رش البرايمر','3573',['cd','cm']],
 ['رش البرايمر','3432',['ce','cm']],
