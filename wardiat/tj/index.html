@@ -1530,10 +1530,10 @@ h+=tx(.6,6.58,12.13,.3,'الإنتاج محسوب من ساعات الرش × JP
 slide('المقارنة بالأرقام: الأخضر هو الأفضل في كل صف',h);
 /* ٨ */
 /* رسم واحد: كل اقتراح تلات أعمدة: الإنتاج والتعيينات وطاقة التشغيل */
-h='';var mx=Math.max.apply(0,[1,2,3].map(function(k){return Math.max(T[k].cars,T[k].hire,T[k].h)}))||1,LG=[['الإنتاج (سيارة / يوم)','cars',C.n],['التعيينات المطلوبة (فرد)','hire',C.r],['طاقة التشغيل (ساعة / يوم)','h','#D97706']];
+h='';var mx=Math.max.apply(0,[1,2,3].map(function(k){return Math.max(T[k].cars,T[k].hire,T[k].h)}))||1,LG=[['الإنتاج (سيارة / يوم)','cars',C.n,'الإنتاج','سيارة'],['التعيينات المطلوبة (فرد)','hire',C.r,'العمالة','تعيين'],['طاقة التشغيل (ساعة / يوم)','h','#C2410C','الطاقة','ساعة']];
 LG.forEach(function(c,i){var x=9.2-i*3.6;h+=bg(x+3.1,1.42,.26,.26,c[2],4)+tx(x,1.36,3,.38,c[0],16,C.k,{b:1})});
 h+=b(.8,4.75,11.73,.02,'background:#94A3B8');
-[1,2,3].forEach(function(k,i){var x=8.83-i*4.1;LG.forEach(function(c,q){var w=1.1,cx=x+2.6-q*1.2,H=2.35*T[k][c[1]]/mx;h+=b(cx,4.75-H,w,H,'background:'+c[2]+';border-radius:6px 6px 0 0')+tx(cx-.2,4.75-H-.46,w+.4,.44,ar(T[k][c[1]]),22,c[2],{b:1,c:1})});h+=tx(x,4.8,3.9,.42,PN[k]+(k===1?' <bdi>(Reference)</bdi>':''),17,PC[k],{b:1,c:1})});
+[1,2,3].forEach(function(k,i){var x=8.83-i*4.1;LG.forEach(function(c,q){var w=1.1,cx=x+2.6-q*1.2,H=2.35*T[k][c[1]]/mx;h+=b(cx,4.75-H,w,H,'background:'+c[2]+';border-radius:6px 6px 0 0')+(H>.5?tx(cx,4.21,w,.52,c[3]+'<br>'+c[4],14,C.w,{b:1,c:1}):'')+tx(cx-.2,4.75-H-.46,w+.4,.44,ar(T[k][c[1]]),22,c[2],{b:1,c:1})});h+=tx(x,4.8,3.9,.42,PN[k]+(k===1?' <bdi>(Reference)</bdi>':''),17,PC[k],{b:1,c:1})});
 /* الأول هو المرجع، والثاني والثالث بالنسبة له */
 [2,3].forEach(function(k,i){var x=6.8-i*6.2,df=function(m,f){var d=Math.round((T[k][m]-T[1][m])*100)/100;return d===0?'مثل الاقتراح الأول':(d>0?'أكثر بمقدار ':'أقل بمقدار ')+f(Math.abs(d))};h+=b(x,5.42,5.93,.02,'background:#94A3B8')+tx(x,5.48,5.93,.38,PN[k]+' مقارنةً بالاقتراح الأول',16,C.k,{b:1});
 [['الإنتاج',df('cars',function(n){return car_(n)+' في اليوم'})],['التعيينات',df('hire',ppl_)],['طاقة التشغيل',df('h',function(n){return hrs(n)+' في اليوم'})]].forEach(function(l,q){h+=tx(x+4.2,5.88+q*.32,1.73,.32,l[0],14,C.g)+tx(x,5.88+q*.32,4.2,.32,l[1],14,C.k,{b:1})})});
