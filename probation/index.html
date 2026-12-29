@@ -720,7 +720,7 @@ async function loadRoster(){
       });
     }
   }catch(e){}
-  PEOPLE=people;
+  PEOPLE=people.filter(function(p){return p && p.i!=='3507' && p.i!=='3520'});
 }
 
 $('critPage1').innerHTML=critRows(CRIT.slice(0,5));
