@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>الكشف المنشور – كشف السهرة – BAMC Paintshop</title>
+<title>الكشف المنشور – كشف الاوفرتيم – BAMC Paintshop</title>
 <style>
 html{color-scheme:light}
 [hidden]{display:none!important}
@@ -38,7 +38,7 @@ textarea{width:100%;min-height:160px;border:1px solid #C9D6E4;border-radius:10px
 <div class="inf" id="inf" hidden></div>
 <div class="lst" id="lst" hidden></div>
 <div class="btns" id="btns" hidden><button type="button" class="gr" id="bx">تنزيل Excel</button><button type="button" class="pr" id="bc">نسخ النص</button><button type="button" id="bt">تنزيل نص</button><button type="button" id="br">تحديث</button></div>
-<div id="setup" hidden><p class="hint">إعداد المخزن (مرة واحدة): الصق هنا ملف الإكسل الأصلي اللي اتنسخ من كشف السهرة، وبعدين دوس «حفظ في المخزن».</p><textarea id="tpl" placeholder="الصق هنا"></textarea><div class="btns"><button type="button" class="gr" id="bsave">حفظ في المخزن</button></div></div>
+<div id="setup" hidden><p class="hint">إعداد المخزن (مرة واحدة): الصق هنا ملف الإكسل الأصلي اللي اتنسخ من كشف الاوفرتيم، وبعدين دوس «حفظ في المخزن».</p><textarea id="tpl" placeholder="الصق هنا"></textarea><div class="btns"><button type="button" class="gr" id="bsave">حفظ في المخزن</button></div></div>
 <textarea id="ta" hidden readonly></textarea>
 </div>
 <div class="ft">التصميم بواسطة م. محمد عبد الرحمن سيف الدين</div></div>
@@ -76,13 +76,13 @@ const dl=(name,data,mime)=>{const bl=new Blob([data],{type:mime});const u=URL.cr
 async function unpay(z){if(!z)return null;const k=z[0],body=ub(z.slice(1));let u=body;if(k==='z'){if(typeof DecompressionStream==='undefined')throw new Error('المتصفح قديم — حدّثه');const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(body);w.close();u=new Uint8Array(await new Response(ds.readable).arrayBuffer())}return JSON.parse(ut(u))}
 function norm(j){if(!j||!Array.isArray(j.sel))return null;return {d:String(j.d||''),f:String(j.f||'15:30'),t:String(j.t||'20:30'),rs:String(j.rs||''),at:String(j.at||''),
  sel:j.sel.filter(r=>r&&r.i!=null).map(r=>({i:String(r.i),n:String(r.n||r.i),st:String(r.st||''),sh:String(r.sh||''),f:String(r.f||''),t:String(r.t||''),ab:String(r.ab||''),abn:String(r.abn||''),nt:String(r.nt||'')}))}}
-/* نفس نص الواتساب اللي في كشف السهرة */
-function textOf(S){const gh=hrs(S.f,S.t);const o=['كشف حضور السهرة – قسم الدهان / F2 / البلاستيك','التاريخ: '+dAr(S.d),'الوقت: من '+h12(S.f)+' لـ '+h12(S.t)+' ('+hw(gh)+')','عدد الأفراد: '+A(S.sel.length)];if(S.rs.trim())o.push('السبب: '+S.rs.trim());o.push('');
+/* نفس نص الواتساب اللي في كشف الاوفرتيم */
+function textOf(S){const gh=hrs(S.f,S.t);const o=['كشف حضور الاوفرتيم – قسم الدهان / F2 / البلاستيك','التاريخ: '+dAr(S.d),'الوقت: من '+h12(S.f)+' لـ '+h12(S.t)+' ('+hw(gh)+')','عدد الأفراد: '+A(S.sel.length)];if(S.rs.trim())o.push('السبب: '+S.rs.trim());o.push('');
  S.sel.forEach((r,k)=>{const f=r.f||S.f,t=r.t||S.t,h=hrs(f,t);let s=A(k+1)+'. '+r.n+' ('+A(r.i)+') – '+r.st+' – '+r.sh+' – '+((r.f||r.t)?('من '+h12(f)+' لـ '+h12(t)+' ('+hw(h)+')'):hw(h));
   if(r.ab)s+='\n   تعويض غياب المسائية: '+r.abn+' ('+A(r.ab)+')';if(r.nt.trim())s+='\n   ملاحظة: '+r.nt.trim();o.push(s)});return o.join('\n')}
 /* ملف الإكسل الأصلي من المخزن (بيتحفظ على الجهاز بعد أول مرة) */
 let TB=null;
-/* ملف الإكسل الأصلي: من صفحة كشف السهرة المستضافة (نفس الموقع) وإلا من المخزن */
+/* ملف الإكسل الأصلي: من صفحة كشف الاوفرتيم المستضافة (نفس الموقع) وإلا من المخزن */
 async function tplFromKashf(){const r=await fetch('../kashf/index.html',{cache:'no-cache'});if(!r.ok)throw new Error('kashf '+r.status);const h=await r.text();const m=/<script id="ott" type="text\/plain">([\s\S]*?)<\/script>/.exec(h);if(!m)throw new Error('no template');return m[1].trim()}
 async function tplFromStore(){if(!API)throw new Error('المخزن مش متوصّل');const r=await fetch(API+'?k=tpl&t='+Date.now(),{redirect:'follow',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error);const b=(j&&j.tpl)||'';if(!b||b.length<1000)throw new Error('ملف الإكسل الأصلي مش موجود');return b}
 async function getTpl(){if(TB)return TB;let b='';try{b=await tplFromKashf()}catch(e){try{b=await tplFromStore()}catch(e2){throw new Error('ملف الإكسل الأصلي مش متاح ('+(e2&&e2.message||e2)+')')}}
@@ -146,13 +146,13 @@ async function publish(P){if(!API){say('المخزن المشترك لسه ما 
  if(!j||!j.ok)throw new Error((j&&j.error)||'رفض');body.at=j.at||body.at;S=norm(body);render();say('اتنشر للكل ✓','ok');history.replaceState(null,'',location.pathname)}
 $('bx').onclick=()=>{if(S)doXL(S,$('bx'))};
 $('bc').onclick=()=>{if(S)copyText(textOf(S))};
-$('bt').onclick=()=>{if(S)dl('كشف السهرة '+S.d+'.txt',new TextEncoder().encode('﻿'+textOf(S)),'text/plain;charset=utf-8')};
+$('bt').onclick=()=>{if(S)dl('كشف الاوفرتيم '+S.d+'.txt',new TextEncoder().encode('﻿'+textOf(S)),'text/plain;charset=utf-8')};
 $('br').onclick=load;
-$('bsave').onclick=async()=>{const b=$('tpl').value.trim();if(b.length<1000||!/^[A-Za-z0-9+\/=\s]+$/.test(b)){say('ده مش ملف الإكسل — ارجع لكشف السهرة ودوس «إعداد المخزن» تاني وبعدين الصق هنا.','bad');return}
+$('bsave').onclick=async()=>{const b=$('tpl').value.trim();if(b.length<1000||!/^[A-Za-z0-9+\/=\s]+$/.test(b)){say('ده مش ملف الإكسل — ارجع لكشف الاوفرتيم ودوس «إعداد المخزن» تاني وبعدين الصق هنا.','bad');return}
  $('bsave').disabled=true;say('جاري الحفظ…');try{const r=await fetch(API,{method:'POST',redirect:'follow',body:JSON.stringify({k:'tpl',tpl:b.replace(/\s+/g,'')})});const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.error)||'رفض');say('اتحفظ ملف الإكسل الأصلي في المخزن ✓ — التنزيل بقى شغال لأي حد.','ok');$('setup').hidden=true;load()}catch(e){say('ما اتحفظش: '+(e&&e.message||e),'bad')}$('bsave').disabled=false};
 let H;try{H=new URLSearchParams(location.hash.replace(/^#/,''))}catch(e){H=new URLSearchParams('')}
 if(location.hash==='#tpl'){say('إعداد المخزن');$('setup').hidden=false}
-else if(H.get('p')){unpay(H.get('p')).then(j=>{const P=norm(j);if(!P||!P.sel.length)throw new Error('بيانات النشر ناقصة');return publish(P)}).catch(e=>say('ما اتنشرش: '+(e&&e.message||e)+' — ارجع لكشف السهرة ودوس «نشر الكشف للكل» تاني.','bad'))}
+else if(H.get('p')){unpay(H.get('p')).then(j=>{const P=norm(j);if(!P||!P.sel.length)throw new Error('بيانات النشر ناقصة');return publish(P)}).catch(e=>say('ما اتنشرش: '+(e&&e.message||e)+' — ارجع لكشف الاوفرتيم ودوس «نشر الكشف للكل» تاني.','bad'))}
 else load();
 
 })();
