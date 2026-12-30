@@ -419,6 +419,7 @@ body.e-on #e-save-nav{display:inline-flex;align-items:center}
 .e-m[hidden],.e-bar[hidden]{display:none}
 
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.hd .hrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.hd .hrow h1{margin:0}.hd .mtabs{margin:0;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}.hd .mtb{background:transparent;color:#fff;box-shadow:none;padding:7px 16px;font-size:14.5px}.hd .mtb.on{background:#fff;color:#0E2443}@media (max-width:640px){.hd .hrow{gap:8px}.hd .mtb{flex:0 0 auto;min-width:0;padding:6px 12px;font-size:13px}}
 .mtb{font-family:inherit;border:0;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;background:#fff;color:#1F4E79;cursor:pointer;box-shadow:0 2px 8px rgba(14,36,67,.08)}
 .mtb.on{background:#0E2443;color:#fff}
 .mhint{margin:0 0 12px;font-size:13.5px;font-weight:700;color:#4A5B73}
@@ -515,10 +516,9 @@ body.jan-on table.mx th.sn .sct span{white-space:normal;font-size:10px;line-heig
 #tab-ps nav #e-btn{order:-1}
 @media(max-width:640px){.mtb{flex:1;min-width:132px;padding:10px 12px;font-size:14px}body.e-on .pp .edc{width:36px;height:36px;font-size:18px}body.e-on .e-dz{padding:12px 8px;font-size:13px}.e-bar button{min-height:42px;padding:10px 12px}.jbar button{min-height:46px}}
 </style><link rel="stylesheet" href="eval.css"></head><body>
-<div class="hd"><div class="ht"><h1>ورديات الدهان</h1><p>الوردية الصباحية، والوردية المسائية، وسهرة الدعم من الصباحية</p></div><img class="lg" src="logo.png" alt="BAMC Paintshop"></div>
+<div class="hd"><div class="ht"><div class="hrow"><h1>ورديات الدهان</h1><div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb on" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb" data-month="jan">يناير ٢٠٢٧</button></div></div><p>الوردية الصباحية، والوردية المسائية، وسهرة الدعم من الصباحية</p></div><img class="lg" src="logo.png" alt="BAMC Paintshop"></div>
 <div class="tabs" role="tablist"><button type="button" class="tbt on" data-tab="ps">الدهان <small>(٩٣)</small></button><button type="button" class="tbt" data-tab="f2">F2 <small>(١٩)</small></button><button type="button" class="tbt" data-tab="pl">البلاستيك <small>(٢٦)</small></button><button type="button" class="tbt" data-tab="sick">CSR / Sick Leave <small>(٦)</small></button><button type="button" class="tbt" data-tab="all">الكل <small>(١٤٤)</small></button><button type="button" class="tbt" data-tab="sk">المهارات والخبرات</button><button type="button" class="tbt" data-tab="tj">تجهيز الورديات</button><button type="button" class="tbt" data-tab="eb">الحضور المبكر</button><button type="button" class="tbt tbwl" data-tab="wl">قائمة الانتظار <small id="wlnt">(١١)</small></button><button type="button" class="tbt" data-tab="ev">التقييم الشهري 🔒</button></div>
 <div class="w"><div id="tab-ps">
-<div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb on" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb" data-month="jan">يناير ٢٠٢٧</button></div>
 <p class="mhint" id="mhint">ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.</p>
 <div class="janweeks" id="janweeks" hidden><div class="jw r1"><b>النصف الأول (٣ – ١٤ يناير ٢٠٢٧)</b><span>نصف أول صباحي · نصف أول مسائي</span><span>الأسبوع ١: ٣ – ٧ يناير</span><span>الأسبوع ٢: ١٠ – ١٤ يناير</span><small>كل فرد ياخد صباحي أو مسائي في النصف ده، مش الاتنين مع بعض</small></div><div class="jw r2"><b>النصف الثاني (١٧ – ٢٨ يناير ٢٠٢٧)</b><span>نصف ثاني صباحي · نصف ثاني مسائي</span><span>الأسبوع ٣: ١٧ – ٢١ يناير</span><span>الأسبوع ٤: ٢٤ – ٢٨ يناير</span><small>تبديل الورديات كل أسبوعين · النصفين مستقلين</small></div></div>
 <div class="jbar" id="jbar" hidden><button type="button" id="j-save" hidden>حفظ</button><button type="button" id="j-reset" hidden>إزالة جميع التعيينات</button><button type="button" id="j-edit">تحرير ✎</button><button type="button" id="j-add-eve">إضافة تعيين جديد</button></div>
@@ -1834,7 +1834,7 @@ window.addEventListener('resize',()=>{if(PC.anchor&&$('#pcard')&&!$('#pcard').hi
 const HIST={on:false,at:'',bak:null};
 function histDays(){const ops=(MONTH==='jan'?JAN_OPS:DEC_OPS)||[];const days=new Set();ops.forEach(o=>{const d=o&&o.at?new Date(o.at):null;if(d&&!isNaN(d))days.add(d.toISOString().slice(0,10))});return [...days].sort()}
 function histDayLabel(iso){const d=new Date(iso+'T12:00:00');const dn=['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'][d.getDay()];return dn+' '+ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear())}
-function histBuild(){const tabs=$('#mtabs');if(!tabs)return;let box=$('#hist');if(!box){box=document.createElement('div');box.id='hist';box.innerHTML='<label>📅 التوزيع كما كان يوم</label><select id="hist-sel"><option value="">الحالي (آخر تعديل)</option></select>';tabs.after(box);const ban=document.createElement('div');ban.id='histban';box.after(ban);
+function histBuild(){const tabs=$('#mtabs');if(!tabs)return;let box=$('#hist');if(!box){box=document.createElement('div');box.id='hist';box.innerHTML='<label>📅 التوزيع كما كان يوم</label><select id="hist-sel"><option value="">الحالي (آخر تعديل)</option></select>';const mh=$('#mhint');if(mh)mh.before(box);else tabs.after(box);const ban=document.createElement('div');ban.id='histban';box.after(ban);
     $('#hist-sel').addEventListener('change',e=>histGo(e.target.value));}
   const sel=$('#hist-sel');const cur=sel.value;const days=histDays();sel.innerHTML='<option value="">الحالي (آخر تعديل)</option>'+days.map(d=>'<option value="'+d+'">'+histDayLabel(d)+'</option>').join('');if(days.includes(cur))sel.value=cur;
   box.style.display=days.length?'':'none';
