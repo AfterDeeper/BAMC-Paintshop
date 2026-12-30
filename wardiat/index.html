@@ -1286,6 +1286,8 @@ let DEC_OPS=[],DEC_AT='';
 let JAN_OPS=[],JAN_AT='';
 let JAN_REMOTE=false;
 const JAN={grid:'',sv:'',people:[],added:[]};
+/* رمضان جمال (3508) اتنقل من الميكسنج لصنفرة البرايمر يوم ٣٠/١٢/٢٠٢٦: أي تعديل محفوظ أقدم من كده بيفضل بورديته بس على المحطة الجديدة */
+function janMv(ops){const T=Date.parse('2026-12-30T13:05:00Z'),A='الميكسنج',N='صنفرة البرايمر',f=v=>typeof v==='string'&&(v===A||v.startsWith(A+'|'))?N+v.slice(A.length):v;return (ops||[]).map(o=>{if(!o||String(o.id||(o.p&&o.p.id)||'')!=='3508'||!o.at||!(Date.parse(o.at)<T))return o;const c=Object.assign({},o);['st','to','from'].forEach(k=>{if(k in c)c[k]=f(c[k])});return c})}
 function monthOps(){return MONTH==='jan'?JAN_OPS:DEC_OPS}
 function monthAt(){return MONTH==='jan'?JAN_AT:DEC_AT}
 function setMonthOps(ops,at){if(MONTH==='jan'){JAN_OPS=ops;JAN_AT=at||''}else{DEC_OPS=ops;DEC_AT=at||''}OPS=monthOps();AT=monthAt()}
@@ -1357,7 +1359,7 @@ function render(){
 }
 function fmt(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';try{return ar(d.toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))}catch(e){return ar(d.toISOString().slice(0,16).replace('T',' '))}}
 try{const c=JSON.parse(localStorage.getItem('sh_ops')||'null');if(c&&Array.isArray(c.ops)){DEC_OPS=c.ops;DEC_AT=c.at||''}}catch(e){}
-try{const c=JSON.parse(localStorage.getItem('sh_ops_jan')||'null');if(c&&Array.isArray(c.ops)){JAN_OPS=c.ops;JAN_AT=c.at||''}}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('sh_ops_jan')||'null');if(c&&Array.isArray(c.ops)){JAN_OPS=janMv(c.ops);JAN_AT=c.at||''}}catch(e){}
 OPS=DEC_OPS;AT=DEC_AT;
 render();
 async function pullDec(){
@@ -1365,7 +1367,7 @@ async function pullDec(){
   catch(e){return false}
 }
 async function pullJan(){
-  try{const r=await fetch(API+'?k=shj',{cache:'no-store'});const j=await r.json();if(!j||j.k!=='shj'||!Array.isArray(j.ops))throw 0;JAN_REMOTE=true;if(SAVE.dirty||JAN_HOLD)return true;if(j.ops.length||!JAN_OPS.length){JAN_OPS=j.ops;JAN_AT=j.at||'';localStorage.setItem('sh_ops_jan',JSON.stringify({ops:JAN_OPS,at:JAN_AT}))}return true}
+  try{const r=await fetch(API+'?k=shj',{cache:'no-store'});const j=await r.json();if(!j||j.k!=='shj'||!Array.isArray(j.ops))throw 0;JAN_REMOTE=true;if(SAVE.dirty||JAN_HOLD)return true;if(j.ops.length||!JAN_OPS.length){JAN_OPS=janMv(j.ops);JAN_AT=j.at||'';localStorage.setItem('sh_ops_jan',JSON.stringify({ops:JAN_OPS,at:JAN_AT}))}return true}
   catch(e){JAN_REMOTE=false;return false}
 }
 async function pull(){
@@ -1439,7 +1441,7 @@ function resetJanShifts(){
   markJanDirty();
   msg('اتشالت كل تعيينات يناير ٢٠٢٧ — كل فرد من غير وردية. دوس حفظ');
 }
-async function postFailedOps(){const pack=SAVE.retry;if(!pack||!pack.ops||!pack.ops.length)return true;const month=pack.month;try{if(month==='jan'){saveJanLocal();if(!JAN_REMOTE)await pullJan();if(JAN_REMOTE){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||'';saveJanLocal();if(MONTH==='jan'){OPS=JAN_OPS;AT=JAN_AT;render()}}}else{persistLocal();return true}}else{const j=await post({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){DEC_OPS=j.ops;DEC_AT=j.at||'';localStorage.setItem('sh_ops',JSON.stringify({ops:DEC_OPS,at:DEC_AT}));if(MONTH!=='jan'){OPS=DEC_OPS;AT=DEC_AT;render()}}}SAVE.failed=false;SAVE.retry=null;return true}catch(e){SAVE.failed=true;if(/pw/i.test(e.message)){forget();msg('كلمة السر غلط — ادخل تاني',1);startEdit()}else msg('ما اتحفظش: '+e.message,1);return false}}
+async function postFailedOps(){const pack=SAVE.retry;if(!pack||!pack.ops||!pack.ops.length)return true;const month=pack.month;try{if(month==='jan'){saveJanLocal();if(!JAN_REMOTE)await pullJan();if(JAN_REMOTE){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){JAN_OPS=janMv(j.ops);JAN_AT=j.at||'';saveJanLocal();if(MONTH==='jan'){OPS=JAN_OPS;AT=JAN_AT;render()}}}else{persistLocal();return true}}else{const j=await post({op:'add',pw:ED.pw,who:ED.who,ops:pack.ops});if(Array.isArray(j.ops)){DEC_OPS=j.ops;DEC_AT=j.at||'';localStorage.setItem('sh_ops',JSON.stringify({ops:DEC_OPS,at:DEC_AT}));if(MONTH!=='jan'){OPS=DEC_OPS;AT=DEC_AT;render()}}}SAVE.failed=false;SAVE.retry=null;return true}catch(e){SAVE.failed=true;if(/pw/i.test(e.message)){forget();msg('كلمة السر غلط — ادخل تاني',1);startEdit()}else msg('ما اتحفظش: '+e.message,1);return false}}
 async function flushSave(){if(!ED.on){persistLocal();return true}if(!ED.pw){startEdit();return false}if(SAVE.inflight){try{await SAVE.inflight}catch(e){}}SAVE.pending=true;msg('جاري الحفظ…');markSaveButtons('');
   try{persistLocal();
     JAN_HOLD=false;
@@ -1447,7 +1449,7 @@ async function flushSave(){if(!ED.on){persistLocal();return true}if(!ED.pw){star
     if(SAVE.failed){const ok=await postFailedOps();if(!ok){SAVE.pending=false;markSaveButtons('bad');return false}}
     if(MONTH==='jan'){
       if(!JAN_REMOTE)await pullJan();
-      if(JAN_REMOTE){const remote=await fetch(API+'?k=shj',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);if(remote&&remote.k==='shj'&&Array.isArray(remote.ops)){const have=new Set(remote.ops.map(o=>o&&o.i).filter(Boolean));const missing=JAN_OPS.filter(o=>o&&o.i&&!have.has(o.i));if(missing.length){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:missing});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||''}}}await pullJan()}
+      if(JAN_REMOTE){const remote=await fetch(API+'?k=shj',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);if(remote&&remote.k==='shj'&&Array.isArray(remote.ops)){const have=new Set(remote.ops.map(o=>o&&o.i).filter(Boolean));const missing=JAN_OPS.filter(o=>o&&o.i&&!have.has(o.i));if(missing.length){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops:missing});if(Array.isArray(j.ops)){JAN_OPS=janMv(j.ops);JAN_AT=j.at||''}}}await pullJan()}
       persistLocal();OPS=JAN_OPS;AT=JAN_AT;render();if(ED.on)decorate();
     }else{await pullDec();persistLocal();OPS=DEC_OPS;AT=DEC_AT;render();if(ED.on)decorate()}
     SAVE.pending=false;SAVE.failed=false;SAVE.retry=null;SAVE.dirty=false;msg('تم الحفظ ✓');markSaveButtons('ok');return true}
@@ -1493,7 +1495,7 @@ async function sendOps(list){
   try{
     if(MONTH==='jan'){
       saveJanLocal();
-      if(JAN_REMOTE){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||'';saveJanLocal();OPS=JAN_OPS;AT=JAN_AT;render()}}
+      if(JAN_REMOTE){const j=await postJan({op:'add',pw:ED.pw,who:ED.who,ops});if(Array.isArray(j.ops)){JAN_OPS=janMv(j.ops);JAN_AT=j.at||'';saveJanLocal();OPS=JAN_OPS;AT=JAN_AT;render()}}
       msg(JAN_REMOTE?'اتحفظ على يناير ✓':'اتحفظ على يناير على الجهاز ده ✓');
     }else{
       const j=await post({op:'add',pw:ED.pw,who:ED.who,ops});if(Array.isArray(j.ops)){DEC_OPS=j.ops;DEC_AT=j.at||'';localStorage.setItem('sh_ops',JSON.stringify({ops:DEC_OPS,at:DEC_AT}));OPS=DEC_OPS;AT=DEC_AT;render()}msg('اتحفظ ✓');
@@ -1515,7 +1517,7 @@ $('#e-undo').onclick=async()=>{const cur=monthOps();if(!cur.length){msg('مفي�
       SAVE.failed=false;SAVE.retry=null;SAVE.pending=false;render();if(ED.on)decorate();msg('اتعمل تراجع ✓');markSaveButtons('');return;
     }
     if(MONTH==='jan'){
-      if(JAN_REMOTE){for(const op of batch){const j=await postJan({op:'pop',pw:ED.pw,i:op.i});if(Array.isArray(j.ops)){JAN_OPS=j.ops;JAN_AT=j.at||'';saveJanLocal()}}}
+      if(JAN_REMOTE){for(const op of batch){const j=await postJan({op:'pop',pw:ED.pw,i:op.i});if(Array.isArray(j.ops)){JAN_OPS=janMv(j.ops);JAN_AT=j.at||'';saveJanLocal()}}}
       else{JAN_OPS=JAN_OPS.slice(0,JAN_OPS.length-batch.length);JAN_AT=new Date().toISOString();saveJanLocal()}
       OPS=JAN_OPS;AT=JAN_AT;render();
     }else{

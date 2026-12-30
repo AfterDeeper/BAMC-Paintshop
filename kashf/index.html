@@ -321,7 +321,9 @@ const JAN_COLS=['cd','ce','cm','cf'],JAN_PAIR={cd:'ce',ce:'cd',cm:'cf',cf:'cm'};
 const KST={'السبوت ريبير':'السبوت ريبير والواكس','الواكس':'السبوت ريبير والواكس'};
 let JAN_OPS=[],DEC_ST=null,DEC_P=null,MODE='dec';
 const snapDec=()=>{DEC_ST=JSON.parse(JSON.stringify(ST));DEC_P=JSON.parse(JSON.stringify(P))};
-async function syncJan(){try{const r=await fetch(API+'?k=shj',{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.ops))JAN_OPS=j.ops}catch(e){}}
+/* رمضان جمال (3508) اتنقل من الميكسنج لصنفرة البرايمر يوم ٣٠/١٢/٢٠٢٦: أي تعديل محفوظ أقدم من كده بيفضل بورديته بس على المحطة الجديدة */
+function janMv(ops){const T=Date.parse('2026-12-30T13:05:00Z'),A='الميكسنج',N='صنفرة البرايمر',f=v=>typeof v==='string'&&(v===A||v.startsWith(A+'|'))?N+v.slice(A.length):v;return (ops||[]).map(o=>{if(!o||String(o.id||(o.p&&o.p.id)||'')!=='3508'||!o.at||!(Date.parse(o.at)<T))return o;const c=Object.assign({},o);['st','to','from'].forEach(k=>{if(k in c)c[k]=f(c[k])});return c})}
+async function syncJan(){try{const r=await fetch(API+'?k=shj',{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.ops))JAN_OPS=janMv(j.ops)}catch(e){}}
 function janMap(){const map=new Map();const ensure=(id,st)=>{id=String(id);if(!map.has(id))map.set(id,{st:st||'',cols:new Set(),p:null});const r=map.get(id);if(st&&!r.st)r.st=st;return r};
  KJ.snap.forEach(([st,id,cols])=>{const rec=ensure(id,st);(cols||[]).forEach(c=>rec.cols.add(c))});
  JAN_OPS.forEach(op=>{if(!op)return;const id=String(op.id||(op.p&&op.p.id)||'');if(!id)return;
