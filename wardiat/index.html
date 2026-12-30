@@ -875,6 +875,7 @@ function janLiveMap(){
   map.forEach((rec,id)=>{if(janSick(id)||gone(id)){map.delete(id);return}if(!rec.st||rec.st==='pool')rec.st=janHomeOf(id)});
   return map;
 }
+window.__janLive=function(){const out=[];janLiveMap().forEach((rec,id)=>out.push([rec.st,id,JAN_COLS.filter(c=>rec.cols.has(c))]));return out};
 function janSlots(id){
   if(MONTH==='jan'||JAN_HOLD){const rec=janLiveMap().get(String(id));return rec?JAN_COLS.filter(c=>rec.cols.has(c)):[]}
   return janSlotsDom(id);
@@ -1255,7 +1256,7 @@ function derive(){
 }
 
 /* ---------- الحالة + الرسم ---------- */
-let MONTH='dec';try{const _m=localStorage.getItem('sh_month');if(_m==='jan'||_m==='dec')MONTH=_m}catch(e){}
+let MONTH='jan';try{const _m=localStorage.getItem('sh_month');if(_m==='jan'||_m==='dec')MONTH=_m}catch(e){}
 let selectedPid='';
 let OPS=[];let AT='';
 function selChips(id){id=String(id||'');if(!id)return [];return $$('.pp[data-pid="'+id+'"],.ssv[data-pid="'+id+'"],.mgr[data-pid="'+id+'"],.jdc[data-pid="'+id+'"]')}
