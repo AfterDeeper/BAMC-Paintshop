@@ -813,7 +813,7 @@ const JAN_BASE=[
 ['صنفرة البرايمر','533',['cd','cm']],['صنفرة البرايمر','3084',['cd','cm']],['صنفرة البرايمر','2856',['cd','cm']],['صنفرة البرايمر','242',['cd','cm']],
 ['صنفرة البرايمر','3504',['ce','cm']],
 ['صنفرة البرايمر','10186',['cd','cf']],
-['صنفرة البرايمر','3536',['ce','cf']],
+['صنفرة البرايمر','3536',['ce','cf']],['صنفرة البرايمر','3508',[]],
 ['صنفرة الإلبو','3238',['cd','cm']],
 ['صنفرة الإلبو','3488',['ce','cm']],['صنفرة الإلبو','3600',['ce','cm']],['صنفرة الإلبو','3524',['ce','cf']],
 ['صنفرة الإلبو','3487',['cd','cf']],['صنفرة الإلبو','3473',['cd','cf']],
@@ -1114,6 +1114,8 @@ function cmpChips(cell,a,b){if(cellStation(cell)==='الريبير'){const ap=St
 function sortChipList(cell,ps){if(!ps||ps.length<2)return;const sorted=ps.slice().sort((a,b)=>cmpChips(cell,a,b));if(sorted.every((p,i)=>p===ps[i]))return;const ref=document.createComment('');ps[0].before(ref);sorted.forEach(p=>ref.before(p));ref.remove()}
 function sortCells(){const cells=$$('td[data-col]',tbody).concat($$(':scope>div',svb));cells.forEach(cell=>sortChipList(cell,chips(cell)));$$('tr.jan-idle .jan-idle-g',tbody).forEach(box=>sortChipList(box,[...box.querySelectorAll(':scope>.pp[data-pid]')]))}
 function uniqueAssigned(){const ids=new Set();$$('.pp[data-pid]',tbody).forEach(p=>{if(!p.classList.contains('xn'))ids.add(p.dataset.pid)});$$('.pp[data-pid]',svb).forEach(p=>ids.add(p.dataset.pid));return ids}
+/* نقل محطة من يناير: الكود ← [الوظيفة، المحطة] */
+const JAN_MOVED={'3508':['Primer Sanding','صنفرة البرايمر']};
 function deriveJanHold(){
   const map=janLiveMap();
   const cellN=(st,c)=>{let n=0;map.forEach(rec=>{if((rec.st||'')===st&&rec.cols.has(c))n++});return n};
@@ -1135,7 +1137,7 @@ function deriveJanHold(){
   setK('.kp [data-l="d"]>b',d);setK('.kp [data-l="n"]>b',n);setK('.kp [data-l="m2"]>b',m2);setK('.kp [data-l="n2"]>b',n2);setK('.kp [data-l="u"]>b',allIds.size);
   allIds.forEach(id=>{const det=DET[id];if(!det)return;const set=(k,v)=>{const r=det.r.find(x=>x[0]===k);if(r)r[1]=v;else det.r.splice(Math.min(2,det.r.length),0,[k,v])};
     const rec=map.get(String(id));
-    set('المحطة',esc((rec&&rec.st)||janHomeOf(id)||''));
+    set('المحطة',esc((rec&&rec.st)||janHomeOf(id)||''));if(JAN_MOVED[id]){set('الوظيفة',JAN_MOVED[id][0]);$$('#tab-all .pp[data-pid="'+id+'"] .as').forEach(x=>{x.textContent='الدهان – '+JAN_MOVED[id][1]});}
     if(rec&&rec.cols.size)set('الوردية',janShiftText(id));
     else set('الوردية','بدون وردية')});
 }
@@ -1189,6 +1191,7 @@ function deriveJan(){
     const base=baseChips(id).find(p=>p.parentElement.dataset.col)||null;
     const home=janStationOf(id);
     if(home)set('المحطة',esc(home));
+    if(JAN_MOVED[id]){set('الوظيفة',JAN_MOVED[id][0]);$$('#tab-all .pp[data-pid="'+id+'"] .as').forEach(x=>{x.textContent='الدهان – '+JAN_MOVED[id][1]});}
     if(base){const td=base.parentElement;set('المحطة',esc(td.dataset.st||home)+(td.dataset.en?' <small dir="ltr">'+esc(td.dataset.en)+'</small>':''));set('الوردية',janShiftText(id))}
     else set('الوردية','بدون وردية')});
   if(window.__bal)try{window.__bal()}catch(e){}
