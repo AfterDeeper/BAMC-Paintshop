@@ -90,6 +90,7 @@ tr.pp-sel-row>th.sn{background:#FFF4D6!important;box-shadow:inset -5px 0 0 #F59E
 #pcard .psh b.pm{color:#064E3B;background:#A7F3D0;border:1.5px solid #0F766E}
 #pcard .psh b.sp{color:#7C2D12;background:#FDE68A;border:1.5px solid #D97706}
 #pcard .psh b.mx{color:#1E1B4B;background:#DDD6FE;border:1.5px solid #6D28D9}
+#pcard .psk{display:flex;flex-wrap:wrap;gap:5px}#pcard .psk u.sk{display:inline-block;text-decoration:none;color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 9px;line-height:1.35}#pcard .psk u.sk.lv{background:#1D4ED8!important}
 #pcard .psh b.na{color:#334155;background:#E2E8F0;border:1.5px solid #94A3B8}
 @media(max-width:600px){#pcard{width:min(280px,calc(100vw - 16px));padding:10px 12px}#pcard .pv{font-size:14px}}
 .tabh{text-align:center;margin:2px 0 14px} .tabh h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;color:#0E2443;letter-spacing:.3px} .tabh small{font-size:13px;color:#6B7A90;font-weight:600}
@@ -1745,7 +1746,8 @@ function showPCard(id,anchor,pin){
   const hire=personHire(id);
   const line=personLine(id,anchor);
   const shifts=personShifts(id,anchor);
-  box.innerHTML='<div class="pk"><div class="pr"><span class="pl">الاسم</span><span class="pv">'+esc(name)+'</span></div><div class="pr"><span class="pl">الكود</span><span class="pv">'+esc(code)+'</span></div><div class="pr"><span class="pl">تاريخ التعيين</span><span class="pv">'+esc(hire)+'</span></div><div class="pr"><span class="pl">المواصلات</span><span class="pv">'+esc(line)+'</span></div><div class="pr"><span class="pl">الوردية</span><div class="psh">'+shifts.map(s=>'<b class="'+esc(s.k)+'">'+esc(s.t)+'</b>').join('')+'</div></div></div>';
+  const skEl=$$('.pp[data-pid="'+id+'"] .sks u.sk').filter(u=>!u.closest('#pcard'));const seen=new Set();const skills=[];skEl.forEach(u=>{const t=u.textContent.trim();if(!t||seen.has(t))return;seen.add(t);skills.push('<u class="sk'+(u.classList.contains('lv')?' lv':'')+'" style="background:'+esc(u.style.background||'#374151')+'">'+esc(t)+'</u>')});
+  box.innerHTML='<div class="pk"><div class="pr"><span class="pl">الاسم</span><span class="pv">'+esc(name)+'</span></div><div class="pr"><span class="pl">الكود</span><span class="pv">'+esc(code)+'</span></div><div class="pr"><span class="pl">تاريخ التعيين</span><span class="pv">'+esc(hire)+'</span></div><div class="pr"><span class="pl">المواصلات</span><span class="pv">'+esc(line)+'</span></div><div class="pr"><span class="pl">الوردية</span><div class="psh">'+shifts.map(s=>'<b class="'+esc(s.k)+'">'+esc(s.t)+'</b>').join('')+'</div></div>'+(skills.length?'<div class="pr"><span class="pl">المهارات</span><div class="psk">'+skills.join('')+'</div></div>':'')+'</div>';
   box.hidden=false;PC.id=id;PC.anchor=anchor||null;PC.pin=!!pin;
   if(anchor)keepChipVisible(anchor);
   placePCard(anchor||box);
