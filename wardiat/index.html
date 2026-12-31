@@ -516,11 +516,100 @@ body.jan-on table.mx th.sn .sct span{white-space:normal;font-size:10px;line-heig
 #tab-ps nav #e-btn{order:-1}
 @media(max-width:640px){.mtb{flex:1;min-width:132px;padding:10px 12px;font-size:14px}body.e-on .pp .edc{width:36px;height:36px;font-size:18px}body.e-on .e-dz{padding:12px 8px;font-size:13px}.e-bar button{min-height:42px;padding:10px 12px}.jbar button{min-height:46px}}
 </style><link rel="stylesheet" href="eval.css"></head><body>
-<style>html.gl body>*:not(#gate){display:none!important}html.gl{background:#071A33}#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 50% at 80% 10%,rgba(31,111,184,.55),transparent 60%),radial-gradient(50% 45% at 10% 90%,rgba(15,118,110,.45),transparent 60%),linear-gradient(160deg,#0B2A52,#071A33 55%,#040F20);font-family:Arial,sans-serif}#gate[hidden]{display:none}#gate .gc{width:min(420px,calc(100% - 28px));padding:30px 26px 22px;border-radius:22px;text-align:center;color:#EAF1FA;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.45)}#gate img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #FACC15;background:#fff;display:block;margin:0 auto 12px}#gate h1{margin:0 0 4px;font-size:24px;color:#fff}#gate p{margin:0 0 16px;color:#B9CAE0;font-size:14px}#gate input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#071A33;text-align:center;direction:ltr}#gate button{margin-top:12px;width:100%;font:inherit;font-weight:800;font-size:17px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FDE68A,#FACC15 45%,#F59E0B);color:#071A33;cursor:pointer}#gate .ge{min-height:20px;margin-top:10px;font-size:13.5px;color:#FCA5A5;font-weight:700}#gate .gf{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9FB3CC}#gate .gf b{display:block;color:#fff;font-size:14px}</style>
-<div id="gate" hidden><form class="gc" id="gatef" autocomplete="off"><img src="logo.png" alt=""><h1>BAMC Paintshop</h1><p>داشبورد قسم الدهان — الدخول بكلمة السر</p><input id="gate-pw" type="password" placeholder="كلمة السر" autocomplete="current-password"><button type="submit" id="gate-ok">دخول</button><div class="ge" id="gate-err"></div><div class="gf"><b>م. محمد عبد الرحمن سيف الدين</b>Paintshop Section Head · Bavarian Auto Manufacturing</div></form></div>
-<script>(function(){var K='sh_gate',ok='';try{ok=localStorage.getItem(K)||''}catch(e){}if(ok==='1')return;document.documentElement.classList.add('gl');var G=document.getElementById('gate'),F=document.getElementById('gatef'),I=document.getElementById('gate-pw'),E=document.getElementById('gate-err'),B=document.getElementById('gate-ok');G.hidden=false;var API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec',busy=false;function done(){try{localStorage.setItem(K,'1')}catch(e){}G.hidden=true;document.documentElement.classList.remove('gl');window.dispatchEvent(new Event('resize'))}F.addEventListener('submit',async function(ev){ev.preventDefault();if(busy)return;var pw=I.value;if(!pw){E.textContent='اكتب كلمة السر';return}busy=true;B.disabled=true;E.textContent='جاري التحقق…';try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:'sh',op:'tjauth',pw:pw})});var j=await r.json();if(!j||j.error)throw new Error((j&&j.error)||'bad');try{localStorage.setItem('sh_tj',pw)}catch(e){}E.textContent='';done()}catch(e){E.textContent=/pw|bad/i.test(e.message)?'كلمة السر غلط':'مفيش اتصال بالسيرفر — جرّب تاني'}busy=false;B.disabled=false});setTimeout(function(){try{I.focus()}catch(e){}},50)})();</script>
+<style>html.gl body>*:not(#gate){display:none!important}html.gl{background:#071A33}#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 50% at 80% 10%,rgba(31,111,184,.55),transparent 60%),radial-gradient(50% 45% at 10% 90%,rgba(15,118,110,.45),transparent 60%),linear-gradient(160deg,#0B2A52,#071A33 55%,#040F20);font-family:Arial,sans-serif}#gate[hidden]{display:none}#gate .gc{width:min(420px,calc(100% - 28px));padding:30px 26px 22px;border-radius:22px;text-align:center;color:#EAF1FA;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.45)}#gate img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #FACC15;background:#fff;display:block;margin:0 auto 12px}#gate h1{margin:0 0 4px;font-size:24px;color:#fff}#gate p{margin:0 0 16px;color:#B9CAE0;font-size:14px}#gate input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#071A33;text-align:center;direction:ltr}#gate button{margin-top:12px;width:100%;font:inherit;font-weight:800;font-size:17px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FDE68A,#FACC15 45%,#F59E0B);color:#071A33;cursor:pointer}#gate .ge{min-height:20px;margin-top:10px;font-size:13.5px;color:#FCA5A5;font-weight:700}#gate .gf{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9FB3CC}#gate .gf b{display:block;color:#fff;font-size:14px}#gate label{display:block;text-align:right;margin:8px 0 4px;font-size:13px;font-weight:700;color:#D6E4F5}#gate input{margin-bottom:2px}.gses{display:flex;align-items:center;gap:8px;margin-top:8px}.gses[hidden]{display:none!important}.gses span{font-size:12.5px;font-weight:700;opacity:.92;direction:ltr}.gses button{font:inherit;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}</style>
+<div id="gate" hidden><form class="gc" id="gatef" autocomplete="off"><img src="logo.png" alt=""><h1>BAMC Paintshop</h1><p>داشبورد قسم الدهان — الدخول باسم المستخدم وكلمة السر</p><label for="gate-user">اسم المستخدم</label><input id="gate-user" type="text" dir="ltr" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off" spellcheck="false"><label for="gate-pw">كلمة السر</label><input id="gate-pw" type="password" dir="ltr" inputmode="numeric" placeholder="كلمة السر" autocomplete="current-password"><button type="submit" id="gate-ok">دخول</button><div class="ge" id="gate-err"></div><div class="gf"><b>م. محمد عبد الرحمن سيف الدين</b>Paintshop Section Head · Bavarian Auto Manufacturing</div></form></div>
+<script>(function(){
+var K='sh_gate',KU='sh_gate_u';
+var USERS={
+'ahmed.galal':{u:'Ahmed.Galal',s:'3df62a0164c8540ab11e8c7a33526068',n:200000,h:'ad1f4e8124ae06a2298fcc1b4360ab950b6df65237679dd74ded20cdf9d099e3'},
+'mohamed.ghazy':{u:'Mohamed.Ghazy',s:'b72cb77bb68dee0c05759fb2fb15b140',n:200000,h:'cc07d7b2879e22d808de1992e9c3b0f6063fb9794328113f7b2efc370d6399b0'},
+'mohamed.abdelrahman':{u:'Mohamed.AbdelRahman',s:'132a04c680f588326acbca75d2bebed6',n:200000,h:'6c25489fefa4a3379a45306c7066a64d683402572672460b0c34622aef0054af'},
+'tarek.mekhamer':{u:'Tarek.Mekhamer',s:'6386b6a841b7fa25f3429498b1e01d53',n:200000,h:'a5dd4f84f8c617a31632d095aba94bff4d381f3b10655014b1d4658a142eb127'}
+};
+function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function unhex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
+function same(a,b){if(!a||!b||a.length!==b.length)return false;var x=0;for(var i=0;i<a.length;i++)x|=a.charCodeAt(i)^b.charCodeAt(i);return x===0}
+async function userOk(name,pw){
+  var rec=USERS[String(name||'').trim().toLowerCase()];
+  if(!rec||!pw||!window.crypto||!crypto.subtle)return '';
+  var key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(rec.s),iterations:rec.n,hash:'SHA-256'},key,256);
+  return same(hex(bits),rec.h)?rec.u:'';
+}
+function sessionUser(){try{return localStorage.getItem(KU)||''}catch(e){return ''}}
+function unlocked(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+function paintSession(){
+  var box=document.getElementById('gses'),nm=document.getElementById('gses-u'),btn=document.getElementById('gses-out');
+  if(!box)return;
+  if(!unlocked()){box.hidden=true;return}
+  box.hidden=false;
+  var u=sessionUser();
+  nm.textContent=u||'';
+  nm.hidden=!u;
+  btn.onclick=function(){try{localStorage.removeItem(K);localStorage.removeItem(KU)}catch(e){}location.reload()};
+}
+function showPage(){
+  var G=document.getElementById('gate');
+  if(G)G.hidden=true;
+  document.documentElement.classList.remove('gl');
+  paintSession();
+  window.dispatchEvent(new Event('resize'));
+}
+function showGate(){
+  document.documentElement.classList.add('gl');
+  var G=document.getElementById('gate');
+  if(G)G.hidden=false;
+  paintSession();
+}
+if(unlocked()){
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paintSession);
+  else paintSession();
+}else{
+  showGate();
+}
+function bind(){
+  var G=document.getElementById('gate'),F=document.getElementById('gatef'),U=document.getElementById('gate-user'),I=document.getElementById('gate-pw'),E=document.getElementById('gate-err'),B=document.getElementById('gate-ok');
+  if(!F||F.dataset.bound==='1')return;
+  F.dataset.bound='1';
+  var API='https://script.google.com/macros/s/AKfycbzxTEUAHiMn5uJcB515LLJSBwbBjWjAeOzN5wdgoh99Cb9-SAxHSLTruzBRgwTqbhmA/exec',busy=false;
+  function done(user){
+    try{localStorage.setItem(K,'1');if(user)localStorage.setItem(KU,user);else localStorage.removeItem(KU)}catch(e){}
+    E.textContent='';
+    showPage();
+  }
+  F.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    if(busy)return;
+    var user=(U.value||'').trim(),pw=I.value;
+    if(!pw){E.textContent='اكتب كلمة السر';return}
+    busy=true;B.disabled=true;E.textContent='جاري التحقق…';
+    var netFail=false;
+    try{
+      var who=await userOk(user,pw);
+      if(who){done(who);busy=false;B.disabled=false;return}
+      try{
+        var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:'sh',op:'tjauth',pw:pw})});
+        var j=await r.json();
+        if(!j||j.error)throw new Error((j&&j.error)||'bad');
+        try{localStorage.setItem('sh_tj',pw)}catch(e){}
+        done('');
+        busy=false;B.disabled=false;return;
+      }catch(e){
+        if(!/pw|bad/i.test(e.message||''))netFail=true;
+      }
+      E.textContent=netFail&&!user?'مفيش اتصال بالسيرفر — جرّب تاني':'اسم المستخدم أو كلمة السر غلط';
+    }catch(e){
+      E.textContent='اسم المستخدم أو كلمة السر غلط';
+    }
+    busy=false;B.disabled=false;
+  });
+  if(!unlocked())setTimeout(function(){try{(U.value?I:U).focus()}catch(e){}},50);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+else bind();
+})();</script>
 
-<div class="hd"><div class="ht"><div class="hrow"><h1>ورديات الدهان</h1><div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb on" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb" data-month="jan">يناير ٢٠٢٧</button></div></div><p>الوردية الصباحية، والوردية المسائية، وسهرة الدعم من الصباحية</p></div><img class="lg" src="logo.png" alt="BAMC Paintshop"></div>
+<div class="hd"><div class="ht"><div class="hrow"><h1>ورديات الدهان</h1><div class="mtabs" id="mtabs" role="tablist" aria-label="شهر توزيع الدهان"><button type="button" class="mtb on" data-month="dec">ديسمبر ٢٠٢٦</button><button type="button" class="mtb" data-month="jan">يناير ٢٠٢٧</button></div></div><p>الوردية الصباحية، والوردية المسائية، وسهرة الدعم من الصباحية</p><div class="gses" id="gses" hidden><span id="gses-u" dir="ltr"></span><button type="button" id="gses-out">خروج</button></div></div><img class="lg" src="logo.png" alt="BAMC Paintshop"></div>
 <div class="tabs" role="tablist"><button type="button" class="tbt on" data-tab="ps">الدهان <small>٩٣</small></button><button type="button" class="tbt" data-tab="f2">F2 <small>١٩</small></button><button type="button" class="tbt" data-tab="pl">البلاستيك <small>٢٦</small></button><button type="button" class="tbt" data-tab="sick">CSR / Sick Leave <small>٦</small></button><button type="button" class="tbt" data-tab="all">الكل <small>١٤٤</small></button><button type="button" class="tbt" data-tab="tj">تجهيز الورديات</button><button type="button" class="tbt tbwl" data-tab="wl" hidden>قائمة الانتظار <small id="wlnt">(١٠</small></button><button type="button" class="tbt" data-tab="ev" hidden>التقييم الشهري 🔒</button></div>
 <div class="w"><div id="tab-ps">
 <p class="mhint" id="mhint">ديسمبر ٢٠٢٦ هو التوزيع الحالي المحفوظ. يناير ٢٠٢٧ توزيعة منفصلة.</p>
@@ -1111,7 +1200,7 @@ function apply(op){
     if(op.t==='add'){
       const p=op.p||{};if(!p.id||!p.n)return;const to=cellOf(op.to);if(!to||SUP(colOf(op.to)))return;
       touched.add(id);
-      if(!DET[id])DET[id]={n:p.n,r:[['الكود',String(p.id)],['القسم','الدهان'],['المحطة',''],['الوظيفة',p.job||''],['تاريخ التعيين',p.hd?ar(p.hd):''],['الوردية',''],['المواصلات',p.tr||''],['المدير المباشر','م. محمد عبد الرحمن مصطفى']],c:'',nw:1};
+      if(!DET[id])DET[id]={n:p.n,r:[['الكود',String(p.id)],['القسم','الدهان'],['المحطة',''],['الوظيفة',p.job||''],['تاريخ التعيين',p.hd?ar(p.hd):''],['الوردية',''],['المواصلات',p.tr||''],['المدير المباشر','م. محمد عبد الرحمن سيف الدين']],c:'',nw:1};
       if(MONTH==='jan'&&!JAN.added.find(x=>String(x.id)===String(p.id)))JAN.added.push(p);
       if(!assignedIds().has(String(p.id)))insertChip(to,el(chipHTML(p)));
       poolChips(id).forEach(x=>x.remove());
