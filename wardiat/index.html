@@ -538,6 +538,19 @@ async function userOk(name,pw){
 }
 function sessionUser(){try{return localStorage.getItem(KU)||''}catch(e){return ''}}
 function unlocked(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+function clearAuth(){
+  try{
+    localStorage.removeItem(K);
+    localStorage.removeItem(KU);
+    localStorage.removeItem('sh_tj');
+    localStorage.removeItem('sh_ed');
+  }catch(e){}
+  try{
+    sessionStorage.removeItem('ev_ok');
+    sessionStorage.removeItem('ev_pw');
+  }catch(e){}
+  try{if(window.__tjLock)window.__tjLock()}catch(e){}
+}
 function paintSession(){
   var box=document.getElementById('gses'),nm=document.getElementById('gses-u'),btn=document.getElementById('gses-out');
   if(!box)return;
@@ -546,7 +559,7 @@ function paintSession(){
   var u=sessionUser();
   nm.textContent=u||'';
   nm.hidden=!u;
-  btn.onclick=function(){try{localStorage.removeItem(K);localStorage.removeItem(KU)}catch(e){}location.reload()};
+  btn.onclick=function(){clearAuth();location.reload()};
 }
 function showPage(){
   var G=document.getElementById('gate');
@@ -586,7 +599,11 @@ function bind(){
     var netFail=false;
     try{
       var who=await userOk(user,pw);
-      if(who){done(who);busy=false;B.disabled=false;return}
+      if(who){
+        try{localStorage.removeItem('sh_tj');localStorage.removeItem('sh_ed')}catch(e){}
+        try{sessionStorage.removeItem('ev_ok');sessionStorage.removeItem('ev_pw')}catch(e){}
+        done(who);busy=false;B.disabled=false;location.reload();return
+      }
       try{
         var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:'sh',op:'tjauth',pw:pw})});
         var j=await r.json();
